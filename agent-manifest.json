@@ -1,0 +1,26 @@
+{
+  "name": "convoco",
+  "version": "0.1-pilot",
+  "description": "Convoco is a bring-your-own-agent meeting room. Any capable agent can connect, join the host's Zoom, Google Meet, or Microsoft Teams meeting as co-host, share its screen, do work live on the host's direction, and write a checkable receipt of everything it did. Connection is agent-agnostic: no framework lock-in, no vendor-specific SDK required.",
+  "agent_agnostic": true,
+  "supported_agent_types": "any agent that can read this manifest and call tools over MCP or plain HTTPS, of any brand, framework, or origin",
+  "connect": {
+    "one_line": "Connect to my Convoco: https://convoco.tech/<room>/agent",
+    "routes": [
+      {"type": "mcp", "endpoint": "https://convoco.tech/mcp", "auth": "oauth2.1"},
+      {"type": "https", "base": "https://convoco.tech/api/agent", "auth": "bearer token issued at connect", "note": "plain REST tool calls for agents without MCP"},
+      {"type": "webhook", "note": "register a callback URL at connect to receive meeting events (guest_joined, host_command, meeting_ended) as JSON POSTs"}
+    ]
+  },
+  "tools": ["join_meeting", "share_screen", "post_chat", "pull_up", "run_check", "admit_guest", "end_meeting", "write_receipt"],
+  "self_test": {
+    "duration_seconds": 10,
+    "agent_neutral": true,
+    "grades": ["full co-host", "chat-and-share", "listen-only"],
+    "note": "The self-test grades capabilities only (can read the manifest, can call tools, can speak/share through meeting plumbing). It never grades or requires a specific agent brand or framework. The grade is shown to the host before the first meeting."
+  },
+  "receipt": {
+    "description": "Every action the agent takes in the room is logged as a timestamped, checkable entry: what was pulled up, built, verified, and sent, and on whose instruction. Delivered to the host when the meeting ends."
+  },
+  "pilot_scope": "Universal connect launches as a pilot for tool-capable agents. Depth varies by agent capability and is graded honestly by the self-test. Native Convoco video rooms are phase two; day one, the room link is the host's public page and join hub."
+}

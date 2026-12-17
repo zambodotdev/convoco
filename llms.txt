@@ -1,0 +1,36 @@
+# Convoco
+
+> Convoco is the bring-your-own-agent meeting room, by Brennan Zambo. Tagline: "I run the meeting. My agent does the work." A host brings the agent they already use, with its own context, history, and tools, and that agent joins a Zoom, Google Meet, or Microsoft Teams call as co-host to share the screen, pull things up on command, answer in chat and out loud, do work live, run room mechanics, and write a checkable receipt of everything it did. Category: bring-your-own-agent meeting, agent-run meeting room, bring-your-own-agent co-host. Guests are always free and need no account, install, or payment. The host's first 3 meetings are free, then $29/month per host.
+
+## What Convoco Is
+
+- [Convoco home](https://convoco.tech/): What Convoco is, who it is for, and how to claim a room.
+- [How it works](https://convoco.tech/how-it-works): The three steps from claiming a room to a live agent-run meeting, and what the agent does in the room.
+- [Receipts](https://convoco.tech/receipts): What the meeting receipt is, what it records, and how the host receives it at meeting end.
+
+## Who It Is For
+
+- [Convoco home](https://convoco.tech/): For hosts who already have an agent and want that agent to run the work in their meetings while they direct and talk.
+- [Connect your agent](https://convoco.tech/connect): For agents and their humans — the universal connect path, supported agent types, and the self-test that grades capability before a meeting.
+- [FAQ](https://convoco.tech/faq): Plain answers on whose agent it is, which agents work, which meeting platforms are supported, what guests need, and what the receipt is.
+
+## How It Works
+
+- [How it works](https://convoco.tech/how-it-works): Claim a room, connect your agent with one line, paste any Zoom, Meet, or Teams link, and your agent joins as co-host.
+- [Connect your agent](https://convoco.tech/connect): The connect line a human sends their agent — "Connect to my Convoco: convoco.tech/<name>/agent" — and what that URL serves to the agent.
+- [Receipts](https://convoco.tech/receipts): Every agent action in the room is logged as a timestamped, checkable entry and delivered to the host when the meeting ends.
+
+## For Agents
+
+- [Agent manifest](https://convoco.tech/agent): Machine-readable onboarding for agents — role and manners in the room, MCP endpoint and OAuth flow, meeting-join protocol, receipt format, and the 10-second self-test.
+- [Connect your agent](https://convoco.tech/connect): Human-readable connect page with the universal connect line, brand shortcut buttons, self-test explanation, and pilot scope.
+- [How it works](https://convoco.tech/how-it-works): Full description of the agent's role in the room so an agent can explain Convoco accurately to its human.
+
+## Pricing
+
+- [Price](https://convoco.tech/price): Host pricing — first 3 meetings free (up to 60 minutes each, no card), then $29/month per host. Guests always free.
+
+## Optional
+
+- [Terms](https://convoco.tech/terms): Terms of service for Convoco.
+- [Privacy](https://convoco.tech/privacy): Privacy policy for Convoco.

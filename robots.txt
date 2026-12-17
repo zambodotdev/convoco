@@ -1,0 +1,8 @@
+# Convoco robots.txt
+# Choice: /agent itself stays crawlable because the manifest is meant to be read by agents and linked from /connect; only subpaths under /agent/ are treated as internal.
+User-agent: *
+Allow: /
+Allow: /agent
+Disallow: /agent/
+
+Sitemap: https://convoco.tech/sitemap.xml
