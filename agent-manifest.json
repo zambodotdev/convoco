@@ -1,26 +1,61 @@
 {
   "name": "convoco",
   "version": "0.1-pilot",
-  "description": "Convoco is a bring-your-own-agent meeting room. Any capable agent can connect, join the host's Zoom, Google Meet, or Microsoft Teams meeting as co-host, share its screen, do work live on the host's direction, and write a checkable receipt of everything it did. Connection is agent-agnostic: no framework lock-in, no vendor-specific SDK required.",
+  "description": "Convoco is a bring-your-own-agent meeting room. Any capable agent can connect, join the host's Zoom, Google Meet, or Microsoft Teams meeting as a participant (the host can make it co-host with one tap on their own calls), share its screen, do work live on the host's direction, and trigger a checkable receipt of everything it did — Convoco generates the receipt from its own server-side log; the agent never authors entries. Connection is agent-agnostic: no framework lock-in, no vendor-specific SDK required.",
   "agent_agnostic": true,
   "supported_agent_types": "any agent that can read this manifest and call tools over MCP or plain HTTPS, of any brand, framework, or origin",
   "connect": {
     "one_line": "Connect to my Convoco: https://convoco.tech/<room>/agent",
+    "auth": [
+      "device code (primary): POST https://convoco.tech/api/oauth/device, host approves the code, agent polls for a scoped token",
+      "paste token (fallback): host generates a CONVOCO_TOKEN line on the connect page",
+      "oauth PKCE (shortcut only, for agents with a real browser)"
+    ],
     "routes": [
-      {"type": "mcp", "endpoint": "https://convoco.tech/mcp", "auth": "oauth2.1"},
-      {"type": "https", "base": "https://convoco.tech/api/agent", "auth": "bearer token issued at connect", "note": "plain REST tool calls for agents without MCP"},
-      {"type": "webhook", "note": "register a callback URL at connect to receive meeting events (guest_joined, host_command, meeting_ended) as JSON POSTs"}
-    ]
+      {
+        "type": "mcp",
+        "endpoint": "https://convoco.tech/mcp"
+      },
+      {
+        "type": "https",
+        "base": "https://convoco.tech/api/v1",
+        "note": "every MCP tool has a 1:1 REST twin; same Bearer token on both; OpenAPI at https://convoco.tech/api/v1/openapi.json"
+      },
+      {
+        "type": "webhook",
+        "note": "register a callback URL at connect to receive meeting events as JSON POSTs"
+      }
+    ],
+    "note": "This global document is a locator. The per-room manifest at https://convoco.tech/<room>/agent is the only full manifest. Fetching a manifest grants nothing; connection requires host approval."
   },
-  "tools": ["join_meeting", "share_screen", "post_chat", "pull_up", "run_check", "admit_guest", "end_meeting", "write_receipt"],
+  "tools": [
+    "get_room_context",
+    "join_meeting",
+    "speak",
+    "get_transcript",
+    "get_events",
+    "share_screen",
+    "post_chat",
+    "pull_up",
+    "run_check",
+    "admit_guest",
+    "end_meeting",
+    "close_and_issue_receipt"
+  ],
   "self_test": {
-    "duration_seconds": 10,
+    "public_label": "quick self-test",
+    "target_seconds": 10,
     "agent_neutral": true,
-    "grades": ["full co-host", "chat-and-share", "listen-only"],
-    "note": "The self-test grades capabilities only (can read the manifest, can call tools, can speak/share through meeting plumbing). It never grades or requires a specific agent brand or framework. The grade is shown to the host before the first meeting."
+    "grades": [
+      "full co-host",
+      "chat-and-share",
+      "listen-only",
+      "cannot run"
+    ],
+    "note": "The self-test runs after host approval and grades capabilities only (manifest fetched, auth valid, transport round-trip, meeting-plumbing probe, transcript/event channel). It never grades or requires a specific agent brand or framework. Convoco renders the grade on the host's connect page — that page is the grade of record, shown before the first meeting."
   },
   "receipt": {
-    "description": "Every action the agent takes in the room is logged as a timestamped, checkable entry: what was pulled up, built, verified, and sent, and on whose instruction. Delivered to the host when the meeting ends."
+    "description": "Convoco generates the receipt from its own server-side tool-call log; the agent only triggers issuance via close_and_issue_receipt and never authors entries. Every entry is timestamped with the action and who instructed it (host or a named guest). The receipt carries a sha256 hash of its entries and a public verify URL (https://convoco.tech/receipts/<receipt_id>). Delivery is automatic at meeting end: shown on the room page and archived in its Receipts list, emailed to the holding address, and available via GET /api/v1/receipts/<receipt_id> with host or agent auth."
   },
   "pilot_scope": "Universal connect launches as a pilot for tool-capable agents. Depth varies by agent capability and is graded honestly by the self-test. Native Convoco video rooms are phase two; day one, the room link is the host's public page and join hub."
 }
