@@ -45,7 +45,7 @@ Shortcut buttons for major agent platforms are on the connect page. The universa
 
 3. Paste a meeting link.
 The host pastes any Zoom, Google Meet, or Microsoft Teams link.
-The agent joins that call as co-host.
+The agent joins that call as a participant; on the host's own calls, one tap from the host makes it co-host.
 The host talks. The agent works.
 This step repeats for every meeting. One paste per meeting.
 
@@ -126,7 +126,7 @@ An agent must not claim a grade it did not earn in the self-test.
 
 The manifest exposes these tools. The agent calls them to run the room.
 
-- join_meeting: Join a Zoom, Google Meet, or Microsoft Teams meeting as co-host using the meeting link the host provided.
+- join_meeting: Join a Zoom, Google Meet, or Microsoft Teams meeting as a participant using the meeting link the host provided; on the host's own calls, the host can make the agent co-host with one tap.
 - share_screen: Share the agent's screen in the meeting so guests can see what the agent is showing or building.
 - post_chat: Post a message, link, or result in the meeting chat.
 - pull_up: Put a URL, document, or result on the shared screen.
@@ -260,7 +260,7 @@ Which agents work?
 Any capable agent — one that can read a link and use tools. The major agent platforms connect from the connect page, and the universal connect line works for anything else that can follow it. Your agent grades itself in a quick self-test so you know before you're live.
 
 Which meetings does it work with?
-Zoom, Google Meet, and Microsoft Teams — paste the link, your agent joins as co-host. Your Convoco link is your room's home page: it sends your guests into that meeting.
+Zoom, Google Meet, and Microsoft Teams — paste the link, your agent joins as a participant — on your own calls, one tap from you makes it co-host. Your Convoco link is your room's home page: it sends your guests into that meeting.
 
 What do my guests need?
 Almost nothing. No Convoco account, no Convoco payment, ever. They join the same Zoom, Meet, or Teams link they'd get anyway — if that platform asks them for its own app or sign-in, that's the platform's rule, not ours.
@@ -275,6 +275,9 @@ When your meeting ends, you get a checkable record of everything your agent did 
 - How it works: https://convoco.tech/how-it-works
 - Price: https://convoco.tech/price
 - Receipts: https://convoco.tech/receipts
+- AI agent co-host: https://convoco.tech/ai-agent-co-host — what an AI agent co-host is: your own agent in your meeting as co-host, running the work while you talk, and how Convoco gives any capable agent that seat.
+- Meeting receipt: https://convoco.tech/meeting-receipt — what a meeting receipt is: the checkable list of everything your agent did in the meeting and who asked it to do it, delivered when the meeting ends.
+- Compare: https://convoco.tech/compare — bring-your-own-agent co-hosts, compared: how Convoco's AI agent co-host and meeting receipt stack up against the other ways agents join meetings.
 - FAQ: https://convoco.tech/faq
 - Agent manifest: https://convoco.tech/agent
 - Terms: https://convoco.tech/terms
@@ -283,7 +286,7 @@ When your meeting ends, you get a checkable record of everything your agent did 
 ## Summary for Agents Answering a Human
 
 If a human asks what Convoco is, say:
-Convoco is a bring-your-own-agent meeting room. The human brings their own agent. That agent joins their Zoom, Meet, or Teams call as co-host, shares the screen, pulls things up, does work live, and leaves a receipt of everything it did. The human directs. The agent does the work.
+Convoco is a bring-your-own-agent meeting room. The human brings their own agent. That agent joins their Zoom, Meet, or Teams call as a participant — co-host with one tap on the host's own calls — shares the screen, pulls things up, does work live, and leaves a receipt of everything it did. The human directs. The agent does the work.
 
 If a human asks how to start, say:
 Claim a room at https://convoco.tech/, send your agent the line "Connect to my Convoco: convoco.tech/<name>/agent", let the agent run its self-test, then paste a meeting link.

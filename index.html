@@ -1,77 +1,149 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Bring your own agent to any Zoom, Meet, or Teams call. Your agent joins as co-host, shares its screen, pulls things up on command, does the work live, and hands you a checkable receipt when it ends. First 3 meetings free.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://convoco.tech/"><meta property="og:site_name" content="Convoco">
+<meta name="description" content="Convoco is the bring-your-own-agent meeting room. Your own agent joins any Zoom, Meet, or Teams call as a participant, does the work live while you talk, and hands you a receipt when it ends. On your own calls, one tap makes it co-host.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://convoco.tech/"><meta name="theme-color" content="#0B1026"><meta property="og:site_name" content="Convoco">
 <meta property="og:title" content="Convoco — I run the meeting. My agent does the work.">
-<meta property="og:description" content="Bring your own agent. Paste a Zoom, Meet, or Teams link and your agent runs the room as co-host — live on screen, while you just talk. First 3 meetings free.">
+<meta property="og:description" content="Bring your own agent. It runs the room. First 3 meetings free, no card.">
 <meta property="og:image" content="https://convoco.tech/images/og-poster.jpg">
-<meta property="og:video" content="https://convoco.tech/video/convoco-promo.mp4">
+<meta property="og:video" content="https://convoco.tech/assets/convoco-promo.mp4">
+<meta property="og:video:secure_url" content="https://convoco.tech/assets/convoco-promo.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1280"><meta property="og:video:height" content="720">
+<meta property="og:video:alt" content="Convoco in a live meeting: the host says 'pull that up' and their own agent puts it on screen.">
+<link rel="preload" as="image" href="/assets/poster.jpg" fetchpriority="high">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://convoco.tech/images/og-poster.jpg">
-<meta name="theme-color" content="#0B1026">
 <link rel="canonical" href="https://convoco.tech/">
-<title>Convoco — Bring-Your-Own-Agent Meeting Room | I Run the Meeting. My Agent Does the Work.</title>
-<style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#C6F24E}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #C6F24E;outline-offset:1px}button{background:#C6F24E;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(198,242,78,.35)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#C6F24E;color:#0B1026}
-.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}.wordmark{font-weight:800;letter-spacing:.02em;font-size:1.15rem;color:#fff;text-transform:lowercase}.bar nav a{margin-left:1.1rem;font-size:.95rem}
-.hero{position:relative}.hero:before{content:"";position:absolute;inset:-3rem -2rem auto;height:22rem;background:radial-gradient(closest-side,rgba(198,242,78,.14),rgba(142,162,255,.10),transparent);pointer-events:none}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.hero video,.hero h1,.hero p,.hero form{animation:rise .7s ease both}.hero h1{animation-delay:.08s}.hero p{animation-delay:.16s}
-.claim{background:#101736;border:1px solid #232B52;padding:1rem;border-radius:1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;animation:rise .7s ease .24s both}
-.claim .field{display:flex;align-items:center;background:#151B3D;border:1px solid #2A3565;border-radius:.65rem;padding-left:.9rem;flex:1;min-width:min(17rem,100%)}.claim .field span{color:#9AA6D8;font-size:1.02rem}.claim .field input{border:0;background:transparent;min-width:0;flex:1;padding-left:.15rem}.claim .field input:focus{outline:none}.claim .field:focus-within{outline:2px solid #C6F24E;outline-offset:1px}
-.claim button{background:#fff;color:#0B1026}
-.micro{color:#C9D2F2;font-size:.95rem;margin:.55rem 0 0}.micro.pilot{color:#9AA6D8}
-.grad{background:linear-gradient(92deg,#C6F24E,#8EA2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vwrap{position:relative}.vwrap video{object-fit:contain;background:#05070F;display:block}
-#ppBtn{position:absolute;left:.7rem;bottom:.7rem;width:2.6rem;height:2.6rem;border-radius:50%;background:rgba(11,16,38,.78);color:#fff;font-size:1rem;padding:0;border:1px solid #2A3565;box-shadow:none}
-.stills{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.stills img{width:100%;border-radius:.7rem;display:block}
-.finalcta{position:relative;border-radius:1rem;overflow:hidden;padding:2.2rem 1.4rem;background:#0B1026 url(/assets/final-frame.jpg) center/cover no-repeat}.finalcta:before{content:"";position:absolute;inset:0;background:rgba(5,7,15,.72)}.finalcta>*{position:relative}
-@media (max-width:768px){body{padding-top:1.2rem}.bar{flex-direction:column;align-items:flex-start;gap:.35rem;margin-bottom:1.1rem}.bar nav a{margin:0 .8rem 0 0;font-size:.88rem}.hero video{height:180px}.hero h1{font-size:1.72rem;line-height:1.12;margin:.35em 0 .4em}.hero p{font-size:.98rem;line-height:1.5}.claim{padding:.7rem}.claim button{width:100%}.stills{grid-template-columns:1fr 1fr 1fr;gap:.4rem}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","applicationCategory":"BusinessApplication","applicationSubCategory":"bring-your-own-agent meeting, agent-run meeting room","author":{"@type":"Organization","name":"Convoco","url":"https://convoco.tech/"},"browserRequirements":"Requires a modern web browser. No Convoco account for guests.","description":"Bring-your-own-agent meeting room. Paste any Zoom, Google Meet, or Microsoft Teams link and your own AI agent joins as bring-your-own-agent co-host — shares its screen, pulls things up on command, answers in chat and out loud, does work live, admits guests, and hands the host a timestamped, checkable receipt when the meeting ends. I run the meeting. My agent does the work.","name":"Convoco","offers":[{"@type":"Offer","availability":"https://schema.org/InStock","description":"First 3 meetings free, at your agent's self-test grade, no card, no expiry, up to 60 minutes each. Guests always free.","name":"First 3 meetings free","price":"0","priceCurrency":"USD","url":"https://convoco.tech/price"},{"@type":"Offer","availability":"https://schema.org/InStock","description":"$29/month per host after the first 3 free meetings. Guests always free. Cancel anytime.","name":"Convoco Host — $29/month","price":"29","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","billingDuration":"P1M","price":"29","priceCurrency":"USD","unitText":"MONTH"},"url":"https://convoco.tech/price"}],"operatingSystem":"Web","url":"https://convoco.tech/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","description":"Convoco is the bring-your-own-agent meeting room. I run the meeting. My agent does the work.","founder":{"@type":"Person","name":"Brennan Zambo"},"name":"Convoco","sameAs":[],"slogan":"I run the meeting. My agent does the work.","url":"https://convoco.tech/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it my agent or yours?","acceptedAnswer":{"@type":"Answer","text":"Yours. Always. Convoco is the room and the stage; the agent is the one you already have."}},{"@type":"Question","name":"Which agents work?","acceptedAnswer":{"@type":"Answer","text":"Any agent that can read a link and call tools — the Claude, ChatGPT, Codex, and Cursor class, and anything that speaks MCP or plain HTTPS. At launch this is a pilot for tool-capable agents: a chat-only agent that can't call tools can't run a room, and the free self-test on the connect page tells you your agent's grade before your first meeting, not after."}},{"@type":"Question","name":"Which meetings does it work with?","acceptedAnswer":{"@type":"Answer","text":"Zoom, Google Meet, and Microsoft Teams — paste the link, your agent joins as co-host. Your Convoco link is your room's home page: it sends your guests into that meeting."}},{"@type":"Question","name":"What do my guests need?","acceptedAnswer":{"@type":"Answer","text":"Almost nothing. No Convoco account, no Convoco payment, ever. They join the same Zoom, Meet, or Teams link they'd get anyway — if that platform asks them for its own app or sign-in, that's the platform's rule, not ours."}},{"@type":"Question","name":"What's the receipt?","acceptedAnswer":{"@type":"Answer","text":"When your meeting ends, you get a list of everything your agent did and who asked it to do it — so you can check its work, action by action."}},{"@type":"Question","name":"What does my agent see and record?","acceptedAnswer":{"@type":"Answer","text":"Only the meeting it is in: what is said, shared, and asked for while it is live in the room. Everything it does goes on your receipt. It does not sit in meetings it was not brought into."}},{"@type":"Question","name":"Don't have an agent yet?","acceptedAnswer":{"@type":"Answer","text":"Convoco runs the agent you already have — it doesn't supply one. Any tool-capable agent plan works; connect it here when you have one. Your room and your 3 free meetings wait for you, unused, until you do."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem;overflow-x:hidden}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.28)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#B9C3EA;font-size:.92rem}::selection{background:#8EA2FF;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}.bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;align-items:center;margin-bottom:2rem}.bar nav{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}.bar nav a{margin-left:0}.wordmark{font-family:"Sora","Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.35rem;color:#fff}.bar nav a{margin-left:1.1rem;font-size:.95rem}.hero{position:relative;padding:1rem 0 0;display:flex;flex-direction:column}.hero:before{content:"";position:absolute;inset:-3rem -2rem auto;height:22rem;background:radial-gradient(closest-side,rgba(198,242,78,.14),rgba(142,162,255,.10),transparent);pointer-events:none}.hero>*{position:relative}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.hero video,.hero h1,.hero p,.hero form{animation:rise .7s ease both}.hero h1{animation-delay:.08s}.hero p{animation-delay:.16s}.hero form{animation-delay:.24s}.hero form{background:#101736;border:1px solid #232B52;padding:1rem;border-radius:1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.grad{background:linear-gradient(92deg,#C6F24E,#8EA2FF);-webkit-background-clip:text;background-clip:text;color:transparent}.hero video{aspect-ratio:16/9;object-fit:contain;background:#070B1E}.videowrap{position:relative}.ppbtn{position:absolute;right:.7rem;bottom:.7rem;width:2.6rem;height:2.6rem;border-radius:50%;padding:0;font-size:1rem;line-height:1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92)}.holdline{margin:.7rem 0 0;font-size:.92rem;color:#9AA6D8}.stills{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}.stills img{width:100%;max-width:16.5rem;border-radius:.65rem;border:1px solid #232B52}.final{background:linear-gradient(rgba(11,16,38,.88),rgba(11,16,38,.95)),url(/assets/final-frame.jpg) center/cover;border:1px solid #232B52;border-radius:1rem;padding:.5rem 1.25rem 1.5rem}.livepill{align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;background:rgba(11,16,38,.72);border:1px solid #2A3565;border-radius:999px;padding:.35rem .8rem;font-size:.85rem;letter-spacing:.04em;margin-bottom:.8rem}.livepill .dot{width:.55rem;height:.55rem;border-radius:50%;background:#C6F24E;animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(198,242,78,.45)}55%{box-shadow:0 0 0 7px rgba(198,242,78,0)}}.micro{margin:.9rem 0 0}.objections{background:#101736;border:1px solid #232B52;border-radius:1rem;padding:.85rem 1rem;margin:1.5rem 0}.objections p{margin:.45em 0}.exit-line{text-align:center;color:#C9D2F5;font-size:1.05rem;margin:2rem 0 0}.pilot{margin:.35rem 0 0;font-size:.82rem;color:#9AA6D8;max-width:38rem}.proof{margin-top:1.1rem;background:#0D1330;border:1px solid #232B52;border-left:3px solid #C6F24E;border-radius:.65rem;padding:.8rem 1rem;font-size:.92rem;max-width:34rem}.proof p{margin:.15rem 0}.proof .stamp{color:#9AA6D8;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}.room-field{display:flex;align-items:center;background:#151B3D;border:1px solid #2A3565;border-radius:.65rem;overflow:hidden}.room-field:focus-within{outline:2px solid #fff;outline-offset:1px}.room-prefix{padding:.85rem 0 .85rem 1.1rem;color:#9AA6D8;white-space:nowrap}.room-field input{border:0;background:transparent;min-width:0;padding-left:.15rem}.room-field input:focus{outline:none}.room-msg{flex-basis:100%;margin:.4rem 0 0;min-height:1.4em;font-size:.95rem;color:#9AA6D8}.room-msg.err{color:#FF9D9D}.room-msg.ok{color:#fff}.room-suggest{flex-basis:100%}.room-suggest button{margin:.3rem .3rem 0 0}.final{margin-top:3rem}.final h2{font-size:clamp(1.9rem,5.5vw,2.7rem);line-height:1.1;margin-bottom:.6em}.final form{background:#101736;border:1px solid #232B52;padding:1rem;border-radius:1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:space-between;gap:.8rem;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));background:rgba(11,16,38,.92);backdrop-filter:blur(8px);border-top:1px solid #232B52;transform:translateY(110%);transition:transform .3s ease}.stickybar.on{transform:none}.stickybar .sbtn{background:#fff;color:#0B1026;font-weight:700;border-radius:.65rem;padding:.7rem 1rem;text-decoration:none}@media (max-width:640px){.stickybar{display:flex}.hero h1{order:1}.hero .sub{order:2}.hero form{order:3}.hero .micro{order:4}.hero .pilot{order:5}.hero .proof{order:6}.hero .livepill{order:7}.hero video{order:8}}@media (prefers-reduced-motion:reduce){.hero video,.hero h1,.hero p,.hero form{animation:none}.livepill .dot{animation:none}button{transition:none}.stickybar{transition:none}}</style><title>Convoco — Bring-Your-Own-Agent Meeting Room | I Run the Meeting. My Agent Does the Work.</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","applicationCategory":"BusinessApplication","applicationSubCategory":"bring-your-own-agent meeting, agent-run meeting room","author":{"@type":"Organization","name":"Convoco","url":"https://convoco.tech/"},"browserRequirements":"Requires a modern web browser. No install for guests.","description":"Bring-your-own-agent meeting room. Paste any Zoom, Google Meet, or Microsoft Teams link and your own AI agent joins as bring-your-own-agent co-host — shares its screen, pulls things up on command, answers in chat and out loud, does work live, admits guests, and hands the host a timestamped, checkable receipt when the meeting ends. I run the meeting. My agent does the work.","name":"Convoco","offers":[{"@type":"Offer","description":"First 3 meetings free, full power, no card, no expiry, up to 60 minutes each. Guests always free.","name":"First 3 meetings free","price":"0","priceCurrency":"USD","url":"https://convoco.tech/price"},{"@type":"Offer","description":"$29/month per host after the first 3 free meetings. Guests always free. Cancel anytime.","name":"Convoco Host — $29/month","price":"29","priceCurrency":"USD","priceSpecification":{"@type":"UnitPriceSpecification","billingDuration":"P1M","price":"29","priceCurrency":"USD","unitText":"MONTH"},"url":"https://convoco.tech/price"}],"operatingSystem":"Web","url":"https://convoco.tech/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","description":"Convoco is the bring-your-own-agent meeting room. I run the meeting. My agent does the work.","founder":{"@type":"Person","name":"Brennan Zambo"},"name":"Convoco","slogan":"I run the meeting. My agent does the work.","url":"https://convoco.tech/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it my agent or yours?","acceptedAnswer":{"@type":"Answer","text":"Yours. Always. Convoco is the room and the stage; the agent is the one you already have."}},{"@type":"Question","name":"Which agents work?","acceptedAnswer":{"@type":"Answer","text":"Any agent that can read a link and call tools — the Claude, ChatGPT, Codex, and Cursor class, and anything that speaks MCP or plain HTTPS. At launch this is a pilot for tool-capable agents: a chat-only agent that can't call tools can't run a room, and the free self-test on the connect page tells you your agent's grade before your first meeting, not after."}},{"@type":"Question","name":"Which meetings does it work with?","acceptedAnswer":{"@type":"Answer","text":"Zoom, Google Meet, and Microsoft Teams — paste the link, your agent joins as a participant — on your own calls, one tap from you makes it co-host. Your Convoco link is your room's home page: it sends your guests into that meeting."}},{"@type":"Question","name":"What do my guests need?","acceptedAnswer":{"@type":"Answer","text":"Almost nothing. No Convoco account, no Convoco payment, ever. They join the same Zoom, Meet, or Teams link they'd get anyway — if that platform asks them for its own app or sign-in, that's the platform's rule, not ours."}},{"@type":"Question","name":"What's the receipt?","acceptedAnswer":{"@type":"Answer","text":"When your meeting ends, you get a list of everything your agent did and who asked it to do it — so you can check its work, action by action."}},{"@type":"Question","name":"What does my agent see and record?","acceptedAnswer":{"@type":"Answer","text":"Only the meeting it is in: what is said, shared, and asked for while it is live in the room. Everything it does goes on your receipt. It does not sit in meetings it was not brought into."}},{"@type":"Question","name":"Don't have an agent yet?","acceptedAnswer":{"@type":"Answer","text":"Convoco runs the agent you already have — it doesn't supply one. Any tool-capable agent plan works; connect it here when you have one. Your room and your 3 free meetings wait for you, unused, until you do."}}]}</script>
 </head><body>
-<header class="bar"><span class="wordmark">convoco</span><nav><a href="/connect">Connect</a><a href="#how-it-works">How it works</a><a href="#price">Price</a><a href="#faq">FAQ</a><a href="/agent">For agents</a></nav></header>
+<header class="bar"><span class="wordmark">convoco</span><nav><a href="/connect">Connect</a><a href="/price">Price</a><a href="/faq">FAQ</a><a href="/agent">For agents</a></nav></header>
 <section class="hero">
-<div class="vwrap"><video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="/assets/poster.jpg" src="/video/convoco-promo-desktop.mp4"></video><button id="ppBtn" type="button" aria-label="Pause video">❚❚</button></div>
-<h1>You talk. <span class="grad">Your agent</span> runs the meeting.</h1>
-<p><strong>Bring your own agent to any Zoom, Meet, or Teams call.</strong> It shares the screen, pulls things up the second you ask, and posts what you need — live, in front of everyone — while you stay in charge and just talk.</p>
-<form class="claim" action="/claim" method="get"><label class="field"><span>convoco.tech/</span><input name="room" placeholder="your-room" aria-label="Your room name" autocomplete="off"></label><button type="submit">Claim my room</button></form>
+<div class="livepill"><span class="dot" aria-hidden="true"></span> LIVE — your agent runs the meeting</div>
+<div class="videowrap"><video id="hero-video" autoplay muted loop playsinline preload="metadata" fetchpriority="high" decoding="async" poster="/assets/poster.jpg" aria-label="Convoco film: a host talks while their own agent runs the meeting"><source src="/video/convoco-promo-mobile.mp4" media="(max-width:640px)" type="video/mp4"><source src="/video/convoco-promo-desktop.mp4" type="video/mp4"></video><button type="button" class="ppbtn" id="pp-btn" aria-label="Pause the film">❚❚</button></div>
+<h1>Bring your <span class="grad">own agent</span>. It runs the meeting.</h1>
+<p class="sub"><strong>You talk.</strong> Your agent joins any Zoom, Meet, or Teams call — shares the screen, pulls things up the second you ask, does the work live in front of everyone — while you stay in charge and just talk.</p>
+<form id="claim-form" action="/claim" method="get" novalidate>
+  <div class="room-field">
+    <span class="room-prefix" aria-hidden="true">convoco.tech/</span>
+    <input id="room-input" name="room" placeholder="your-name" aria-label="Your room name, after convoco.tech/"
+      autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+      inputmode="text" maxlength="30" required>
+  </div>
+  <button type="submit" id="claim-btn">Claim my room</button>
+  <p class="room-msg" id="room-msg" role="status" aria-live="polite"></p>
+  <div class="room-suggest" id="room-suggest" hidden></div>
+</form>
+<p class="holdline">No card, ever, until meeting 4.</p>
 <p class="micro"><em>3 meetings free, up to an hour each. No card. Then $29/month. Guests always free.</em></p>
-<p class="micro pilot"><em>Launch pilot for tool-calling agents (MCP or plain HTTPS). The connect page grades yours before your first meeting.</em></p>
-<p class="micro">We will ask for an email to hold your name. No card, ever, until meeting 4.</p>
+<p class="pilot"><em>Launch pilot for tool-calling agents (MCP or plain HTTPS). The connect page grades yours before your first meeting.</em></p>
+<div class="proof" aria-label="Sample receipt">
+<p class="stamp">Receipt — meeting ended 14:32</p>
+<p><span class="agent">✓</span> 14:07 — Agent shared the Q3 deck <em>(you asked)</em></p>
+<p><span class="agent">✓</span> 14:19 — Agent ran the pricing check: confirmed <em>(you asked)</em></p>
+<p><span class="agent">✓</span> 14:31 — Agent posted the recap link in chat <em>(you asked)</em></p>
+<p>Every action, timestamped, with who asked for it. <a href="/receipts">See a sample receipt.</a></p>
+</div>
 </section>
 <h2>The moment</h2>
-<div class="stills"><img src="/assets/moment-1.jpg" alt="You: Rambo, can you pull that up? Your agent: On screen now."><img src="/assets/moment-2.jpg" alt="You: Rambo, can you pull that up? Your agent: On screen now."><img src="/assets/moment-3.jpg" alt="You: Rambo, can you pull that up? Your agent: On screen now."></div>
+<div class="stills"><img src="/assets/moment-1.jpg" alt="Still from the film: the host asks their agent to pull something up"><img src="/assets/moment-2.jpg" alt="Still from the film: the agent puts it on the shared screen"><img src="/assets/moment-3.jpg" alt="Still from the film: the agent runs a check live in the meeting"></div>
 <p><strong>You:</strong> “Rambo, can you pull that up?”<br><strong class="agent">Your agent:</strong> “On screen now.”</p>
-<p>That's the whole product. You say it, it happens, everyone in the room watches it happen. Nothing waits until after the call.</p>
-<h2 id="how-it-works">How it works</h2>
-<ol><li><strong>Claim your room.</strong> Pick a name, confirm with your email or one tap — that's what makes it yours, and nobody else's: convoco.tech/you. About a minute, once.</li>
-<li><strong>Connect your agent.</strong> Send your agent one line — it reads the room, connects itself, and grades what it can do. One line, about 20 seconds.</li>
+<p>That is the whole product. A conversation at the speed of thought — you direct, it does, everyone watches it happen. No pausing the meeting. No “let me share my screen.” No doing it yourself after the call.</p>
+<div class="objections">
+<p><strong>Your agent or ours?</strong> Yours. Always. Convoco is the room; the agent is the one you already have.</p>
+<p><strong>What do guests need?</strong> Nothing from us. No Convoco account, no payment — they click the meeting link like always.</p>
+<p><strong>What if my agent can't run the room?</strong> The self-test grades it before your first meeting — and a meeting your agent can't run never counts against your 3 free.</p>
+<p><strong>No agent yet?</strong> Claim the room anyway. Your 3 free meetings wait for you, unused, until you connect one.</p>
+</div>
+<h2>How it works</h2>
+<ol><li><strong>Claim your room.</strong> Pick a name. It is yours: convoco.tech/you. About a minute, once.</li>
+<li><strong>Connect your agent.</strong> Send your agent one line — it reads the room, connects itself, and grades what it can do. Any capable agent works: whatever you already run, whatever it is built on. If it can read a link and call tools, it can run this room.</li>
 <li><strong>Paste any meeting link.</strong> Zoom, Meet, Teams — your agent joins as a participant and runs the room from there; if it's your call, one tap from you makes it co-host. You talk. It works — at the grade your agent earned in its self-test.</li></ol>
 <h2>What your agent does in the room</h2>
 <ul><li><strong>Shares its screen</strong> and puts anything on it the second you ask — a deck, a page, a number, a result.</li>
 <li><strong>Answers out loud and in chat</strong>, at conversational speed, when you call on it. Silent when you don't.</li>
-<li><strong>Does the work live</strong> — pulls up pages, docs, and results and posts links while the meeting is still happening, not in a summary after it. Building and checking on a shared desktop rolls out per platform during the pilot.</li>
+<li><strong>Does the work live</strong> — pulls up, builds, checks, posts — while the meeting is still happening. Building and checking on a shared desktop rolls out per platform during the pilot.</li>
 <li><strong>Admits the guests you name</strong>, and holds anyone else for your one-tap OK.</li>
 <li><strong>Hands you the receipt</strong> when it ends: a list of everything your agent did and who asked it to do it, so you can check its work, action by action. <a href="/receipts">See a sample receipt.</a></li></ul>
 <h2>Works with any capable agent. Yours included.</h2>
-<p>Convoco doesn't give you a random agent and ask you to trust it. You bring the agent you already talk to every day — the one with your context, your history, your tools. Whatever it is — a big-platform agent, an agent you run yourself, a custom build — if it can read a link and call a tool over MCP or plain HTTPS, it can run a Convoco. One connect line. No new agent to train. No second brain to feed.</p>
-<p><em>New here? The connect page shows you exactly what your agent can do, graded in a quick self-test once it's connected — before your first meeting. No surprises.</em></p>
+<p>Convoco doesn't give you a random agent and ask you to trust it. You bring the agent you already talk to every day — the one with your context, your history, your tools. A Muse agent, a Grok bot, Claude, ChatGPT, a coding agent, your own build — if it can read a link and call a tool, it can run a Convoco. One connect line, plain routes any agent can follow, no framework lock-in, no new agent to train. Your agent grades itself in a quick self-test before your first meeting. No surprises.</p>
+<p><em>Don't have an agent yet? Your room and your 3 free meetings wait for you, unused, until you do.</em></p>
 <h2>It does the work. You run the meeting.</h2>
-<p>This is not an agent that replaces you, and it's not a bot that takes notes about you. It's a co-op: your agent does almost everything. Redirect it mid-sentence — “no, show the live check first” — and it swaps. It never goes further than you point it. You're the host. It's the crew.</p>
-<h2 id="price">One price. $29 a month.</h2>
+<p>This is not an agent that replaces you, and it's not a bot that takes notes about you. It's a co-op: your agent does almost everything. Redirect it mid-sentence — "no, show the live check first" — and it swaps. It never goes further than you point it. You're the host. It's the crew.</p>
+<h2>One price. $29 a month.</h2>
 <p>Your first <strong>3 meetings are free</strong>, up to an hour each — real meetings, no card, and they never expire. Everything runs at the grade your agent earned in its self-test, and you see that grade before your first meeting. After that, $29/month keeps your room and your agent on call for every meeting you run. $29 covers one host, one room link, and one connected agent, in one meeting at a time. Guests never pay. Cancel anytime from your room page, in one tap — you keep your room until the month you've paid for ends.</p>
-<h2 id="faq">Questions</h2>
-<p><strong>Is it my agent or yours?</strong><br>Yours. Always. Convoco is the room and the stage; the agent is the one you already have.</p><p><strong>Which agents work?</strong><br>Any agent that can read a link and call tools — the Claude, ChatGPT, Codex, and Cursor class, and anything that speaks MCP or plain HTTPS. At launch this is a pilot for tool-capable agents: a chat-only agent that can't call tools can't run a room, and the free self-test on the connect page tells you your agent's grade before your first meeting, not after.</p><p><strong>Which meetings does it work with?</strong><br>Zoom, Google Meet, and Microsoft Teams — paste the link, your agent joins as co-host. Your Convoco link is your room's home page: it sends your guests into that meeting.</p><p><strong>What do my guests need?</strong><br>Almost nothing. No Convoco account, no Convoco payment, ever. They join the same Zoom, Meet, or Teams link they'd get anyway — if that platform asks them for its own app or sign-in, that's the platform's rule, not ours.</p><p><strong>What's the receipt?</strong><br>When your meeting ends, you get a list of everything your agent did and who asked it to do it — so you can check its work, action by action.</p><p><strong>What does my agent see and record?</strong><br>Only the meeting it is in: what is said, shared, and asked for while it is live in the room. Everything it does goes on your receipt. It does not sit in meetings it was not brought into.</p><p><strong>Don't have an agent yet?</strong><br>Convoco runs the agent you already have — it doesn't supply one. Any tool-capable agent plan works; connect it here when you have one. Your room and your 3 free meetings wait for you, unused, until you do.</p>
-<section class="finalcta">
-<h2 style="margin-top:0">I run the meeting. My agent does the work.</h2>
-<form class="claim" action="/claim" method="get"><label class="field"><span>convoco.tech/</span><input name="room" placeholder="your-room" aria-label="Your room name" autocomplete="off"></label><button type="submit">Claim my room</button></form>
+<p class="exit-line">If your agent can't run the room, you'll know before your first meeting — and it won't cost you one of your free ones.</p>
+<section class="final">
+<h2>I run the meeting. My agent does the work.</h2>
+<form id="claim-form-2" action="/claim" method="get" novalidate>
+  <div class="room-field">
+    <span class="room-prefix" aria-hidden="true">convoco.tech/</span>
+    <input id="room-input-2" name="room" placeholder="your-name" aria-label="Your room name, after convoco.tech/"
+      autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+      inputmode="text" maxlength="30" required>
+  </div>
+  <button type="submit">Claim my room</button>
+  <p class="room-msg" id="room-msg-2" role="status" aria-live="polite"></p>
+  <div class="room-suggest" id="room-suggest-2" hidden></div>
+</form>
 <p class="micro"><em>3 meetings free, up to an hour each. No card. Then $29/month. Guests always free.</em></p>
 </section>
-<p style="margin-top:2rem"><a href="/connect">Connect your agent</a> · <a href="/receipts">Receipts</a> · <a href="/faq">FAQ</a> · <a href="/agent">For agents</a></p>
 <footer>Convoco — bring your own agent. · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="mailto:support@convoco.tech">Contact</a> · For agents: <a href="/agent">convoco.tech/agent</a> (points you to your room's manifest)<br>© 2026 Convoco. Your agent works for you. So do we.</footer>
+<div class="stickybar" id="stickybar"><span>convoco.tech/<b>you</b></span><a class="sbtn" href="#claim-form">Claim my room</a></div>
 <script>
-var v=document.getElementById('heroVideo'),b=document.getElementById('ppBtn');
-if(window.innerWidth<=768){v.src='/video/convoco-promo-mobile.mp4';}
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();b.textContent='▶';}
-b.addEventListener('click',function(){if(v.paused){v.play();b.textContent='❚❚';}else{v.pause();b.textContent='▶';}});
+(function(){
+  var RESERVED=["convoco","connect","price","faq","receipts","terms","privacy","agent","how-it-works","admin","support","login","claim","billing","start","join","upgrade","device","recover","api"];
+  function localCheck(n){
+    if(!n) return {ok:false,neutral:true,text:"3–30 characters: lowercase letters, numbers, hyphens. No hyphen at the start or end."};
+    if(n.length<3) return {ok:false,text:"Too short — 3 characters minimum."};
+    if(/^-|-$/.test(n)) return {ok:false,text:"Can't start or end with a hyphen."};
+    if(/[^a-z0-9-]/.test(n)) return {ok:false,text:"Lowercase letters, numbers, and hyphens only."};
+    if(RESERVED.indexOf(n)>-1) return {ok:false,text:"That name is reserved — try one of these:",suggest:true};
+    return {ok:true,text:"Checking availability…"};
+  }
+  function suggestions(n){return [n+"hq",n+"live",n+"-room"].filter(function(s){return s.length<=30&&RESERVED.indexOf(s)<0;});}
+  function wire(formId,inputId,msgId,sugId){
+    var form=document.getElementById(formId),input=document.getElementById(inputId),
+        msg=document.getElementById(msgId),sug=document.getElementById(sugId),timer;
+    if(!form||!input) return;
+    function showSuggest(n){sug.innerHTML="";suggestions(n).forEach(function(s){
+      var b=document.createElement('button');b.type="button";b.textContent="convoco.tech/"+s;
+      b.onclick=function(){input.value=s;validate();form.requestSubmit();};sug.appendChild(b);});sug.hidden=false;}
+    function validate(){
+      var n=input.value.trim().toLowerCase(); if(input.value!==n) input.value=n;
+      sug.hidden=true; var r=localCheck(n);
+      msg.textContent=r.text; msg.className="room-msg"+(r.ok?" ok":(r.neutral?"":" err"));
+      if(r.suggest) showSuggest(n);
+      if(!r.ok) return false;
+      clearTimeout(timer);
+      timer=setTimeout(function(){
+        fetch('/api/rooms/check?name='+encodeURIComponent(n)).then(function(x){return x.json();})
+        .then(function(d){
+          if(input.value!==n) return;
+          if(d.state==="available"){msg.textContent="Available — tap Claim and it's held for you for 30 minutes.";msg.className="room-msg ok";}
+          else if(d.state==="held"){msg.textContent="This room is being claimed right now. If the claim isn't finished in 30 minutes, it opens up.";msg.className="room-msg err";}
+          else {msg.textContent="That name is taken — try one of these:";msg.className="room-msg err";showSuggest(n);}
+        }).catch(function(){ if(input.value===n){msg.textContent="Looks good — tap Claim and it's held for you for 30 minutes.";msg.className="room-msg ok";} });
+      },300);
+      return true;
+    }
+    input.addEventListener('input',validate); validate();
+    form.addEventListener('submit',function(e){
+      var n=input.value.trim().toLowerCase();
+      if(!localCheck(n).ok){e.preventDefault();validate();input.focus();return;}
+      try{sessionStorage.setItem('convoco_room',n);sessionStorage.setItem('convoco_hold_until',String(Date.now()+30*60*1000));}catch(_){}
+    });
+  }
+  wire('claim-form','room-input','room-msg','room-suggest');
+  wire('claim-form-2','room-input-2','room-msg-2','room-suggest-2');
+  var bar=document.getElementById('stickybar');
+  if(bar){addEventListener('scroll',function(){bar.classList.toggle('on',scrollY>480);},{passive:true});}
+  var vid=document.getElementById('hero-video'),pp=document.getElementById('pp-btn');
+  if(vid&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){vid.removeAttribute('autoplay');vid.pause();if(pp)pp.textContent='▶';}
+  if(vid&&pp){pp.addEventListener('click',function(){if(vid.paused){vid.play();pp.textContent='❚❚';pp.setAttribute('aria-label','Pause the film');}else{vid.pause();pp.textContent='▶';pp.setAttribute('aria-label','Play the film');}});}
+})();
 </script>
 </body></html>

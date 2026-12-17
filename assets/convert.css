@@ -1,0 +1,106 @@
+/* Convoco — sitewide conversion layer (convert.css)
+   Pairs with /assets/convert.js. Integrate on every page with:
+     <link rel="stylesheet" href="/assets/convert.css">
+     <script src="/assets/convert.js" defer></script>
+
+   Brand law enforced here:
+   - Claim button is white background / navy #0B1026 text.
+   - The agent lime is NEVER used in this file (agent-attributed elements
+     only; a claim bar is a control, not an agent element).
+   - Mobile only (max-width: 640px, matching the homepage stickybar breakpoint).
+   - Respects env(safe-area-inset-bottom); body padding while the bar is
+     visible is handled in convert.js via the .convoco-bar-on body class.
+*/
+
+/* ---------- Injected claim bar (pages without their own #stickybar) ---------- */
+
+.convoco-claimbar {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .convoco-claimbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(11, 16, 38, 0.94);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid #232b52;
+    color: #fff;
+    font-family: inherit;
+    transform: translateY(110%);
+    transition: transform 0.3s ease;
+  }
+
+  .convoco-claimbar.convoco-on {
+    transform: none;
+  }
+
+  /* A claim form is on screen: the bar always yields. */
+  .convoco-claimbar.convoco-suppressed {
+    transform: translateY(110%);
+  }
+
+  .convoco-claimbar-micro {
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: #b9c3ea;
+  }
+
+  .convoco-claimbar-btn {
+    background: #fff;
+    color: #0b1026;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    border-radius: 0.65rem;
+    padding: 0.7rem 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .convoco-claimbar-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  /* While any claim bar is visible on mobile, push page content clear of it
+     so footer text is never permanently covered. The bar is ~4.1rem tall;
+     7.25rem = the pages' existing 3rem bottom padding + bar height + slack,
+     plus the device safe area. convert.js toggles this class in sync with
+     actual bar visibility (including form suppression on the homepage). */
+  body.convoco-bar-on {
+    padding-bottom: calc(7.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- Homepage #stickybar enhancement ---------- */
+
+/* convert.js adds .convoco-suppressed to the existing homepage bar whenever a
+   claim form is intersecting the viewport. The homepage bar's own .on class
+   (scroll > 480px, inline script) is left untouched; suppression wins. */
+.stickybar.convoco-suppressed {
+  transform: translateY(110%) !important;
+}
+
+/* ---------- Reduced motion ---------- */
+
+/* No transitions at all: the bar only ever shows/hides instantly. */
+@media (prefers-reduced-motion: reduce) {
+  .convoco-claimbar {
+    transition: none;
+  }
+  .stickybar.convoco-suppressed {
+    transition: none;
+  }
+}

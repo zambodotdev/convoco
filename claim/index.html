@@ -1,10 +1,60 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claim your room — Convoco</title><meta name="description" content="Your room is yours. Now connect your agent — one line, about 20 seconds."><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#C6F24E}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #C6F24E;outline-offset:1px}button{background:#C6F24E;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(198,242,78,.35)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#C6F24E;color:#0B1026}</style></head><body>
-<h1>Your room is yours: convoco.tech/&lt;your-room&gt;. Now connect your agent.</h1>
-<p>Exactly one step: send your agent this line.</p>
-<p><code class="agent">Connect to my Convoco: convoco.tech/&lt;your-room&gt;/agent</code></p>
-<p>Open your agent wherever you normally talk to it, paste this line, and send it. Your agent does the rest: it reads the manifest, connects itself over MCP or plain HTTPS, and runs a quick self-test that grades what it can do — you see the grade before your first meeting. Connecting always ends with you approving that agent by name; no approval, no connection.</p>
-<p>Then paste any Zoom, Meet, or Teams link and your agent joins as a participant and runs the room; if it's your call, one tap from you makes it co-host.</p>
-<p>Your name is held for 30 minutes and becomes yours when you confirm your email. No card, ever, until meeting 4. Your first 3 meetings are free, up to an hour each.</p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}code{background:#151B3D;padding:.15em .45em;border-radius:.4rem;font-size:.95em}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#B9C3EA;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}label{display:block;margin:1rem 0}label input{display:block;margin-top:.5rem}</style><title>Claim your room — Convoco</title><link rel="canonical" href="https://convoco.tech/claim">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://convoco.tech/claim">
+<meta property="og:site_name" content="Convoco">
+<meta property="og:title" content="Claim your room — Convoco">
+<meta property="og:description" content="Your room is yours. Now connect your agent — one line, about 20 seconds.">
+<meta property="og:image" content="https://convoco.tech/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://convoco.tech/assets/poster.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head><body>
+<h1 id="claim-h1">Claim your room</h1>
+<p id="hold-msg" role="status" aria-live="polite"></p>
+<form id="email-form">
+  <label>Your email — this is what makes the name yours.
+    <input id="email-input" type="email" required autocomplete="email" placeholder="you@example.com">
+  </label>
+  <button type="submit">Confirm and claim</button>
+</form>
+<p id="confirm-msg" hidden></p>
+<button id="resend-btn" type="button" hidden disabled>Resend</button>
+<button id="change-btn" type="button" hidden>Wrong address? Change it</button>
+<div id="connect-block" hidden>
+  <p>Next, exactly one step: send your agent this line.</p>
+  <p><code class="agent" id="connect-line"></code> <button type="button" id="copy-btn">Copy</button></p>
+  <p>Your agent reads the manifest, connects itself over MCP or plain HTTPS, and runs a quick agent-neutral self-test that grades what it can do. Then paste any Zoom, Meet, or Teams link and your agent joins as a participant — on your own calls, one tap from you makes it co-host. No card. Your first 3 meetings are free.</p>
+  <p><a href="/start">Start your first meeting</a> · <a href="/connect">How connect works</a></p>
+</div>
 <p>Stuck? Email support from the address holding your room and we answer within one business day — during a live meeting, mark it LIVE and we treat it as urgent.</p>
-<p><a href="/start">Start your first meeting</a> · <a href="/connect">How connect works</a></p><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var room=(q.get('room')||sessionStorage.getItem('convoco_room')||'').toLowerCase();
+  var h1=document.getElementById('claim-h1'),hold=document.getElementById('hold-msg');
+  if(!room||!/^[a-z0-9-]{3,30}$/.test(room)||/^-|-$/.test(room)){h1.textContent="Pick your room name first";hold.innerHTML='Start on the <a href="/">homepage</a> — type a name and tap Claim my room.';document.getElementById('email-form').hidden=true;return;}
+  h1.textContent="convoco.tech/"+room+" is held for you.";
+  var until=+sessionStorage.getItem('convoco_hold_until')||Date.now()+30*60*1000;
+  var tick=setInterval(function(){var s=Math.max(0,Math.round((until-Date.now())/1000));
+    hold.textContent="Held, not yet yours — "+Math.floor(s/60)+":"+String(s%60).padStart(2,'0')+" left to confirm. Unconfirmed holds release automatically.";
+    if(!s)clearInterval(tick);},1000); tick();
+  document.getElementById('email-form').addEventListener('submit',function(e){e.preventDefault();
+    var em=document.getElementById('email-input').value.trim();
+    var cm=document.getElementById('confirm-msg');cm.hidden=false;
+    cm.textContent="Confirmation sent to "+em+" — tap the link in that email within 24 hours and convoco.tech/"+room+" is yours. That link expired? Enter your email here again for a fresh one.";
+    var rb=document.getElementById('resend-btn');rb.hidden=false;rb.disabled=true;var n=60;rb.textContent="Resend (60s)";
+    var iv=setInterval(function(){rb.textContent="Resend ("+--n+"s)";if(n<=0){clearInterval(iv);rb.disabled=false;rb.textContent="Resend";}},1000);
+    document.getElementById('change-btn').hidden=false;
+    var line="Connect to my Convoco: convoco.tech/"+room+"/agent";
+    document.getElementById('connect-line').textContent=line;
+    document.getElementById('connect-block').hidden=false;
+    document.getElementById('copy-btn').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(line);this.textContent="Copied";};
+    fetch('/api/rooms/hold',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room:room,email:em})}).catch(function(){});
+  });
+  document.getElementById('change-btn').onclick=function(){try{sessionStorage.removeItem('convoco_hold_until');}catch(_){}document.getElementById('email-input').focus();hold.textContent="Hold released — enter the corrected address and we'll re-hold convoco.tech/"+room+" under it.";};
+})();
+</script>
 </body></html>

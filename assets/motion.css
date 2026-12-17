@@ -1,0 +1,135 @@
+/* ============================================================
+   Convoco — shared motion layer (assets/motion.css)
+   Opt in per page with ONE link:
+     <link rel="stylesheet" href="/assets/motion.css">
+   plus assets/motion.js for scroll-reveal (see eng/motion-notes.md).
+
+   Brand law enforced here:
+   - Ink navy #0B1026 base; signal lime #C6F24E appears ONLY in
+     .agent-pulse (agent-attributed elements: agent tile, agent
+     chat name, live pulse dot, receipt check). Never on human
+     controls, buttons, or links — those stay white / periwinkle.
+   - Claim button stays white bg / navy text (untouched here).
+
+   Safety law enforced here:
+   - No-JS = fully visible. Every hidden start state is scoped
+     under html.js-motion, a class only motion.js adds. If the
+     script is absent, blocked, or throws, nothing is ever hidden.
+   - prefers-reduced-motion disables EVERYTHING below (final
+     block): no animation, no transition, no smooth scroll, and
+     [data-rv] forced fully visible.
+   - Motion uses transform + opacity only (no layout thrash).
+   ============================================================ */
+
+:root{
+  --cv-lime:#C6F24E;
+  --cv-ink:#0B1026;
+  --cv-rise:.7s ease;          /* matches homepage rise feel */
+  --cv-reveal:.6s ease;
+}
+
+/* ---------- (d) smooth in-page anchor scrolling ---------- */
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:1rem;
+}
+
+/* ---------- (a) scroll-reveal ----------
+   Default (no .js-motion): [data-rv] is just a normal, visible
+   element — no rules apply at all.
+   With .js-motion (JS live): starts hidden, .rv-in reveals it.
+   Stagger: data-rv="1..4" steps the transition delay. A bare
+   data-rv (or any other value) reveals with no extra delay.
+   Reset the 1..4 cycle for each new sibling group. */
+html.js-motion [data-rv]{
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity var(--cv-reveal),transform var(--cv-reveal);
+  will-change:opacity,transform;
+}
+html.js-motion [data-rv="1"]{transition-delay:.06s}
+html.js-motion [data-rv="2"]{transition-delay:.14s}
+html.js-motion [data-rv="3"]{transition-delay:.22s}
+html.js-motion [data-rv="4"]{transition-delay:.30s}
+html.js-motion [data-rv].rv-in{
+  opacity:1;
+  transform:none;
+}
+
+/* ---------- (b) hero entrance utilities ----------
+   Same feel as the homepage inline rise keyframes
+   (14px lift, .7s ease, .08s stagger steps). Pure CSS —
+   runs on page load with no JS, ends fully visible.
+   Usage: class="enter" , class="enter enter-2" , etc. */
+@keyframes cv-rise{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
+.enter{animation:cv-rise var(--cv-rise) both}
+.enter-1{animation-delay:.08s}
+.enter-2{animation-delay:.16s}
+.enter-3{animation-delay:.24s}
+.enter-4{animation-delay:.32s}
+
+/* ---------- (c) claim-form interaction polish ----------
+   Additive only: augments the pages' existing inline styles.
+   Link motion.css AFTER the page's inline <style> so the
+   :active / glow rules below win ties. White only — no lime
+   on any human control, ever. */
+
+/* Input focus glow: the existing white outline, plus a soft halo. */
+input:focus,textarea:focus,select:focus{
+  outline:2px solid #fff;
+  outline-offset:1px;
+  box-shadow:0 0 0 4px rgba(255,255,255,.12);
+}
+/* Homepage room field: the input itself is outline-free by design;
+   the wrapper carries the focus ring — give it the same halo. */
+.room-field:focus-within{
+  box-shadow:0 0 0 4px rgba(255,255,255,.10);
+}
+
+/* Button press: micro-scale on press (hover lift already exists
+   in the pages' inline CSS; this layers the press on top). */
+button:active,.sbtn:active{
+  transform:scale(.97);
+}
+button,.sbtn{
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+
+/* Success / status message fade-in. */
+@keyframes cv-fade{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:none}
+}
+.fade-in{animation:cv-fade .35s ease both}
+.room-msg.ok{animation:cv-fade .35s ease both}
+#confirm-msg:not([hidden]){animation:cv-fade .4s ease both}
+
+/* ---------- (e) agent pulse — AGENT-ATTRIBUTED ONLY ----------
+   Signal lime pulse, identical ring to the homepage live dot.
+   Allowed: agent tile, agent chat name, live pulse dot,
+   receipt check marks / verify badge.
+   FORBIDDEN: buttons, links, inputs, or any human control. */
+@keyframes cv-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(198,242,78,.45)}
+  55%{box-shadow:0 0 0 7px rgba(198,242,78,0)}
+}
+.agent-pulse{animation:cv-pulse 1.6s ease-in-out infinite}
+
+/* ---------- reduced motion: EVERYTHING off ----------
+   No animation, no transition, no smooth scroll — and reveal
+   targets forced fully visible so nothing can stay hidden. */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation:none !important;
+    transition:none !important;
+  }
+  html.js-motion [data-rv],[data-rv]{
+    opacity:1 !important;
+    transform:none !important;
+  }
+  button:active,.sbtn:active{transform:none}
+}
