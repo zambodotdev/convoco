@@ -335,6 +335,10 @@ When your meeting ends, you get a list of everything your agent did and who aske
 - Receipts: https://convoco.tech/receipts
 - AI agent co-host: https://convoco.tech/ai-agent-co-host, what an AI agent co-host is: your own agent in your meeting as co-host, running the work while you talk, and how Convoco gives any capable agent that seat.
 - Meeting receipt: https://convoco.tech/meeting-receipt, what a meeting receipt is: the checkable list of everything your agent did in the meeting and who asked it to do it, delivered when the meeting ends.
+- What a meeting receipt proves: https://convoco.tech/what-a-meeting-receipt-proves, the long version: what the receipt proves, how anyone checks it, the wrap's separate provenance, and the three things it honestly does not cover.
+- Inside an agent-run meeting: https://convoco.tech/inside-an-agent-run-meeting, a real launch-day Zoom call told beat by beat from its public receipt, join to co-host to wrap to receipt.
+- The AI notetaker alternative: https://convoco.tech/ai-notetaker-alternative, why a co-host that does the work live replaces the notetaker that hands the work back afterwards.
+- What an agent-run meeting room costs: https://convoco.tech/what-an-agent-run-meeting-room-costs, the full price breakdown: what counts as a meeting, what never does, per-meeting math, payment, and canceling.
 - Compare: https://convoco.tech/compare, bring-your-own-agent co-hosts, compared: how Convoco's AI agent co-host and meeting receipt stack up against the other ways agents join meetings.
 - Compatibility: https://convoco.tech/compatibility, which agents can run a Convoco: the grade system (full co-host, chat-and-share, listen-only), the three proven agent shapes (MCP-native 15/15, plain-HTTPS 6/6, shell-only listen-only 5/5) with their test outcomes, and the self-test that sets an agent's grade of record.
 - Claude as your meeting co-host: https://convoco.tech/claude-meeting-co-host

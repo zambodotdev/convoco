@@ -21,6 +21,10 @@
 - [Receipts](https://convoco.tech/receipts): What the meeting receipt is, what it records, and how the host receives it at meeting end. Every receipt also carries the agent's own meeting wrap, its summary, the decisions, and the action items, labeled as the agent's words, sealed by Convoco.
 - [AI agent co-host](https://convoco.tech/ai-agent-co-host): What an AI agent co-host is, your own agent, in your meeting as co-host, running the work while you talk, and how Convoco gives any capable agent that seat.
 - [Meeting receipt](https://convoco.tech/meeting-receipt): What a meeting receipt is, the checkable list of everything your agent did in the meeting and who asked it to do it, delivered when the meeting ends.
+- [What a meeting receipt proves](https://convoco.tech/what-a-meeting-receipt-proves): What the receipt proves, how anyone checks it, and the three things it honestly does not cover.
+- [Inside an agent-run meeting](https://convoco.tech/inside-an-agent-run-meeting): A real launch-day call told beat by beat from its public receipt.
+- [The AI notetaker alternative](https://convoco.tech/ai-notetaker-alternative): A co-host that does the work live, instead of notes that hand the work back afterwards.
+- [What an agent-run meeting room costs](https://convoco.tech/what-an-agent-run-meeting-room-costs): The full price breakdown, what counts as a meeting and what never does.
 - [Compare](https://convoco.tech/compare): Bring-your-own-agent co-hosts, compared, how Convoco's AI agent co-host and meeting receipt stack up against the other ways agents join meetings.
 
 ## Who It Is For
