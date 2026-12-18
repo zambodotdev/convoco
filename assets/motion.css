@@ -107,6 +107,20 @@ button,.sbtn{
 .room-msg.ok{animation:cv-fade .35s ease both}
 #confirm-msg:not([hidden]){animation:cv-fade .4s ease both}
 
+/* ---------- (f) final-polish shared details ----------
+   One treatment on every page that loads this sheet:
+   balanced headings (no orphaned one-word last lines),
+   a designed disabled state for buttons, no grey tap
+   flash on touch, and a navy scrollbar in palette. */
+h1,h2{text-wrap:balance}
+*{-webkit-tap-highlight-color:transparent}
+html{scrollbar-color:#2A3565 #0B1026}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0B1026}
+::-webkit-scrollbar-thumb{background:#2A3565;border-radius:5px;border:2px solid #0B1026}
+button[disabled]{opacity:.5;cursor:default}
+button[disabled]:hover{transform:none;box-shadow:none}
+
 /* ---------- (e) agent pulse — AGENT-ATTRIBUTED ONLY ----------
    Signal lime pulse, identical ring to the homepage live dot.
    Allowed: agent tile, agent chat name, live pulse dot,
