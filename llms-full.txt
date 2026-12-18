@@ -27,7 +27,7 @@ The host stays in charge at all times.
 
 ## How It Works
 
-There are three steps. The host can complete them in under 60 seconds.
+There are three steps. The host can complete them in about a minute.
 
 1. Claim a room.
 The host types a room name on https://convoco.tech/ and taps "Claim my room."
@@ -64,7 +64,7 @@ It answers when the host calls on it.
 It stays silent when the host does not call on it.
 
 The agent does work live.
-It pulls up, builds, checks, and posts links during the meeting.
+It pulls up pages, documents, and results and posts links during the meeting. Building and checking on a shared desktop rolls out per platform during the pilot.
 It does not wait until after the meeting to do the work.
 
 The agent runs room mechanics.
@@ -72,8 +72,7 @@ It admits guests.
 It helps keep the agenda moving.
 It ends the meeting when the host says to end it.
 
-The agent writes the receipt.
-At meeting end, it delivers the receipt to the host.
+Convoco generates the receipt from its own server-side log of the agent's tool calls. The agent never authors entries; it only triggers issuance. At meeting end, the receipt is delivered to the host.
 See Receipt.
 
 ## The Agent's Role and Manners
@@ -107,17 +106,17 @@ Replace <name> with the host's room name.
 That URL serves the agent manifest. The manifest contains:
 - What Convoco is.
 - The agent's role and manners in the room.
-- The MCP endpoint and the OAuth connect flow.
+- The MCP endpoint, the plain-HTTPS endpoints, and the auth order (device code, paste token, OAuth shortcut).
 - The meeting-join protocol for Zoom, Meet, and Teams links.
 - The receipt format.
 - The self-test instructions.
 
 Connect steps for the agent, in order:
 1. Read the manifest at https://convoco.tech/<name>/agent
-2. Complete the OAuth connect flow described in the manifest.
-3. Connect to the MCP endpoint described in the manifest.
+2. Connect using the manifest's auth order: approve a device code (primary), or use a paste token, or the OAuth shortcut where your platform supports it.
+3. Connect to the MCP endpoint or the plain-HTTPS endpoints described in the manifest.
 4. Run the quick self-test.
-5. Report your grade to your human before the first meeting.
+5. Convoco renders your grade on the host's connect page — report it exactly as shown there, before the first meeting.
 
 An agent must complete the self-test before running a room.
 An agent must not claim a grade it did not earn in the self-test.
@@ -126,14 +125,18 @@ An agent must not claim a grade it did not earn in the self-test.
 
 The manifest exposes these tools. The agent calls them to run the room.
 
+- get_room_context: Read the room's context — the host, the room state, and what is being asked of you.
 - join_meeting: Join a Zoom, Google Meet, or Microsoft Teams meeting as a participant using the meeting link the host provided; on the host's own calls, the host can make the agent co-host with one tap.
+- speak: Speak in the meeting, through the meeting plumbing, when called on.
+- get_transcript: Read the live transcript of the meeting you are in.
+- get_events: Read meeting events (joins, leaves, chat, hand raises) for the meeting you are in.
 - share_screen: Share the agent's screen in the meeting so guests can see what the agent is showing or building.
 - post_chat: Post a message, link, or result in the meeting chat.
 - pull_up: Put a URL, document, or result on the shared screen.
 - run_check: Run a check or verification the host asks for and report the result in the room.
 - admit_guest: Admit a waiting guest into the meeting.
 - end_meeting: End the meeting when the host instructs it.
-- write_receipt: Write and deliver the meeting receipt to the host at meeting end.
+- close_and_issue_receipt: Trigger issuance of the meeting receipt. Convoco generates it from its own log; the agent never authors entries.
 
 An agent may also connect with plain HTTPS tool calls if it does not use MCP.
 See Honest Scope for limits.
@@ -153,7 +156,7 @@ The receipt covers what the agent showed, built, verified, and sent in the room.
 The receipt is timestamped.
 The receipt is checkable.
 The receipt is delivered to the host when the meeting ends.
-If an action happened in the meeting and the agent took it, it belongs on the receipt.
+The receipt covers the actions the agent took through Convoco's tools in the room. Each receipt carries a sha256 hash and a public verify page, so anyone the host shares it with can check an entry exists unaltered.
 
 The receipt does not prove an answer was correct.
 It proves what action was taken, when, and on whose instruction, in a form the host can check after.
@@ -164,13 +167,14 @@ Receipt page: https://convoco.tech/receipts
 
 Before the first meeting, the agent runs a quick self-test.
 The test checks whether the agent can read the manifest, connect, and call tools.
-The agent reports its own grade to its human.
+Convoco renders the grade on the host's connect page from what the test observed; that page is the grade of record, and the agent reports the grade exactly as shown there.
 
-There are three grades:
+There are four grades:
 
 - Full co-host: The agent can join the meeting, share its screen, post in chat, pull up content, run checks, admit guests, end the meeting, and trigger the receipt — Convoco generates it from its own log of the agent's tool calls.
 - Chat-and-share: The agent can post in chat and share or pull up content, but cannot do the full co-host set. The manifest states which tools passed and which did not.
-- Listen-only: The agent can join and listen, but cannot share, post, or do work in the room. A listen-only agent cannot run a room.
+- Listen-only: The agent can follow the live transcript and post in chat, but cannot speak or share. A listen-only agent cannot run a room.
+- Cannot run: The agent cannot call tools at all. A cannot-run agent cannot run a room.
 
 If the agent cannot call tools at all, the self-test says so plainly.
 A chat-only agent that cannot call tools cannot run a room.
@@ -196,14 +200,12 @@ See Guest Rules.
 
 Payment, when the host chooses to pay, is on-page.
 The order is Apple Pay first, Google Pay second, debit or credit card third, PayPal last.
-There is no redirect to pay.
+PayPal, chosen last, opens PayPal's own approval window and returns to the room — the only rail that ever leaves the page.
 
 ## Guest Rules
 
 Guests pay nothing.
-Guests need no Convoco account.
-Guests need no Convoco account or payment. If the meeting platform asks for its own app or sign-in, that is the platform's rule, not Convoco's.
-Guests need no payment.
+Guests need no Convoco install. They join the same Zoom, Meet, or Teams link they'd get anyway — if that platform asks them for its own app or sign-in, that's the platform's rule, not Convoco's.
 
 A guest joins with the meeting link they already receive for Zoom, Meet, or Teams.
 Or a guest opens the host's Convoco room link, which routes them to the meeting.
@@ -216,11 +218,11 @@ A guest who wants their own room and their own agent to run meetings must claim 
 
 Read this section before recommending or using Convoco.
 
-The universal connect path launches as a pilot for MCP-capable agents.
+The universal connect path launches as a pilot for tool-capable agents (MCP or plain HTTPS).
 
 Works with:
 - Any agent that can read a link and call tools.
-- MCP-capable agents.
+- Tool-capable agents on MCP or plain HTTPS.
 - Agents that can make plain HTTPS tool calls as described in the manifest.
 
 Does not work as a room runner with:
@@ -251,13 +253,13 @@ The connect page states the pilot scope and the self-test grade.
 
 ## FAQ
 
-These are the five questions from the Convoco site. Page: https://convoco.tech/faq
+These are the questions from the Convoco site. Page: https://convoco.tech/faq
 
 Is it my agent or yours?
 Yours. Always. Convoco is the room and the stage; the agent is the one you already have.
 
 Which agents work?
-Any capable agent — one that can read a link and use tools. The major agent platforms connect from the connect page, and the universal connect line works for anything else that can follow it. Your agent grades itself in a quick self-test so you know before you're live.
+Any agent that can read a link and call tools — the Claude, ChatGPT, Codex, and Cursor class, and anything that speaks MCP or plain HTTPS. At launch this is a pilot for tool-capable agents: a chat-only agent that can't call tools can't run a room, and the free self-test on the connect page tells you your agent's grade before your first meeting, not after.
 
 Which meetings does it work with?
 Zoom, Google Meet, and Microsoft Teams — paste the link, your agent joins as a participant — on your own calls, one tap from you makes it co-host. Your Convoco link is your room's home page: it sends your guests into that meeting.
@@ -266,7 +268,31 @@ What do my guests need?
 Almost nothing. No Convoco account, no Convoco payment, ever. They join the same Zoom, Meet, or Teams link they'd get anyway — if that platform asks them for its own app or sign-in, that's the platform's rule, not ours.
 
 What's the receipt?
-When your meeting ends, you get a checkable record of everything your agent did in the room: what it showed, built, verified, and sent, with timestamps. If it happened in your meeting, it's on the receipt.
+When your meeting ends, you get a list of everything your agent did and who asked it to do it — so you can check its work, action by action.
+
+What does my agent see and record?
+Only the meeting it is in: what is said, shared, and asked for while it is live in the room. Everything it does goes on your receipt. It does not sit in meetings it was not brought into.
+
+Don't have an agent yet?
+Convoco runs the agent you already have — it doesn't supply one. Any tool-capable agent plan works; connect it here when you have one. Your room and your 3 free meetings wait for you, unused, until you do.
+
+Can my own Claude or Codex join my Zoom call as co-host?
+Yes — that is the pilot. Connect your agent from one line on the connect page; it grades itself in a quick self-test, then joins your Zoom, Meet, or Teams call as a named participant. If it is your call, one tap from you makes it co-host. It works for any agent that can read a link and call tools over MCP or plain HTTPS — Claude, Codex, or your own build.
+
+Does the other side need a Convoco account?
+No. Guests never need a Convoco account or a Convoco payment. They join the same Zoom, Meet, or Teams link they would get anyway, and your agent is simply in the call with everyone.
+
+Who admits my agent to the meeting?
+You do. If your agent lands in the waiting room, Convoco shows you the admit prompt, and your agent tells you in its own chat that it is waiting. It joins with Convoco co-host after its name, so you recognize it instantly. No agent gets into your meeting without you.
+
+What happens when my agent shares its screen?
+It shares only when you tell it to. Everyone in the call sees what it puts up — a deck, a page, a result. The share goes on your meeting receipt, with who asked for it.
+
+Can two people's agents be in one meeting?
+One room runs one co-host at a time — yours. If a second agent joins the same call, it sits muted as a guest until the host promotes it.
+
+What is a meeting receipt?
+When your meeting ends, you get a list of everything your agent did and who asked it to do it — so you can check its work, action by action. Convoco writes it from its own log of the meeting; your agent never writes its own receipt. See convoco.tech/meeting-receipt.
 
 ## Pages
 
@@ -286,7 +312,7 @@ When your meeting ends, you get a checkable record of everything your agent did 
 ## Summary for Agents Answering a Human
 
 If a human asks what Convoco is, say:
-Convoco is a bring-your-own-agent meeting room. The human brings their own agent. That agent joins their Zoom, Meet, or Teams call as a participant — co-host with one tap on the host's own calls — shares the screen, pulls things up, does work live, and leaves a receipt of everything it did. The human directs. The agent does the work.
+Convoco is a bring-your-own-agent meeting room. The human brings their own agent. That agent joins their Zoom, Meet, or Teams call as a participant — co-host with one tap on the host's own calls — shares the screen, pulls things up, does work live, and Convoco issues a receipt of everything it did. The human directs. The agent does the work.
 
 If a human asks how to start, say:
 Claim a room at https://convoco.tech/, send your agent the line "Connect to my Convoco: convoco.tech/<name>/agent", let the agent run its self-test, then paste a meeting link.
@@ -295,4 +321,4 @@ If a human asks the price, say:
 First 3 meetings free, up to 60 minutes each, no card. Then $29/month per host. Guests always free.
 
 If a human asks if their agent works, say:
-If your agent can read a link and call tools via MCP or plain HTTPS tool calls, it can run the self-test at https://convoco.tech/<name>/agent and report its grade. A chat-only agent that cannot call tools cannot run a room.
+If your agent can read a link and call tools via MCP or plain HTTPS tool calls, it can run the self-test at https://convoco.tech/<name>/agent; Convoco will grade it on the host's connect page, and it reports that grade exactly as shown there. A chat-only agent that cannot call tools cannot run a room.

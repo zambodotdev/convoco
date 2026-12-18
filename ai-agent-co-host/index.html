@@ -1,18 +1,22 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI agent co-host — Convoco</title><meta name="description" content="An AI agent co-host is your own agent, in your meeting as a visible co-host: it shares the screen, does the work live while you host, and hands you a receipt when it ends."><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#151B3D;border:1px solid #2A3565;border-radius:.5rem;padding:.7rem .9rem;display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><link rel="canonical" href="https://convoco.tech/ai-agent-co-host">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><title>AI agent co-host — Convoco</title><meta name="description" content="An AI agent co-host is your own agent, in your meeting as a visible co-host: it shares the screen, does the work live while you host, and hands you a receipt when it ends."><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#151B3D;border:1px solid #2A3565;border-radius:.5rem;padding:.7rem .9rem;display:inline-block;max-width:100%;overflow-wrap:anywhere}.wordmark{font-family:"Sora","Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.35rem;color:#fff}</style>
+<link rel="stylesheet" href="/assets/motion.css">
+<link rel="stylesheet" href="/assets/convert.css"><link rel="canonical" href="https://convoco.tech/ai-agent-co-host">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://convoco.tech/ai-agent-co-host">
 <meta property="og:site_name" content="Convoco">
 <meta property="og:title" content="AI agent co-host — Convoco">
 <meta property="og:description" content="An AI agent co-host is your own agent, in your meeting as a visible co-host: it shares the screen, does the work live while you host, and hands you a receipt when it ends.">
-<meta property="og:image" content="https://convoco.tech/assets/poster.jpg">
+<meta property="og:image" content="https://convoco.tech/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://convoco.tech/assets/poster.jpg">
+<meta name="twitter:image" content="https://convoco.tech/assets/og.jpg">
+<meta name="twitter:title" content="AI agent co-host — Convoco">
+<meta name="twitter:description" content="An AI agent co-host is your own agent, in your meeting as a visible co-host: it shares the screen, does the work live while you host, and hands you a receipt when it ends.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-</head><body>
-<h1>AI agent co-host</h1>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head><body><header><span class="wordmark">convoco</span></header>
+<h1 class="enter">AI agent co-host</h1>
 <p>An <strong>AI agent co-host</strong> is your own AI agent, in your meeting as a visible co-host. It shares the screen, pulls things up the second you ask, answers out loud and in chat when you call on it, and does the work live — while you stay the host and just talk. When the meeting ends, you get a <a href="/meeting-receipt">receipt</a> of everything it did.</p>
 <p>Three words in that definition do the work: <em>your own</em>, <em>visible</em>, and <em>co-host</em>. Most products calling themselves meeting agents drop at least one of them.</p>
 <h2>Co-host, not notetaker</h2>
@@ -27,4 +31,6 @@
 <p>First 3 meetings free, up to an hour each. No card. Then $29/month per host. Guests always free.</p>
 <p><a href="/">Back to Convoco</a> · <a href="/compare">Compare the models</a> · <a href="/meeting-receipt">The meeting receipt</a> · <a href="/connect">Connect your agent</a></p>
 <footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
+<script src="/assets/motion.js" defer></script>
+<script src="/assets/convert.js" defer></script>
 </body></html>
