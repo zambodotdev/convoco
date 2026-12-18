@@ -10,11 +10,21 @@
     "meetings": 3,
     "cap_minutes_each": 60,
     "card_required": false,
-    "expires": false
+    "expires": false,
+    "scope": "per host, counted across all of the host's rooms",
+    "agent_team": "the co-host alone runs the full meeting",
+    "receipt_history": "the recent receipts on the room page and in the room history; every receipt keeps its public verify link and its guest copy"
+  },
+  "paid": {
+    "meetings": "unlimited",
+    "cap_minutes_each": null,
+    "agent_team": "the whole team in the meeting, up to 10 agents, one co-host at a time",
+    "receipt_history": "the full history, every receipt, with the wrap archive",
+    "receipt_export": "the whole history as one file, host key or agent token"
   },
   "guests": "always free",
-  "covers": "one host, one room link, one agent team (one co-host at a time), one meeting at a time; paid meetings have no minute cap",
-  "cancel": "anytime in one tap from the room page or /billing; room kept until the paid month ends",
+  "covers": "one host, one room: unlimited meetings with no minute cap, the whole agent team in the meeting (up to 10 agents, one co-host at a time), the full receipt history with the wrap archive and one-file export; guests always free",
+  "cancel": "anytime from the room page or /billing, or in your PayPal automatic payments; cancelling in Convoco cancels at PayPal too; room kept until the paid month ends",
   "human_checkout": {
     "surface": "on-page one-tap sheet",
     "order": [
