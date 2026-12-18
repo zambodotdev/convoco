@@ -110,10 +110,45 @@
   function onApprove(data) {
     /* Activation script (pack §5.3): sheet resolves, the meeting the host
        was starting starts on the same pasted link. The subscription ID is
-       kept on the mount for the activation service to pick up. */
+       kept on the mount for the activation service to pick up.
+       Friction law: the payer lands on ONE success state — one line that
+       says what happens next, plus the room link. No hunting. */
     mount.setAttribute("data-subscription-id", data && data.subscriptionID ? data.subscriptionID : "");
     mount.setAttribute("data-state", "paid");
-    flash(section("payment-success"));
+    lockAll(false);
+    var room = mount.getAttribute("data-room") || "";
+    var paid = section("convoco-paid");
+    if (paid) {
+      var link = section("convoco-paid-room");
+      var next = section("convoco-paid-next");
+      if (room && link) {
+        link.href = "/" + room;
+        link.textContent = "Go to your room — convoco.tech/" + room;
+      }
+      if (room && next) {
+        next.textContent = "convoco.tech/" + room + " is live. Your agent joins your next meeting on the same pasted link — nothing to redo.";
+      }
+      paid.hidden = false;
+    }
+    ["convoco-rail-applepay", "convoco-rail-googlepay", "convoco-rail-card", "convoco-rail-paypal"].forEach(function (id) {
+      var el = section(id); if (el) el.hidden = true;
+    });
+    var fb = section("convoco-checkout-fallback"); if (fb) fb.hidden = true;
+    var note = section("convoco-rails-note"); if (note) note.hidden = true;
+    var banner = section("convoco-context"); if (banner) banner.hidden = true;
+    if (paid) flash(paid);
+  }
+
+  function onSdkError() {
+    /* The SDK itself failed to load: no payment was attempted, so the
+       decline script would be a lie. Say exactly what happened, keep the
+       room context on screen, charge nothing. */
+    lockAll(false);
+    var fb = section("convoco-checkout-fallback");
+    if (fb) {
+      fb.hidden = false;
+      fb.textContent = "Payment options couldn't load — check your connection and refresh this page. Nothing was charged.";
+    }
   }
 
   function renderRails(paypal) {
@@ -146,6 +181,22 @@
     });
   }
 
+  /* The fallback button must never look pressable while it is dead:
+     the moment the sheet is configured, it becomes a disabled loading
+     state until the first real rail renders over it. */
+  (function loadingState() {
+    var fb = section("convoco-checkout-fallback");
+    var btn = fb ? fb.querySelector("button") : null;
+    if (!btn) return;
+    btn.disabled = true;
+    btn.textContent = "";
+    var sp = document.createElement("span");
+    sp.className = "loadspin";
+    sp.setAttribute("aria-hidden", "true");
+    btn.appendChild(sp);
+    btn.appendChild(document.createTextNode("Loading secure payment options…"));
+  })();
+
   /* Test seam: a stub SDK (same Buttons surface) can be injected before
      this script to render-test the sheet with no real credentials. In
      production nothing sets CONVOCO_PAYPAL_STUB and the real SDK loads. */
@@ -160,7 +211,8 @@
     "&vault=true&intent=subscription&components=buttons" +
     "&currency=" + encodeURIComponent(cfg.currency || "USD");
   sdk.async = true;
+  if ("fetchPriority" in sdk) sdk.fetchPriority = "high";
   sdk.onload = function () { if (window.paypal) renderRails(window.paypal); };
-  sdk.onerror = onError;
+  sdk.onerror = onSdkError;
   document.head.appendChild(sdk);
 })();
