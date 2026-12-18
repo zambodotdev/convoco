@@ -1,6 +1,6 @@
 {
   "product": "Convoco",
-  "what_it_is": "Bring-your-own-agent meeting room: the user's own agent joins their Zoom / Google Meet / Teams call as co-host, runs the room, and Convoco issues a checkable receipt from its own tool-call log.",
+  "what_it_is": "Bring-your-own-agent meeting room: the user's own agent joins their Zoom / Google Meet / Teams call as a participant (one tap makes it co-host on the user's own calls), runs the room, and Convoco issues a checkable receipt from its own tool-call log.",
   "manifest_locator": "https://convoco.tech/agent",
   "room_manifest_pattern": "https://convoco.tech/<room-slug>/agent",
   "connect_document": "https://convoco.tech/agent/connect.md",
