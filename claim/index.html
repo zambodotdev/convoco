@@ -51,17 +51,32 @@
   var h1=document.getElementById('claim-h1'),hold=document.getElementById('hold-msg');
   if(!room||!/^[a-z0-9-]{3,30}$/.test(room)||/^-|-$/.test(room)){h1.textContent="Pick your room name first";hold.innerHTML='Start on the <a href="/">homepage</a> — type a name and tap Claim my room.';document.getElementById('email-form').hidden=true;return;}
   h1.textContent="Claim convoco.tech/"+room;
-  hold.textContent="Not recorded yet — enter your email below and tap Confirm and claim to record your hold request for convoco.tech/"+room+". When it records, your connect line appears on this page. That connect line is the record of your claim, so save it.";
-  /* INTERIM CLAIM BRIDGE (FormSubmit) — this is NOT the §2.2 backend.
-     Until the product core deploys, a claim on this page is a hold REQUEST recorded
-     by email: the POST below delivers a claim record to the claims inbox
-     (via the FormSubmit alias endpoint) and FormSubmit sends
-     the claimant a confirmation email (autoresponse) carrying their personalized
-     connect line and room link. There is no dynamic hold, no live availability
-     check, and no confirmation-link state behind this page yet — the inbox record
-     is the claim of record. Activated 2026-12-17; see SILVER-PLATTER.md. */
+  hold.textContent="Not recorded yet — enter your email below and tap Confirm and claim to record your claim for convoco.tech/"+room+". When it records, your connect line appears on this page. That connect line is the record of your claim, so save it.";
+  /* CORE-NATIVE CLAIM — the claim POST goes to the product core's own
+     claim endpoint, which creates the room in its store BEFORE it
+     answers: when the success state renders below, the room is real
+     and an agent connecting with the line works immediately. The
+     core's stored room is the claim of record.
+     (This replaced the interim FormSubmit email bridge on 2026-12-18.
+     The bridge intermittently ate real claims — HTTP 500 after ~40s
+     with no record anywhere; funnel audit G6. The FormSubmit POST
+     still fires, but only as a notification copy AFTER a successful
+     claim — see notifyCopy().) */
+  var CLAIM_ENDPOINT='/api/v1/rooms/claim';
   var FS_ENDPOINT='https://formsubmit.co/ajax/fa77c6ff36ff9b9e47f043f9a47d900b';
-  var lastPayload=null;
+  var lastPayload=null,lastEmail='';
+  function notifyCopy(){
+    /* Notification copy only: delivers the claims-inbox record and
+       triggers the confirmation email to the claimant. Fire-and-forget
+       by design — its failure or timeout can never block, delay, or
+       fail a claim, because the claim already recorded in the core
+       before this fires. */
+    if(!lastPayload)return;
+    try{
+      var p=fetch(FS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(lastPayload)});
+      if(p&&p.catch)p.catch(function(){});
+    }catch(_){}
+  }
   function startResendTimer(){
     var rb=document.getElementById('resend-btn');rb.hidden=false;rb.disabled=true;var n=60;rb.textContent="Resend the claim (60s)";
     var iv=setInterval(function(){rb.textContent="Resend the claim ("+--n+"s)";if(n<=0){clearInterval(iv);rb.disabled=false;rb.textContent="Resend the claim";}},1000);
@@ -70,65 +85,88 @@
     var cm=document.getElementById('confirm-msg');cm.hidden=false;cm.textContent='';
     var s=document.createElement('span');s.className='spin';s.setAttribute('aria-hidden','true');
     cm.appendChild(s);
-    cm.appendChild(document.createTextNode('Recording your claim — the claim service can take up to a minute to answer. Stay on this page; your connect line appears right here the moment it records.'));
+    cm.appendChild(document.createTextNode('Recording your claim — your connect line appears right here the moment it records.'));
   }
-  function sendClaim(payload,em){
+  var claimInFlight=false;
+  function sendClaim(em){
+    /* In-flight guard, on top of the self-disabling submit button:
+       even a submit that somehow fires twice in one tick (or while a
+       claim is still recording) becomes one claim. The endpoint is
+       idempotent besides — a re-claim returns already_yours — so no
+       path here can double-claim a room. */
+    if(claimInFlight)return;
+    claimInFlight=true;
     var form=document.getElementById('email-form');
     var btn=form.querySelector('button[type="submit"]');
     btn.disabled=true;btn.textContent='Recording…';
     setProgress();
-    /* The claim bridge sometimes answers 500 after a long wait without
-       recording anything (observed live twice, 2026-12-18 funnel audit:
-       36-49s waits, no inbox record). A claimant should not have to
-       notice and retry by hand: retry twice on its own inside the same
-       progress state, and show the honest error only after the third
-       failure. A duplicate record from a retried success is harmless —
-       the inbox dedupes by room, and the connect line is identical. */
     var attempt=0;
     function tryOnce(){
       attempt++;
-      return fetch(FS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){return r.json();})
-      .then(function(j){
-        if(!j||String(j.success)!=="true")throw new Error("not recorded");
-        return j;
+      return fetch(CLAIM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({slug:room,host_email:em})})
+      .then(function(r){
+        return r.json().catch(function(){return {};}).then(function(j){return {status:r.status,body:j||{}};});
+      })
+      .then(function(res){
+        var j=res.body;
+        if(res.status===201||(res.status===200&&j.state==='already_yours'))return j;
+        var err=new Error(j.error||('http_'+res.status));err.status=res.status;err.body=j;throw err;
       })
       .catch(function(err){
-        if(attempt>=3)throw err;
+        /* One quiet retry, and only when there is no definitive answer
+           (network failure or a 5xx): the claim endpoint is idempotent
+           for the same name+email — a re-claim returns already_yours —
+           so a retry can never double-claim. A real answer from the
+           core (taken, invalid, rate-limited) is shown, never retried. */
+        var retryable=!err.status||err.status>=500;
+        if(!retryable||attempt>=2)throw err;
         var cm=document.getElementById('confirm-msg');cm.hidden=false;cm.textContent='';
         var s=document.createElement('span');s.className='spin';s.setAttribute('aria-hidden','true');
         cm.appendChild(s);
-        cm.appendChild(document.createTextNode('The claim service did not answer cleanly — retrying on its own (attempt '+(attempt+1)+' of 3). Stay on this page; your connect line appears right here the moment it records.'));
-        return new Promise(function(res){setTimeout(res,3000);}).then(tryOnce);
+        cm.appendChild(document.createTextNode('The claim service did not answer — retrying once on its own. Stay on this page; your connect line appears right here the moment it records.'));
+        return new Promise(function(res2){setTimeout(res2,1500);}).then(tryOnce);
       });
     }
     return tryOnce()
     .then(function(j){
+      claimInFlight=false;
       var cm=document.getElementById('confirm-msg');cm.hidden=false;cm.textContent='';
       var h=document.createElement('h2');h.className='ok-h';
       var chk=document.createElement('span');chk.className='ok-check';chk.setAttribute('aria-hidden','true');chk.textContent='✓';
       h.appendChild(chk);h.appendChild(document.createTextNode('Your claim is recorded'));
       var p=document.createElement('p');
-      p.textContent="Hold request recorded for convoco.tech/"+room+". Your connect line is below. It is the record of your claim, so save it now. Anything unclear, email support@convoco.tech and we will sort it.";
+      p.textContent="Claim recorded for convoco.tech/"+room+". Your connect line is below. It is the record of your claim, so save it now. Anything unclear, email support@convoco.tech and we will sort it.";
       cm.appendChild(h);cm.appendChild(p);
       document.getElementById('hold-msg').hidden=true;
       form.hidden=true;
-      var line="Connect to my Convoco: convoco.tech/"+room+"/agent";
+      var line=j.connect_line||("Connect to my Convoco: https://convoco.tech/"+room+"/agent");
       document.getElementById('connect-line').textContent=line;
       document.getElementById('connect-block').hidden=false;
       document.getElementById('copy-btn').onclick=function(){if(window.convocoCopy){convocoCopy(line,this);}else if(navigator.clipboard){navigator.clipboard.writeText(line);this.textContent="Copied";}};
       document.getElementById('change-btn').hidden=false;
+      notifyCopy();
       startResendTimer();
     })
-    .catch(function(){
+    .catch(function(err){
+      claimInFlight=false;
       var cm=document.getElementById('confirm-msg');cm.hidden=false;
-      cm.textContent="That didn't record just now — nothing was claimed. Email support@convoco.tech with the room name convoco.tech/"+room+" and we will record your claim by hand.";
+      if(err&&err.status===409){
+        cm.textContent="convoco.tech/"+room+" is already claimed under a different email address — the name is taken. If you claimed this name earlier, re-enter the exact email you claimed it with and your connect line comes right back. If you typed that email wrong, email support@convoco.tech and we will move the room to the right address.";
+      }else if(err&&err.status===429){
+        cm.textContent="Too many claims from this connection in a short window — wait a few minutes and tap Confirm and claim again. Nothing was claimed yet.";
+      }else{
+        cm.textContent="That didn't record just now — nothing was claimed. Email support@convoco.tech with the room name convoco.tech/"+room+" and we will record your claim by hand.";
+      }
       btn.disabled=false;btn.textContent='Confirm and claim';
     });
   }
   document.getElementById('email-form').addEventListener('submit',function(e){e.preventDefault();
     var em=document.getElementById('email-input').value.trim();
-    var line="Connect to my Convoco: convoco.tech/"+room+"/agent";
+    var line="Connect to my Convoco: https://convoco.tech/"+room+"/agent";
+    lastEmail=em;
+    /* The notification-copy payload (inbox record + the claimant's
+       confirmation email). Built on every submit; fired by
+       notifyCopy() only after the core has recorded the claim. */
     lastPayload={
       name:room,
       email:em,
@@ -138,19 +176,19 @@
       _subject:"Convoco claim: convoco.tech/"+room,
       _template:"table",
       _captcha:"false",
-      _autoresponse:"Your Convoco claim is recorded.\n\nRoom: convoco.tech/"+room+"\nRoom link: https://convoco.tech/"+room+"/connect\n\nSend your agent this line to connect it:\n"+line+"\n\nYour agent reads the manifest at that address, connects itself over MCP or plain HTTPS, and runs a quick self-test. Then paste any Zoom, Meet, or Teams link to start meeting #1 — the first 3 meetings are free, up to an hour each, no card."
+      _autoresponse:"Your Convoco claim is recorded.\n\nRoom: convoco.tech/"+room+"\nRoom link: https://convoco.tech/"+room+"/connect\n\nSend your agent this line to connect it:\n"+line+"\n\nYour agent reads the manifest at that address, connects itself over MCP or plain HTTPS, and runs a quick self-test. Then paste any Zoom, Meet, or Teams link to start meeting #1 — the first 3 meetings are free, up to an hour each, no card.\n\nYour plan, receipts, and cancelling live on your room page and at https://convoco.tech/billing."
     };
-    sendClaim(lastPayload,em);
+    sendClaim(em);
   });
   document.getElementById('resend-btn').addEventListener('click',function(){
-    if(!lastPayload)return;
-    sendClaim(lastPayload,lastPayload.email);
+    if(!lastEmail)return;
+    sendClaim(lastEmail);
   });
   document.getElementById('change-btn').onclick=function(){
     var form=document.getElementById('email-form');form.hidden=false;
     var btn=form.querySelector('button[type="submit"]');btn.disabled=false;btn.textContent='Confirm and claim';
     hold.hidden=false;
-    hold.textContent="Enter the corrected address and tap Confirm and claim to record the hold request for convoco.tech/"+room+" under it instead.";
+    hold.textContent="Enter the corrected address and tap Confirm and claim. If this room is already recorded under the first address, you will see exactly that here — and support can move it.";
     var cm=document.getElementById('confirm-msg');cm.hidden=true;cm.textContent='';
     document.getElementById('connect-block').hidden=true;
     document.getElementById('email-input').focus();

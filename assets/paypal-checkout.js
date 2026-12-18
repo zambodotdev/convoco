@@ -101,15 +101,37 @@
   function onError() {
     /* Decline script (pack §5.3): the sheet never closes, no meeting is
        counted, nothing was charged, rails stay in order. After three
-       failed attempts the email-me-a-link option joins the sheet. */
+       failed attempts the take-it-to-another-device option joins the
+       sheet: a copy button carrying this sheet's own URL (room and
+       reason included) — a recovery the page itself performs, not an
+       email it merely promises. */
     attempts += 1;
     lockAll(false);
     flash(section("payment-decline"));
     if (attempts >= 3) {
-      var em = section("payment-email-link");
+      var em = section("payment-alt-device");
       if (em) em.hidden = false;
     }
   }
+
+  /* The alt-device copy button: copies this sheet's exact URL so the
+     payer can open it on another device with the room already on it. */
+  (function wireCopyLink() {
+    var btn = section("payment-copy-link");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var url = window.location.href;
+      if (window.convocoCopy) { window.convocoCopy(url, btn); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          var old = btn.textContent; btn.textContent = "Copied";
+          window.setTimeout(function () { btn.textContent = old; }, 2200);
+        }, function () { btn.textContent = "Long-press the address bar to copy this page's link"; });
+      } else {
+        btn.textContent = "Long-press the address bar to copy this page's link";
+      }
+    });
+  })();
 
   function onApprove(data) {
     /* Activation script (pack §5.3): sheet resolves, the meeting the host
@@ -169,7 +191,16 @@
         createSubscription: function (data, actions) {
           if (locked) return; /* duplicate-tap guard: one room, one subscription */
           lockAll(true);
-          return actions.subscription.create({ plan_id: cfg.planId });
+          /* custom_id is the binding the activation webhook resolves the
+             room through (the service matches live events by the custom_id
+             PayPal itself carried from this create call). Without it, a
+             paid subscription could never be attributed to its room. The
+             room gate below guarantees a room is always set before any
+             rail can render, so this is never empty in practice. */
+          return actions.subscription.create({
+            plan_id: cfg.planId,
+            custom_id: mount.getAttribute("data-room") || undefined
+          });
         },
         onApprove: onApprove,
         onError: onError,
@@ -188,7 +219,7 @@
   /* The fallback button must never look pressable while it is dead:
      the moment the sheet is configured, it becomes a disabled loading
      state until the first real rail renders over it. */
-  (function loadingState() {
+  function loadingState() {
     var fb = section("convoco-checkout-fallback");
     var btn = fb ? fb.querySelector("button") : null;
     if (!btn) return;
@@ -199,24 +230,68 @@
     sp.setAttribute("aria-hidden", "true");
     btn.appendChild(sp);
     btn.appendChild(document.createTextNode("Loading secure payment options…"));
-  })();
-
-  /* Test seam: a stub SDK (same Buttons surface) can be injected before
-     this script to render-test the sheet with no real credentials. In
-     production nothing sets CONVOCO_PAYPAL_STUB and the real SDK loads. */
-  if (window.CONVOCO_PAYPAL_STUB) {
-    renderRails(window.CONVOCO_PAYPAL_STUB);
-    return;
   }
 
-  var sdk = document.createElement("script");
-  sdk.src =
-    "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(cfg.clientId) +
-    "&vault=true&intent=subscription&components=buttons" +
-    "&currency=" + encodeURIComponent(cfg.currency || "USD");
-  sdk.async = true;
-  if ("fetchPriority" in sdk) sdk.fetchPriority = "high";
-  sdk.onload = function () { if (window.paypal) renderRails(window.paypal); };
-  sdk.onerror = onSdkError;
-  document.head.appendChild(sdk);
+  function startCheckout() {
+    loadingState();
+    /* Test seam: a stub SDK (same Buttons surface) can be injected before
+       this script to render-test the sheet with no real credentials. In
+       production nothing sets CONVOCO_PAYPAL_STUB and the real SDK loads. */
+    if (window.CONVOCO_PAYPAL_STUB) {
+      renderRails(window.CONVOCO_PAYPAL_STUB);
+      return;
+    }
+    var sdk = document.createElement("script");
+    sdk.src =
+      "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(cfg.clientId) +
+      "&vault=true&intent=subscription&components=buttons" +
+      "&currency=" + encodeURIComponent(cfg.currency || "USD");
+    sdk.async = true;
+    if ("fetchPriority" in sdk) sdk.fetchPriority = "high";
+    sdk.onload = function () { if (window.paypal) renderRails(window.paypal); };
+    sdk.onerror = onSdkError;
+    document.head.appendChild(sdk);
+  }
+
+  /* The room gate. The designed arrival carries the room in the URL (the
+     agent's handoff link) and this gate never appears: zero fields, as
+     the friction law requires. A bare arrival — someone typed /upgrade,
+     or a forwarded link lost its query — must never be able to pay into
+     the void: a subscription created without its room in custom_id can
+     never be attributed to a room, so the rails stay unrendered until a
+     valid room name is entered. One field, only in the case that would
+     otherwise be an orphaned payment. */
+  if (mount.getAttribute("data-room")) {
+    startCheckout();
+  } else {
+    var fb0 = section("convoco-checkout-fallback");
+    var btn0 = fb0 ? fb0.querySelector("button") : null;
+    if (btn0) { btn0.disabled = true; btn0.textContent = "Enter your room name to continue"; }
+    var gate = document.createElement("div");
+    gate.id = "convoco-room-gate";
+    gate.innerHTML =
+      '<label>Your room name — the payment has to land on your room.<br>' +
+      '<input id="convoco-room-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-room" style="margin:8px 0 10px"></label>' +
+      '<p style="margin:0 0 6px">It is the name in your room link, convoco.tech/&lt;name&gt; — your agent has it, and it is on your room page.</p>';
+    mount.insertBefore(gate, mount.firstChild);
+    var roomInput = gate.querySelector("#convoco-room-input");
+    var gateTimer = null;
+    if (roomInput) roomInput.addEventListener("input", function () {
+      if (gateTimer) window.clearTimeout(gateTimer);
+      gateTimer = window.setTimeout(function () {
+        var v = (roomInput.value || "").trim().toLowerCase();
+        if (!/^[a-z0-9]([a-z0-9-]{0,28}[a-z0-9])?$/.test(v) || v.length < 3) return;
+        mount.setAttribute("data-room", v);
+        var banner = section("convoco-context");
+        if (banner) {
+          banner.innerHTML =
+            "Room: <strong>convoco.tech/" + v + "</strong>. One tap below and your agent is back in your meetings." +
+            ' After you pay, head back to <a href="/' + v + '/connect">your room page</a>.';
+          banner.hidden = false;
+        }
+        gate.hidden = true;
+        startCheckout();
+      }, 700);
+    });
+  }
 })();

@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><title>Billing — Convoco</title><meta name="description" content="Manage or cancel your Convoco room. Cancel in one tap from your room page or here — cancelled here and at PayPal, and you keep the room until the paid month ends.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><title>Billing — Convoco</title><meta name="description" content="Manage or cancel your Convoco room. Cancel from your room page, here, or at PayPal — cancelling in Convoco cancels at PayPal too, and you keep the room until the paid month ends.">
 <link rel="canonical" href="https://convoco.tech/billing">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://convoco.tech/billing">
 <meta property="og:site_name" content="Convoco">
 <meta property="og:title" content="Billing — Convoco">
-<meta property="og:description" content="Manage or cancel your Convoco room. Cancel in one tap from your room page or here — cancelled here and at PayPal, and you keep the room until the paid month ends.">
+<meta property="og:description" content="Manage or cancel your Convoco room. Cancel from your room page, here, or at PayPal — cancelling in Convoco cancels at PayPal too, and you keep the room until the paid month ends.">
 <meta property="og:image" content="https://convoco.tech/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://convoco.tech/assets/og.jpg">
 <meta name="twitter:title" content="Billing — Convoco">
-<meta name="twitter:description" content="Manage or cancel your Convoco room. Cancel in one tap from your room page or here — cancelled here and at PayPal, and you keep the room until the paid month ends.">
+<meta name="twitter:description" content="Manage or cancel your Convoco room. Cancel from your room page, here, or at PayPal — cancelling in Convoco cancels at PayPal too, and you keep the room until the paid month ends.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -24,10 +24,29 @@
 <link rel="stylesheet" href="/assets/motion.css">
 <link rel="stylesheet" href="/assets/convert.css"></head><body><header><span class="wordmark">convoco</span></header>
 <h1 class="enter">Billing — your room, your call.</h1>
-<p>Your room: <strong>convoco.tech/&lt;your-room&gt;</strong>. Plan: $29/month, renews automatically on the same date each month until you cancel. Tax may apply.</p>
+<p>Your room: <strong>convoco.tech/&lt;your-room&gt;</strong>. Plan: $29/month per host, renews automatically on the same date each month until you cancel. Tax may apply. Guests never pay.</p>
 <h2>Cancel</h2>
-<p>Cancel anytime in one tap from your room page or here on /billing. The result is exactly this: Cancelled here and at PayPal, effective at the end of the paid month. You keep your room until the paid month ends — your agent keeps joining — and after that it stops renewing and no further charge can be taken. No retention flow, no dark patterns.</p>
-<p>You can also cancel directly at PayPal — it cancels the same one subscription, and your room updates from PayPal's cancellation the same way:</p><p><a href="https://www.paypal.com/myaccount/autopay" style="display:inline-block;background:#fff;color:#0B1026;font-weight:700;padding:.85rem 1.1rem;border-radius:.65rem;text-decoration:none">Cancel at PayPal instead</a></p><p>That link opens your PayPal automatic payments, signed in as you. Either route, there is only the one subscription, and cancelling it once cancels it everywhere.</p>
+<p>Three routes, one subscription — cancelling by any of them cancels the same thing, and the result is exactly this: the renewal stops, you keep your room until the paid month ends — your agent keeps joining — and after that it stops renewing and no further charge can be taken. Your receipts stay readable at their public links. No retention flow, no dark patterns.</p>
+<p><strong>Here, or on your room page.</strong> Your room page carries this same form. The host key is the credential that came with your room when you claimed it — it proves the room is yours, so the cancel can be one submit instead of a support thread.</p>
+<form id="billing-cancel-form" method="post" action="">
+<label style="display:block;margin:1rem 0">Room name<br><input id="bc-room" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-room" required style="margin-top:.5rem"></label>
+<label style="display:block;margin:1rem 0">Host key<br><input id="bc-key" name="host_key" type="password" autocomplete="off" required style="margin-top:.5rem"></label>
+<p>Cancelling stops the renewal here and at PayPal in the same action. You keep the room until the paid month ends.</p>
+<button type="submit">Cancel my subscription</button>
+<noscript><p>This form needs JavaScript to address your room — the PayPal and email routes below work without it.</p></noscript>
+</form>
+<script>
+(function(){
+  var f=document.getElementById('billing-cancel-form');
+  if(!f)return;
+  f.addEventListener('submit',function(){
+    var room=(document.getElementById('bc-room').value||'').trim().toLowerCase();
+    f.action='/'+room+'/billing/cancel';
+  });
+})();
+</script>
+<p><strong>At PayPal.</strong> You can also cancel directly at PayPal — it cancels the same one subscription, and your room updates from PayPal's cancellation the same way:</p><p><a href="https://www.paypal.com/myaccount/autopay" style="display:inline-block;background:#fff;color:#0B1026;font-weight:700;padding:.85rem 1.1rem;border-radius:.65rem;text-decoration:none">Cancel at PayPal instead</a></p><p>That link opens your PayPal automatic payments, signed in as you. Either route, there is only the one subscription, and cancelling it once cancels it everywhere.</p>
+<p><strong>By email.</strong> Email <a href="mailto:support@convoco.tech">support@convoco.tech</a> from the address holding your room and we cancel it for you and confirm by reply.</p>
 <h2>If a payment fails</h2>
 <p>If a renewal payment doesn't go through, the failure is recorded on your room the moment PayPal reports it, and your room stays on until the paid period ends — there is no instant cutoff. Your plan state carries a renewal link for your room (convoco.tech/upgrade?room=&lt;your-room&gt;&amp;reason=renewal_failed), and your agent can hand it to you: open it, tap to pay, confirm, and the room is paid again when PayPal confirms — nothing to re-paste, re-claim, or reconnect. Your room page and your receipts stay yours; nothing is deleted.</p>
 <h2>Refunds</h2>
