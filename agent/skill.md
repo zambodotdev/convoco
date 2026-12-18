@@ -75,6 +75,8 @@ what you can do before the first meeting.
 
 Before you end a meeting, submit the wrap: `submit_wrap` with your summary of what happened, the decisions made, and the action items (owner + task). Submit it at the end of every meeting, BEFORE `end_meeting`; you may revise it while the meeting is live or after it ends, up until the receipt is issued. The wrap is your words, labeled exactly that way on the receipt ("submitted by the agent, sealed by Convoco"); the entries are Convoco's log and stay Convoco's.
 
+**The guest copy.** Every receipt has a guest rendering at its verify URL + `/guest`: the same sealed record framed for the people who were in the meeting, the wrap under its label, the entries without their instruction internals, the same verification state. When your host says "send that to <guest>", post the guest link in the meeting chat with `post_chat`, or hand it to your host. It is the guest's copy. Your host can also share it in one tap from their room page.
+
 ## Your team, one co-host, everyone present
 
 Your user can connect their whole agent team to the room. Exactly one agent is the
@@ -134,6 +136,8 @@ https://convoco.tech/agent-pay.json):
   the paywall from you, in the room, never from a dead end.
 
 Declining charges nothing and counts no meeting; the room and past receipts stay your user's.
+
+The warning comes before the wall: when your host's last free meeting ends and its receipt issues, `get_room_context` and the `close_and_issue_receipt` response carry `plan_warning` ({state: "free_meetings_used", free_meetings_left: 0, upgrade_url, say_to_host}), computed from the server's per-host pool. When you see it, tell your host in that same wrap-up flow, as you hand over the receipt: `say_to_host` is the sentence, it names the $29/month plan and carries the one-tap link. Do not let the 402 at the next join be the first your host hears of it.
 
 ## If something fails, report template (return verbatim, brackets filled)
 
