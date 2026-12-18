@@ -162,7 +162,7 @@
         link.textContent = "Go to your room page — convoco.tech/" + room + "/connect";
       }
       if (room && next) {
-        next.textContent = "convoco.tech/" + room + " is live. Your agent joins your next meeting on the same pasted link — nothing to redo.";
+        next.textContent = "convoco.tech/" + room + " turns on the moment PayPal's confirmation reaches Convoco — the plan state shows on the room page, and your agent joins your next meeting on the same pasted link. Nothing to redo.";
       }
       paid.hidden = false;
     }
