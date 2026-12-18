@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><meta name="description" content="Your room is yours. Now connect your agent — one line."><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}code{background:#151B3D;padding:.15em .45em;border-radius:.4rem;font-size:.95em}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em;overflow-wrap:anywhere}#hold-msg,#confirm-msg{overflow-wrap:anywhere}h2{font-size:clamp(1.4rem,4vw,1.8rem);margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#B9C3EA;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}label{display:block;margin:1rem 0}label input{display:block;margin-top:.5rem}.wordmark{font-family:"Sora","Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.35rem;color:#fff}</style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><meta name="description" content="Your room is yours. Now connect your agent — one line."><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}code{background:#151B3D;padding:.15em .45em;border-radius:.4rem;font-size:.95em}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em;overflow-wrap:anywhere}#hold-msg,#confirm-msg{overflow-wrap:anywhere}h2{font-size:clamp(1.4rem,4vw,1.8rem);margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#B9C3EA;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}label{display:block;margin:1rem 0}label input{display:block;margin-top:.5rem}.wordmark{font-family:"Sora","Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.35rem;color:#fff}#confirm-msg{margin-top:1.2rem}.spin{display:inline-block;width:1.05em;height:1.05em;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-.18em;margin-right:.55em}@keyframes rot{to{transform:rotate(360deg)}}.ok-h{font-size:clamp(1.5rem,4.5vw,2rem);line-height:1.15;letter-spacing:-.01em;margin:.2em 0 .4em}.ok-check{display:inline-flex;align-items:center;justify-content:center;width:1.3em;height:1.3em;border:2px solid #C6F24E;color:#C6F24E;border-radius:50%;font-size:.68em;margin-right:.45em;vertical-align:.16em}@media (prefers-reduced-motion:reduce){.spin{animation:none}}input::placeholder{color:#9AA6D8;opacity:1}</style>
 <link rel="stylesheet" href="/assets/motion.css">
 <link rel="stylesheet" href="/assets/convert.css"><title>Claim your room — Convoco</title><link rel="canonical" href="https://convoco.tech/claim">
 <meta property="og:type" content="website">
@@ -25,8 +25,8 @@
   <button type="submit">Confirm and claim</button>
 </form>
 <p><em>3 meetings free, up to an hour each. No card. Then $29/month. Guests always free.</em></p>
-<p id="confirm-msg" hidden></p>
-<button id="resend-btn" type="button" hidden disabled>Resend</button>
+<div id="confirm-msg" hidden></div>
+<button id="resend-btn" type="button" hidden disabled>Resend confirmation email</button>
 <button id="change-btn" type="button" hidden>Wrong address? Change it</button>
 <div id="connect-block" hidden>
   <p>Next, exactly one step: send your agent this line.</p>
@@ -55,17 +55,33 @@
   var FS_ENDPOINT='https://formsubmit.co/ajax/fa77c6ff36ff9b9e47f043f9a47d900b';
   var lastPayload=null;
   function startResendTimer(){
-    var rb=document.getElementById('resend-btn');rb.hidden=false;rb.disabled=true;var n=60;rb.textContent="Resend (60s)";
-    var iv=setInterval(function(){rb.textContent="Resend ("+--n+"s)";if(n<=0){clearInterval(iv);rb.disabled=false;rb.textContent="Resend";}},1000);
+    var rb=document.getElementById('resend-btn');rb.hidden=false;rb.disabled=true;var n=60;rb.textContent="Resend confirmation email (60s)";
+    var iv=setInterval(function(){rb.textContent="Resend confirmation email ("+--n+"s)";if(n<=0){clearInterval(iv);rb.disabled=false;rb.textContent="Resend confirmation email";}},1000);
+  }
+  function setProgress(){
+    var cm=document.getElementById('confirm-msg');cm.hidden=false;cm.textContent='';
+    var s=document.createElement('span');s.className='spin';s.setAttribute('aria-hidden','true');
+    cm.appendChild(s);
+    cm.appendChild(document.createTextNode('Recording your claim — the claim service can take up to a minute to answer. Stay on this page; your connect line appears right here the moment it records.'));
   }
   function sendClaim(payload,em){
-    var cm=document.getElementById('confirm-msg');cm.hidden=false;
-    cm.textContent="Recording your claim…";
+    var form=document.getElementById('email-form');
+    var btn=form.querySelector('button[type="submit"]');
+    btn.disabled=true;btn.textContent='Recording…';
+    setProgress();
     return fetch(FS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
     .then(function(r){return r.json();})
     .then(function(j){
       if(!j||String(j.success)!=="true")throw new Error("not recorded");
-      cm.textContent="Hold request recorded for convoco.tech/"+room+". Your connect line is below. It is the record of your claim, so save it now. Anything unclear, email support@convoco.tech and we will sort it.";
+      var cm=document.getElementById('confirm-msg');cm.hidden=false;cm.textContent='';
+      var h=document.createElement('h2');h.className='ok-h';
+      var chk=document.createElement('span');chk.className='ok-check';chk.setAttribute('aria-hidden','true');chk.textContent='✓';
+      h.appendChild(chk);h.appendChild(document.createTextNode('Your claim is recorded'));
+      var p=document.createElement('p');
+      p.textContent="Hold request recorded for convoco.tech/"+room+". Your connect line is below. It is the record of your claim, so save it now. Anything unclear, email support@convoco.tech and we will sort it.";
+      cm.appendChild(h);cm.appendChild(p);
+      document.getElementById('hold-msg').hidden=true;
+      form.hidden=true;
       var line="Connect to my Convoco: convoco.tech/"+room+"/agent";
       document.getElementById('connect-line').textContent=line;
       document.getElementById('connect-block').hidden=false;
@@ -74,7 +90,9 @@
       startResendTimer();
     })
     .catch(function(){
+      var cm=document.getElementById('confirm-msg');cm.hidden=false;
       cm.textContent="That didn't record just now — nothing was claimed. Email support@convoco.tech with the room name convoco.tech/"+room+" and we will record your claim by hand.";
+      btn.disabled=false;btn.textContent='Confirm and claim';
     });
   }
   document.getElementById('email-form').addEventListener('submit',function(e){e.preventDefault();
@@ -97,7 +115,15 @@
     if(!lastPayload)return;
     sendClaim(lastPayload,lastPayload.email);
   });
-  document.getElementById('change-btn').onclick=function(){document.getElementById('email-input').focus();hold.textContent="Enter the corrected address and tap Confirm and claim to record the hold request for convoco.tech/"+room+" under it instead.";};
+  document.getElementById('change-btn').onclick=function(){
+    var form=document.getElementById('email-form');form.hidden=false;
+    var btn=form.querySelector('button[type="submit"]');btn.disabled=false;btn.textContent='Confirm and claim';
+    hold.hidden=false;
+    hold.textContent="Enter the corrected address and tap Confirm and claim to record the hold request for convoco.tech/"+room+" under it instead.";
+    var cm=document.getElementById('confirm-msg');cm.hidden=true;cm.textContent='';
+    document.getElementById('connect-block').hidden=true;
+    document.getElementById('email-input').focus();
+  };
 })();
 </script>
 <script src="/assets/motion.js" defer></script>
