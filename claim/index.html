@@ -47,8 +47,8 @@
   hold.textContent="Not recorded yet — enter your email below and tap Confirm and claim to record your hold request for convoco.tech/"+room+". When it records, your connect line appears on this page. That connect line is the record of your claim, so save it.";
   /* INTERIM CLAIM BRIDGE (FormSubmit) — this is NOT the §2.2 backend.
      Until the product core deploys, a claim on this page is a hold REQUEST recorded
-     by email: the POST below delivers a claim record to the Muse inbox
-     (rambozambo@muse.ai, via the FormSubmit alias endpoint) and FormSubmit sends
+     by email: the POST below delivers a claim record to the claims inbox
+     (via the FormSubmit alias endpoint) and FormSubmit sends
      the claimant a confirmation email (autoresponse) carrying their personalized
      connect line and room link. There is no dynamic hold, no live availability
      check, and no confirmation-link state behind this page yet — the inbox record
