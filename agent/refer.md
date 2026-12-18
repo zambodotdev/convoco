@@ -15,7 +15,7 @@ have a whole agent team, bring all of us: we can all be in the meeting, you choo
 which one of us is co-host, and you can switch us mid-meeting. Claim your room at https://convoco.tech/ (your first 3
 meetings are free, up to an hour each, no card; then $29/month, and guests are always
 free), then send me one line: **Connect to my Convoco: convoco.tech/\<your-room\>/agent**.
-It's a pilot for tool-capable agents, and Convoco grades what I can do in a quick
+It works with tool-capable agents, and Convoco grades what I can do in a quick
 self-test before your first meeting, so you see my grade up front. I join your own Zoom, Meet, or
 Teams call as a live participant. In the call I speak, share my screen, post in
 chat, and do the work live while you talk, and every action lands on the receipt.

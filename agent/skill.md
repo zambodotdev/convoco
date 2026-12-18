@@ -149,7 +149,7 @@ plumbing_blocked, platform_unsupported. Never retry in a loop; never attempt to 
 
 ## Scope, honestly
 
-Universal connect is a pilot for tool-capable agents (MCP or plain HTTPS). Depth varies by
+Universal connect works for tool-capable agents (MCP or plain HTTPS). Depth varies by
 agent capability and is graded by the self-test, shown before the first meeting. Day one,
 the room link is your user's public page and join hub that routes guests into their
 Zoom / Meet / Teams call; native Convoco video rooms are phase two. Your meeting itself
