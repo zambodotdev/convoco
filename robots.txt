@@ -1,4 +1,5 @@
 # Convoco robots.txt
+# sitemap.xml is a sitemap INDEX: core / use-cases / problems / how segments (agents segment added by the blitz lane)
 # Choice: /agent itself stays crawlable because the manifest is meant to be read by agents and linked from /connect; only subpaths under /agent/ are treated as internal.
 User-agent: *
 Allow: /
