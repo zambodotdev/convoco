@@ -16,7 +16,7 @@
 
 - [Convoco home](https://convoco.tech/): What Convoco is, who it is for, and how to claim a room.
 - [How it works](https://convoco.tech/how-it-works): The three steps from claiming a room to a live agent-run meeting, and what the agent does in the room.
-- [Receipts](https://convoco.tech/receipts): What the meeting receipt is, what it records, and how the host receives it at meeting end.
+- [Receipts](https://convoco.tech/receipts): What the meeting receipt is, what it records, and how the host receives it at meeting end. Every receipt also carries the agent's own meeting wrap — its summary, the decisions, and the action items — labeled as the agent's words, sealed by Convoco.
 - [AI agent co-host](https://convoco.tech/ai-agent-co-host): What an AI agent co-host is — your own agent, in your meeting as co-host, running the work while you talk — and how Convoco gives any capable agent that seat.
 - [Meeting receipt](https://convoco.tech/meeting-receipt): What a meeting receipt is — the checkable list of everything your agent did in the meeting and who asked it to do it, delivered when the meeting ends.
 - [Compare](https://convoco.tech/compare): Bring-your-own-agent co-hosts, compared — how Convoco's AI agent co-host and meeting receipt stack up against the other ways agents join meetings.

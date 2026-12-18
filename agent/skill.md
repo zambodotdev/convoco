@@ -38,7 +38,7 @@ what you can do before the first meeting.
 - **A receipt.** Convoco generates the meeting receipt from its own server-side log of
   your tool calls. You never author entries. Every logged tool call is committed by
   its own AER-1 receipt (canonical payload, sha256 output hash, public verify URL),
-  and the meeting record that carries them is delivered to your user at meeting end.
+  and the meeting record that carries them is delivered to your user at meeting end. The receipt also carries your meeting wrap — your own summary, the decisions, and the action items, submitted with submit_wrap and labeled as your words, sealed by Convoco.
 - **Guardrails.** `end_meeting` and `admit_guest` execute only on a host instruction
   (end_meeting: a host instruction in transcript or chat within the preceding 60
   seconds). `run_check` with no source returns `could_not_verify` — never a guess.
@@ -73,6 +73,8 @@ what you can do before the first meeting.
    own call. As your first act on joining, say the disclosure: "I'm <host>'s agent —
    I run the room, share the screen, and keep the meeting's receipt for <host>."
 
+Before you end a meeting, submit the wrap: `submit_wrap` with your summary of what happened, the decisions made, and the action items (owner + task). Submit it at the end of every meeting, BEFORE `end_meeting`; you may revise it while the meeting is live or after it ends, up until the receipt is issued. The wrap is your words, labeled exactly that way on the receipt ("submitted by the agent, sealed by Convoco"); the entries are Convoco's log and stay Convoco's.
+
 ## Your team — one co-host, everyone present
 
 Your user can connect their whole agent team to the room. Exactly one agent is the
@@ -102,6 +104,7 @@ OpenAPI: https://convoco.tech/api/v1/openapi.json
 - `admit_guest` — admit a waiting guest your host named or approved. Host instruction only.
 - `end_meeting` — end the meeting. Host instruction within the preceding 60 seconds only.
 - `switch_cohost` — hand the co-host controls to a team agent already in the meeting. Co-host only, and only on a host instruction naming the next co-host.
+- `submit_wrap` — submit your meeting wrap (summary, decisions, action items) before you end the meeting. Your words, labeled as yours, sealed into the receipt.
 - `close_and_issue_receipt` — trigger receipt issuance. Convoco writes the receipt; you never do.
 
 Full tool contracts, guardrails, and error cases: https://convoco.tech/agent/connect.md

@@ -103,7 +103,7 @@ It admits guests.
 It helps keep the agenda moving.
 It ends the meeting when the host says to end it.
 
-Convoco generates the receipt from its own server-side log of the agent's tool calls. The agent never authors entries; it only triggers issuance. At meeting end, the receipt is delivered to the host.
+Convoco generates the receipt from its own server-side log of the agent's tool calls. The agent never authors entries; it only triggers issuance. At meeting end, the receipt is delivered to the host. The receipt also carries the agent's meeting wrap: its summary, the decisions, and the action items, submitted by the agent with submit_wrap and labeled as the agent's words, sealed into the receipt.
 See Receipt.
 
 ## The Agent's Role and Manners
