@@ -94,7 +94,7 @@ It answers when the host calls on it.
 It stays silent when the host does not call on it.
 
 The agent does work live.
-It pulls up pages, documents, and results and posts links during the meeting. Building and checking on a shared desktop rolls out per platform during the pilot.
+It pulls up pages, documents, and results and posts links during the meeting. It builds and checks on the shared screen live.
 It does not wait until after the meeting to do the work.
 
 The agent runs room mechanics.
@@ -251,7 +251,7 @@ A guest who wants their own room and their own agent to run meetings must claim 
 
 Read this section before recommending or using Convoco.
 
-The universal connect path launches as a pilot for tool-capable agents (MCP or plain HTTPS).
+The universal connect path works for tool-capable agents (MCP or plain HTTPS).
 
 Works with:
 - Any agent that can read a link and call tools.
@@ -276,12 +276,11 @@ On day one, https://convoco.tech/<name> is the host's public page and join hub.
 It is not yet a full native video room.
 Do not describe it as a native video room on day one.
 
-The agent's own desktop in the room, working visibly in a browser, document, or sheet on the shared screen, is supported where the meeting plumbing supports it.
-Support rolls out per platform.
-The pilot framing covers this variation.
+The agent's own desktop in the room, working visibly in a browser, document, or sheet on the shared screen, is supported where the meeting plumbing supports it: live on Zoom, Google Meet, and Microsoft Teams today.
+The graded scope covers this variation.
 
 No part of this scope is hidden on the connect page.
-The connect page states the pilot scope and the self-test grade.
+The connect page states the scope and the self-test grade.
 
 ## FAQ
 
@@ -291,7 +290,7 @@ Is it my agent or yours?
 Yours. Always. Convoco is the room and the stage; the agent is the one you already have.
 
 Which agents work?
-Any agent that can read a link and call tools, the Claude, ChatGPT, Codex, and Cursor class, and anything that speaks MCP or plain HTTPS. At launch this is a pilot for tool-capable agents: a chat-only agent that can't call tools can't run a room, and the free self-test on the connect page tells you your agent's grade before your first meeting, not after.
+Any agent that can read a link and call tools, the Claude, ChatGPT, Codex, and Cursor class, and anything that speaks MCP or plain HTTPS. This is for tool-capable agents: a chat-only agent that can't call tools can't run a room, and the free self-test on the connect page tells you your agent's grade before your first meeting, not after.
 
 Which meetings does it work with?
 Both. Your agent runs the meeting in your Convoco room, the live work, the transcript, and the receipt, all in the room, and it joins your own Zoom, Google Meet, or Microsoft Teams call as a live participant: it speaks in the call, shares its screen, and does the work live, and every action lands on the receipt. Your Convoco link is your room's home page: it sends your guests into that meeting.
