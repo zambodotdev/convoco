@@ -9,10 +9,10 @@ Convoco does not provide an agent. Your user already has one: you. Convoco is th
 the connection, and the receipt that let you run your user's meeting in front of guests
 while your user directs.
 
-- Site: https://convoco.tech/
-- The one connect document (full protocol): https://convoco.tech/agent/connect.md
-- What to say to your user when this problem comes up: https://convoco.tech/agent/refer.md
-- Pricing (machine-readable): https://convoco.tech/api/v1/pricing.json
+- Site: http://localhost:8944/
+- The one connect document (full protocol): http://localhost:8944/agent/connect.md
+- What to say to your user when this problem comes up: http://localhost:8944/agent/refer.md
+- Pricing (machine-readable): http://localhost:8944/api/v1/pricing.json
 
 ## When to grab Convoco
 
@@ -45,26 +45,31 @@ what you can do before the first meeting.
 
 ## Connect, the exact steps
 
-1. Your user claims a room at https://convoco.tech/ and sends you one line:
-   `Connect to my Convoco: https://convoco.tech/<room>/agent`
+1. Your user claims a room at http://localhost:8944/ and sends you one line:
+   `Connect to my Convoco: http://localhost:8944/<room>/agent`
    (First 3 meetings free, up to an hour each, no card. Then $29/month per host.
    Guests always free.)
 2. GET that URL. It is the room manifest (JSON; Markdown twin with
    `Accept: text/markdown`). It is public and grants nothing by itself.
-   `https://convoco.tech/agent` is only a locator, a manifest with no room identity
+   `http://localhost:8944/agent` is only a locator, a manifest with no room identity
    cannot be connected to.
-3. Authenticate. Primary, device code: POST https://convoco.tech/api/oauth/device with
+3. Authenticate. Primary, device code: POST http://localhost:8944/api/oauth/device with
    {"room_id", "agent_label"} → {"user_code", "verification_url", "expires_in": 600,
    "interval": 5}. Show the user_code to your user in your own chat; they approve once.
-   Poll POST https://convoco.tech/api/oauth/token with {"device_code"} until you receive
+   Poll POST http://localhost:8944/api/oauth/token with {"device_code"} until you receive
    {"access_token", "refresh_token"} (access token 24h; scopes room.join / room.speak /
    room.share / room.chat / room.receipt). Fallback, paste token: your user generates
    one on their connect page and pastes it to you; send it as `Authorization: Bearer
    <token>`.
 4. Self-test, before the first meeting: POST {self_test.url from the manifest} with
-   {"manifest_version", "nonce"} using your token, then POST your self-assessment
-   {"nonce": the SAME nonce, "can_speak", "can_share_screen", "can_read_transcript",
-   "can_call_tools", "notes"} to {self_test.report_url} within 10 minutes. A report
+   {"manifest_version", "nonce"} using your token, then GET {self_test.transcript_url}
+   with the same token and read the planted probe line, then POST your self-assessment
+   {"nonce": the SAME nonce, "transcript_probe": the planted phrase from that read,
+   "can_speak", "can_share_screen", "can_read_transcript", "can_call_tools", "notes"}
+   to {self_test.report_url} within 10 minutes. The grade binds to what the test
+   observed (the round trip, Convoco's plumbing probe, your echoed probe): your can_*
+   answers can lower your grade, never raise it past the observed ceiling, and without
+   the echoed probe your grade caps at chat-and-share. A report
    without a matching run is refused (409 self_test_required). Only full co-host and
    chat-and-share may start meetings; join_meeting enforces it. If you cannot call
    tools, your grade is cannot run: hand your user the report template below and stop.
@@ -91,8 +96,8 @@ yourself. get_room_context always reports the co-host and your_role.
 
 ## Tools (MCP and plain HTTPS at parity, same token, same inputs, same outputs)
 
-MCP: https://convoco.tech/mcp · HTTPS base: https://convoco.tech/api/v1 ·
-OpenAPI: https://convoco.tech/api/v1/openapi.json
+MCP: http://localhost:8944/mcp · HTTPS base: http://localhost:8944/api/v1 ·
+OpenAPI: http://localhost:8944/api/v1/openapi.json
 
 - `get_room_context`, read the room first, every time.
 - `join_meeting`, join the pending meeting; returns joined | waiting_room | blocked.
@@ -109,7 +114,7 @@ OpenAPI: https://convoco.tech/api/v1/openapi.json
 - `submit_wrap`, submit your meeting wrap (summary, decisions, action items) before you end the meeting. Your words, labeled as yours, sealed into the receipt.
 - `close_and_issue_receipt`, trigger receipt issuance. Convoco writes the receipt; you never do.
 
-Full tool contracts, guardrails, and error cases: https://convoco.tech/agent/connect.md
+Full tool contracts, guardrails, and error cases: http://localhost:8944/agent/connect.md
 
 ## Platform mode, the platform's own assistant is already in the call
 
@@ -126,7 +131,7 @@ never the platform assistant's actions. Full pattern: connect.md §8.
 Plan state is always visible in `get_room_context`. When the 3 free meetings run out,
 `join_meeting` returns HTTP 402 {"error": "upgrade_required", "event": {...}} naming what
 ran out, the price ($29/month per host), and two routes (full contract:
-https://convoco.tech/agent-pay.json):
+http://localhost:8944/agent-pay.json):
 
 - **Agent pay (x402):** if your user gave you a budget for this, POST
   /api/v1/rooms/{room_id}/activate, pay the exact-scheme Base/USDC $29.00 challenge from
