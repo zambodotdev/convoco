@@ -3,9 +3,14 @@
 
    Brennan's payment law, implemented literally:
      Apple Pay first, Google Pay second, debit/credit card third,
-     PayPal LAST. Always on-page. Never a redirect away — except PayPal
-     itself, which opens its own approval window (its flow, labeled on
-     the page as the only rail that ever leaves). No Stripe, ever.
+     PayPal LAST. The sheet starts on this page; debit/credit card and
+     PayPal finish in PayPal's own hosted windows (its flow, labeled on
+     the page). The wallet rails render only when PayPal reports them
+     eligible on this device AND for this subscription flow — in the
+     Subscriptions-API Buttons flow PayPal currently reports them
+     ineligible regardless of configuration (payment deep sweep,
+     2026-12-18), so on most devices the card and PayPal rails are the
+     sheet. No Stripe, ever.
 
    How the order is enforced: each rail is its own PayPal Buttons instance
    in its own slot, rendered top-to-bottom in the order above. A rail
@@ -180,6 +185,25 @@
   function renderRails(paypal) {
     var fallback = document.getElementById("convoco-checkout-fallback");
     var rendered = 0;
+
+    /* Zero-rails watchdog (payment deep sweep, 2026-12-18): the SDK can
+       load fine and still leave the sheet empty — every rail ineligible
+       on this device, or every render failing. Without this, the
+       disabled "Loading secure payment options…" state would sit
+       forever at the pay moment. Six seconds after the SDK lands, if
+       nothing has rendered and the sheet is not paid, say so honestly
+       and unlock. A rail that renders late still wins: its render hides
+       the fallback (below), and the paid state replaces the sheet. */
+    window.setTimeout(function () {
+      if (rendered === 0 && mount.getAttribute("data-state") !== "paid") {
+        lockAll(false);
+        var fb = section("convoco-checkout-fallback");
+        if (fb) {
+          fb.hidden = false;
+          fb.textContent = "Payment options couldn't load for this browser — nothing was charged. Try another browser or device.";
+        }
+      }
+    }, 6000);
 
     RAILS.forEach(function (rail) {
       var host = document.getElementById(rail.slot);

@@ -229,9 +229,9 @@ Guests:
 Guests are always free.
 See Guest Rules.
 
-Payment, when the host chooses to pay, is on-page.
-The order is Apple Pay first, Google Pay second, debit or credit card third, PayPal last.
-PayPal, chosen last, opens PayPal's own approval window and returns to the room — the only rail that ever leaves the page.
+Payment, when the host chooses to pay, starts on the page.
+The order is Apple Pay first, Google Pay second, debit or credit card third, PayPal last — each rail appears on the devices that offer it.
+Debit/credit card and PayPal finish in PayPal's own secure window and return to the room.
 
 ## Guest Rules
 
