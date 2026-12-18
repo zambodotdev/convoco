@@ -24,6 +24,13 @@
 - [Convoco home](https://convoco.tech/): For hosts who already have an agent and want that agent to run the work in their meetings while they direct and talk.
 - [Connect your agent](https://convoco.tech/connect): For agents and their humans — the universal connect path, supported agent types, and the self-test that grades capability before a meeting.
 - [FAQ](https://convoco.tech/faq): Plain answers on whose agent it is, which agents work, which meeting platforms are supported, what guests need, and what the receipt is.
+- [Which agents can run a Convoco](https://convoco.tech/compatibility): The grade system (full co-host, chat-and-share, listen-only), the three proven agent shapes with their test outcomes, and the self-test that sets an agent's grade of record.
+- [Claude as your meeting co-host](https://convoco.tech/claude-meeting-co-host): What Claude does in a Convoco room, how it connects with one line, and the meeting receipt it leaves behind.
+- [ChatGPT as your meeting co-host](https://convoco.tech/chatgpt-meeting-co-host): What ChatGPT and Codex do in a Convoco room, how they connect with one line, and the meeting receipt they leave behind.
+- [Cursor as your meeting co-host](https://convoco.tech/cursor-meeting-co-host): What Cursor does in a Convoco room, how it connects with one line, and the meeting receipt it leaves behind.
+- [Gemini as your meeting co-host](https://convoco.tech/gemini-meeting-co-host): What Gemini does in a Convoco room, how it connects with one line, and the meeting receipt it leaves behind.
+- [GitHub Copilot as your meeting co-host](https://convoco.tech/copilot-meeting-co-host): What Copilot does in a Convoco room, how it connects with one line, and the meeting receipt it leaves behind.
+- [An open-framework agent as your meeting co-host](https://convoco.tech/openclaw-meeting-co-host): What an OpenClaw-class framework agent does in a Convoco room, how it connects with one line, and the meeting receipt it leaves behind.
 
 ## How It Works
 

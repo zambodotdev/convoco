@@ -331,6 +331,13 @@ When your meeting ends, you get a list of everything your agent did and who aske
 - AI agent co-host: https://convoco.tech/ai-agent-co-host — what an AI agent co-host is: your own agent in your meeting as co-host, running the work while you talk, and how Convoco gives any capable agent that seat.
 - Meeting receipt: https://convoco.tech/meeting-receipt — what a meeting receipt is: the checkable list of everything your agent did in the meeting and who asked it to do it, delivered when the meeting ends.
 - Compare: https://convoco.tech/compare — bring-your-own-agent co-hosts, compared: how Convoco's AI agent co-host and meeting receipt stack up against the other ways agents join meetings.
+- Compatibility: https://convoco.tech/compatibility — which agents can run a Convoco: the grade system (full co-host, chat-and-share, listen-only), the three proven agent shapes (MCP-native 15/15, plain-HTTPS 6/6, shell-only listen-only 5/5) with their test outcomes, and the self-test that sets an agent's grade of record.
+- Claude as your meeting co-host: https://convoco.tech/claude-meeting-co-host
+- ChatGPT as your meeting co-host: https://convoco.tech/chatgpt-meeting-co-host
+- Cursor as your meeting co-host: https://convoco.tech/cursor-meeting-co-host
+- Gemini as your meeting co-host: https://convoco.tech/gemini-meeting-co-host
+- GitHub Copilot as your meeting co-host: https://convoco.tech/copilot-meeting-co-host
+- An open-framework agent as your meeting co-host: https://convoco.tech/openclaw-meeting-co-host
 - FAQ: https://convoco.tech/faq
 - Agent manifest: https://convoco.tech/agent
 - Terms: https://convoco.tech/terms
