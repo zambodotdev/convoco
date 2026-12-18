@@ -1,0 +1,88 @@
+{
+  "format": "convoco-receipt/1.0",
+  "product": "Convoco",
+  "receipt_id": "rcpt_c7982d45ded0",
+  "room_id": "room_68cee7ff4b34",
+  "meeting": {
+    "title": "Convoco launch test call",
+    "platform": "zoom",
+    "started_at": "2026-12-18T06:44:08.431Z",
+    "ended_at": "2026-12-18T06:44:08.543Z"
+  },
+  "host": "Brennan",
+  "agent_label": "rambo",
+  "entries": [
+    {
+      "ts": "2026-12-18T06:44:08.431Z",
+      "action": "joined",
+      "detail": "Joined Zoom meeting \"Convoco launch test call\" as rambo · Convoco co-host",
+      "instructed_by": "host",
+      "result": "joined"
+    },
+    {
+      "ts": "2026-12-18T06:44:08.438Z",
+      "action": "spoke",
+      "detail": "I'm Brennan's agent — I run the room, share the screen, and keep the meeting's receipt for Brennan.",
+      "instructed_by": "host",
+      "result": "spoken 7s"
+    },
+    {
+      "ts": "2026-12-18T06:44:08.469Z",
+      "action": "admitted_guest",
+      "detail": "Admitted guest Priya",
+      "instructed_by": "host",
+      "result": "admitted"
+    },
+    {
+      "ts": "2026-12-18T06:44:08.477Z",
+      "action": "pulled_up",
+      "detail": "Pulled up http://localhost:8791/agent/connect.md",
+      "instructed_by": "host",
+      "target_url": "http://localhost:8791/agent/connect.md",
+      "result": "on screen"
+    },
+    {
+      "ts": "2026-12-18T06:44:08.480Z",
+      "action": "spoke",
+      "detail": "On screen now.",
+      "instructed_by": "host",
+      "result": "spoken 1s"
+    },
+    {
+      "ts": "2026-12-18T06:44:08.534Z",
+      "action": "ran_check",
+      "detail": "Check: \"Convoco connect document is publicly fetchable\" -> confirmed",
+      "instructed_by": "host",
+      "target_url": "http://localhost:8791/agent/connect.md",
+      "result": "confirmed"
+    },
+    {
+      "ts": "2026-12-18T06:44:08.537Z",
+      "action": "ran_check",
+      "detail": "Check: \"an unsourced claim\" -> could_not_verify",
+      "instructed_by": "host",
+      "result": "could_not_verify"
+    },
+    {
+      "ts": "2026-12-18T06:44:08.539Z",
+      "action": "posted_chat",
+      "detail": "Launch pack summary: http://localhost:8791/agent/connect.md",
+      "instructed_by": "host",
+      "result": "posted"
+    },
+    {
+      "ts": "2026-12-18T06:44:08.543Z",
+      "action": "ended",
+      "detail": "Meeting ended on host instruction",
+      "instructed_by": "host",
+      "result": "ended"
+    }
+  ],
+  "receipt_hash": "a89d1041a77ccb9954df86a205cc64f2866e6d2785c796ac02c2c3f54d740544",
+  "hash_algorithm": "sha256",
+  "canonicalization": "convoco-canonical-json/1 (entries array; fixed key order ts,action,detail,instructed_by,target_url,result; undefined fields omitted; UTF-8; no whitespace)",
+  "verify_url": "http://localhost:8791/receipts/rcpt_c7982d45ded0",
+  "how_to_verify": "Recompute sha256 over the canonical entries array (convoco-canonical-json/1) and compare it to receipt_hash — or open verify_url, where Convoco shows the same check. The receipt proves the saved record of what the agent did was not changed after the fact.",
+  "free_meetings_left_after_this_one": 3,
+  "issued_at": "2026-12-18T06:44:08.545Z"
+}
