@@ -1,9 +1,15 @@
 # Convoco robots.txt
 # sitemap.xml is a sitemap INDEX: core / use-cases / problems / how segments (agents segment added by the blitz lane)
-# Choice: /agent itself stays crawlable because the manifest is meant to be read by agents and linked from /connect; only subpaths under /agent/ are treated as internal.
+# Choice: the agent documents are the front door for agents, so the locator and the three
+# public agent documents are explicitly crawlable (real-agent gauntlet, 2026-12-18: the old
+# blanket Disallow told robots-honoring agent fetchers not to read the very documents written
+# for them, and kept them out of indexes). Other subpaths under /agent/ stay internal.
 User-agent: *
 Allow: /
 Allow: /agent
+Allow: /agent/connect.md
+Allow: /agent/skill.md
+Allow: /agent/refer.md
 Disallow: /agent/
 
 Sitemap: https://convoco.tech/sitemap.xml
