@@ -145,33 +145,32 @@
     } catch (e) { /* ignore */ }
   }
 
-  /* (b) Homepage: suppress the existing bar while a claim form is visible. */
+  /* (b) Homepage: suppress the existing bar while a claim form is visible.
+     Coordinator fix (engineering swarm, 2026-12-18): the first version also
+     ran a MutationObserver on the bar's class attribute that re-invoked
+     sync(), and mirrored bar visibility into body padding. Both are feedback
+     channels — an observer callback that writes the attribute it observes,
+     and a body-padding write that changes document height, which re-fires
+     scroll and intersection callbacks. Under headless/virtual-time rendering
+     the page never settled (screenshots timed out; bisect-verified: removing
+     this function cured it, removing the video or the form watcher did not).
+     This version therefore: no MutationObserver, no body padding on the
+     homepage path (the bar predates this layer and shipped without it), and
+     sync() writes to the DOM only on an actual state transition. */
   function enhanceExistingBar(bar) {
     var formVisible = false;
+    var lastSuppressed = null;
 
     function sync() {
       try {
+        if (formVisible === lastSuppressed) return;
+        lastSuppressed = formVisible;
         if (formVisible) bar.classList.add('convoco-suppressed');
         else bar.classList.remove('convoco-suppressed');
-        var visible = !formVisible && bar.classList.contains('on');
-        setBodyPad(visible);
       } catch (e) { /* ignore */ }
     }
 
     watchClaimForms(function (visible) { formVisible = visible; sync(); });
-
-    /* The homepage's inline script toggles .on on scroll; keep body padding
-       in sync with the bar's real state. */
-    if (typeof window.MutationObserver === 'function') {
-      try {
-        var mo = new window.MutationObserver(sync);
-        mo.observe(bar, { attributes: true, attributeFilter: ['class'] });
-      } catch (e) { /* ignore */ }
-    }
-    try {
-      window.addEventListener('scroll', sync, { passive: true });
-      window.addEventListener('resize', sync);
-    } catch (e) { /* ignore */ }
     sync();
   }
 
@@ -199,15 +198,25 @@
     var formVisible = false;
     var pastThreshold = false;
     var ticking = false;
+    var lastShow = null;
+    var lastSuppressed = null;
 
     function sync() {
       try {
         var show = pastThreshold && !formVisible;
-        if (show) bar.classList.add('convoco-on');
-        else bar.classList.remove('convoco-on');
-        if (formVisible) bar.classList.add('convoco-suppressed');
-        else bar.classList.remove('convoco-suppressed');
-        setBodyPad(show);
+        /* Write to the DOM only on state transitions — repeated writes are
+           what fed the render loop fixed in enhanceExistingBar above. */
+        if (show !== lastShow) {
+          lastShow = show;
+          if (show) bar.classList.add('convoco-on');
+          else bar.classList.remove('convoco-on');
+          setBodyPad(show);
+        }
+        if (formVisible !== lastSuppressed) {
+          lastSuppressed = formVisible;
+          if (formVisible) bar.classList.add('convoco-suppressed');
+          else bar.classList.remove('convoco-suppressed');
+        }
       } catch (e) { /* ignore */ }
     }
 
