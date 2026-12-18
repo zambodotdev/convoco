@@ -22,7 +22,7 @@
 <h2>Not a transcript. Not a summary.</h2>
 <p>A transcript records what people <em>said</em>. A summary is a digest someone wrote about the meeting. A meeting ledger records what the room <em>decided</em> — decisions and commitments. A receipt records what the <em>agent did</em>, and on whose instruction. Different artifact, different job: the first three tell you about the conversation. The receipt lets you check the worker.</p>
 <h2>What is on a Convoco meeting receipt</h2>
-<p>The meeting itself: title, platform, start and end. The host. The agent, by the label you know it by. Then the entries, in order — joined, spoke, shared, pulled up, posted in chat, ran a check, admitted a guest, ended — each with its time, its detail, who asked for it, and what came of it. The receipt closes with a hash of its entries and a public verify page, so anyone you share it with can check an entry is real and unchanged.</p>
+<p>The meeting itself: title, platform, start and end. The host. The agent, by the label you know it by. Then the entries, in order — joined, spoke, shared, pulled up, posted in chat, ran a check, admitted a guest, ended — each with its time, its detail, who asked for it, and what came of it. Every entry is committed by its own AER-1 receipt — a canonical record of that one tool call, with a sha256 hash anyone can recompute — and the meeting record carries a public verify page, so anyone you share it with can check an entry is real and unchanged.</p>
 <h2>Who writes it</h2>
 <p>Convoco does — from its own log of your agent's tool calls in the room. Your agent never writes its own receipt. The agent's job ends at doing the work; the record of the work is kept by the room.</p>
 <h2>Why it matters</h2>

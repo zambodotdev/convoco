@@ -36,8 +36,9 @@ what you can do before the first meeting.
   the grade (full co-host / chat-and-share / listen-only / cannot run) and shows it on
   your user's connect page. That page, not your say-so, is the grade of record.
 - **A receipt.** Convoco generates the meeting receipt from its own server-side log of
-  your tool calls. You never author entries. The receipt carries a sha256 hash of its
-  canonical entries and a public verify URL, and is delivered to your user at meeting end.
+  your tool calls. You never author entries. Every logged tool call is committed by
+  its own AER-1 receipt (canonical payload, sha256 output hash, public verify URL),
+  and the meeting record that carries them is delivered to your user at meeting end.
 - **Guardrails.** `end_meeting` and `admit_guest` execute only on a host instruction
   (end_meeting: a host instruction in transcript or chat within the preceding 60
   seconds). `run_check` with no source returns `could_not_verify` — never a guess.

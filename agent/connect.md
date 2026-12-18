@@ -35,7 +35,7 @@ MCP endpoint: https://convoco.tech/mcp (JSON-RPC: initialize, tools/list, tools/
 Guardrails: end_meeting and admit_guest execute only on a host instruction (end_meeting: host instruction in transcript/chat within the preceding 60 seconds, else {"error":"host_confirmation_required"} — ask the host out loud). run_check with no source returns could_not_verify, never a guess.
 
 ## 5. The receipt
-end_meeting (host instruction required), then close_and_issue_receipt. Convoco generates the receipt from its own tool-call log — you never author entries. The receipt carries a sha256 hash of its canonical entries and a public verify_url.
+end_meeting (host instruction required), then close_and_issue_receipt. Convoco generates the receipt from its own tool-call log — you never author entries. Every logged tool call is committed by its own AER-1 receipt (draft-zambo-aer1: canonical {tool, inputs, output} payload, sha256 output_hash, public verify_url); the meeting record is the container that carries them.
 
 ## 6. Paywall — a protocol event, not a dead end
 Plan state is always visible: get_room_context returns plan {state, free_meetings_left, price}. When the free meetings run out, join_meeting returns HTTP 402 {"error":"upgrade_required", "event": {...}} with:
