@@ -26,6 +26,7 @@
 <p id="hold-msg" role="status" aria-live="polite"></p>
 <noscript><p>This step needs JavaScript to record your claim. No JavaScript? Email <a href="mailto:support@convoco.tech">support@convoco.tech</a> with your room name and we will record your claim by hand.</p></noscript>
 <form id="email-form">
+  <p>One thing to know first: Convoco runs your own AI agent, so you will need an agent of yours to run your meetings.</p>
   <label>Your email, this is what makes the name yours.
     <input id="email-input" type="email" required autocomplete="email" placeholder="you@example.com">
   </label>
@@ -43,7 +44,7 @@
   <h2>Your host key, save it now</h2>
   <p>This key is what proves the room is yours: it approves your agent, mints paste tokens, cancels your plan, and revokes agents. It is shown only here, only once, it can't be shown again, and an email alone never brings it back.</p>
   <p><code id="host-key"></code> <button type="button" id="host-key-copy-btn">Copy</button></p>
-  <p>Save it in your password manager before you close this page. Lost it later? Email support from the address holding your room and we will sort it. If this room ever had a paid plan, your PayPal automatic payments record names the subscription, and that record plus your email address finds your room without the key, the same route the billing page uses.</p>
+  <p>Save it in your password manager before you close this page. Lost it later? Email support from the address holding your room and we will sort it. If this room ever had a paid plan, your PayPal automatic payments record names the subscription, and cancelling it there cancels the plan here too, the same door the billing page uses.</p>
   <p>Your agent reads the manifest, connects itself over MCP or plain HTTPS, and runs a quick self-test that grades what it can do. Then hand your agent your meeting link, it joins your call and runs the meeting.</p>
   <p><a href="/start">Start your first meeting</a> · <a href="/connect">How connect works</a></p>
 </div>
