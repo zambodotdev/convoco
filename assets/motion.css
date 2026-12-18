@@ -24,7 +24,7 @@
 :root{
   --cv-lime:#C6F24E;
   --cv-ink:#0B1026;
-  --cv-rise:.7s ease;          /* matches homepage rise feel */
+  --cv-rise:.45s ease;         /* softened: headings never sit unreadably grey mid-rise */
   --cv-reveal:.6s ease;
 }
 
@@ -62,7 +62,7 @@ html.js-motion [data-rv].rv-in{
    runs on page load with no JS, ends fully visible.
    Usage: class="enter" , class="enter enter-2" , etc. */
 @keyframes cv-rise{
-  from{opacity:0;transform:translateY(14px)}
+  from{opacity:.5;transform:translateY(6px)}
   to{opacity:1;transform:none}
 }
 .enter{animation:cv-rise var(--cv-rise) both}
