@@ -18,7 +18,7 @@
    fallback and nothing can be charged. That is deliberate.
    ========================================================================== */
 window.CONVOCO_PAYPAL = {
-  clientId: "PASTE_PAYPAL_CLIENT_ID_HERE",
-  planId: "PASTE_PAYPAL_PLAN_ID_HERE",
+  clientId: "BAAmtezGugaclkYJ6vxdndB2iYg5uhfWRO3ynrVsJMCkGSDXWlm9-WV1vZqGJ9cLZXSRCq2LizWtlMGEQc",
+  planId: "P-5U4875009P1733714NMSHSZY",
   currency: "USD"
 };

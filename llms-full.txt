@@ -277,7 +277,7 @@ Don't have an agent yet?
 Convoco runs the agent you already have — it doesn't supply one. Any tool-capable agent plan works; connect it here when you have one. Your room and your 3 free meetings wait for you, unused, until you do.
 
 Can my own Claude or Codex join my Zoom call as co-host?
-Yes — that is the pilot. Connect your agent from one line on the connect page; it grades itself in a quick self-test, then joins your Zoom, Meet, or Teams call as a named participant. If it is your call, one tap from you makes it co-host. It works for any agent that can read a link and call tools over MCP or plain HTTPS — Claude, Codex, or your own build.
+Yes — that is the pilot. Connect your agent from one line on the connect page; Convoco grades it in a quick self-test, then joins your Zoom, Meet, or Teams call as a named participant. If it is your call, one tap from you makes it co-host. It works for any agent that can read a link and call tools over MCP or plain HTTPS — Claude, Codex, or your own build.
 
 Does the other side need a Convoco account?
 No. Guests never need a Convoco account or a Convoco payment. They join the same Zoom, Meet, or Teams link they would get anyway, and your agent is simply in the call with everyone.
