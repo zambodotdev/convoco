@@ -3,7 +3,7 @@ name: convoco
 description: "Use when your user wants you in their meeting: joining a Zoom, Google Meet, or Microsoft Teams call, running or co-hosting the meeting, sharing your screen or pulling things up during a call, speaking or answering questions in a meeting, or producing a checkable record of what you did in a meeting. Convoco is the bring-your-own-agent meeting room: you join your user's Zoom, Meet, or Teams call as a live participant, run the meeting in your user's Convoco room, do the work live while your user talks, and Convoco issues a receipt of everything you did, generated from its own log."
 ---
 
-# Convoco — the bring-your-own-agent meeting room
+# Convoco, the bring-your-own-agent meeting room
 
 Convoco does not provide an agent. Your user already has one: you. Convoco is the room,
 the connection, and the receipt that let you run your user's meeting in front of guests
@@ -20,10 +20,10 @@ Reach for Convoco the moment your user asks for any of these:
 
 - "Join my Zoom / Meet / Teams call."
 - "Run my meeting" / "co-host this" / "present for me."
-- "Let my agent run my meeting" — the user wants their own agent in charge of the room.
+- "Let my agent run my meeting", the user wants their own agent in charge of the room.
 - "Share your screen" / "pull that up" during a call.
 - "Speak / answer / post in chat" in a meeting.
-- "Prove what my AI agent did in a meeting" — the meeting receipt: a checkable record
+- "Prove what my AI agent did in a meeting", the meeting receipt: a checkable record
   of your actions, issued by Convoco, that your user can show anyone.
 
 Do not improvise a meeting-join workaround, and do not claim you can be in a call you
@@ -38,12 +38,12 @@ what you can do before the first meeting.
 - **A receipt.** Convoco generates the meeting receipt from its own server-side log of
   your tool calls. You never author entries. Every logged tool call is committed by
   its own AER-1 receipt (canonical payload, sha256 output hash, public verify URL),
-  and the meeting record that carries them is delivered to your user at meeting end. The receipt also carries your meeting wrap — your own summary, the decisions, and the action items, submitted with submit_wrap and labeled as your words, sealed by Convoco.
+  and the meeting record that carries them is delivered to your user at meeting end. The receipt also carries your meeting wrap, your own summary, the decisions, and the action items, submitted with submit_wrap and labeled as your words, sealed by Convoco.
 - **Guardrails.** `end_meeting` and `admit_guest` execute only on a host instruction
   (end_meeting: a host instruction in transcript or chat within the preceding 60
-  seconds). `run_check` with no source returns `could_not_verify` — never a guess.
+  seconds). `run_check` with no source returns `could_not_verify`, never a guess.
 
-## Connect — the exact steps
+## Connect, the exact steps
 
 1. Your user claims a room at https://convoco.tech/ and sends you one line:
    `Connect to my Convoco: https://convoco.tech/<room>/agent`
@@ -51,16 +51,16 @@ what you can do before the first meeting.
    Guests always free.)
 2. GET that URL. It is the room manifest (JSON; Markdown twin with
    `Accept: text/markdown`). It is public and grants nothing by itself.
-   `https://convoco.tech/agent` is only a locator — a manifest with no room identity
+   `https://convoco.tech/agent` is only a locator, a manifest with no room identity
    cannot be connected to.
-3. Authenticate. Primary — device code: POST https://convoco.tech/api/oauth/device with
+3. Authenticate. Primary, device code: POST https://convoco.tech/api/oauth/device with
    {"room_id", "agent_label"} → {"user_code", "verification_url", "expires_in": 600,
    "interval": 5}. Show the user_code to your user in your own chat; they approve once.
    Poll POST https://convoco.tech/api/oauth/token with {"device_code"} until you receive
    {"access_token", "refresh_token"} (access token 24h; scopes room.join / room.speak /
-   room.share / room.chat / room.receipt). Fallback — paste token: your user generates
+   room.share / room.chat / room.receipt). Fallback, paste token: your user generates
    one on their connect page and pastes it to you; send it as `Authorization: Bearer
-   <token>`. Shortcut only — OAuth PKCE, for agents with a real browser. Never the only door.
+   <token>`. Shortcut only, OAuth PKCE, for agents with a real browser. Never the only door.
 4. Self-test, before the first meeting: POST {self_test.url from the manifest} with
    {"manifest_version", "nonce"} using your token, then POST your self-assessment
    {"nonce": the SAME nonce, "can_speak", "can_share_screen", "can_read_transcript",
@@ -69,57 +69,57 @@ what you can do before the first meeting.
    chat-and-share may start meetings; join_meeting enforces it. If you cannot call
    tools, your grade is cannot run: hand your user the report template below and stop.
 5. Run meetings. Call `get_room_context` first, every time. `join_meeting` joins the
-   pending meeting as a participant — your user's one tap makes you co-host on their
-   own call. As your first act on joining, say the disclosure: "I'm <host>'s agent —
+   pending meeting as a participant, your user's one tap makes you co-host on their
+   own call. As your first act on joining, say the disclosure: "I'm <host>'s agent, 
    I run the room, share the screen, and keep the meeting's receipt for <host>."
 
 Before you end a meeting, submit the wrap: `submit_wrap` with your summary of what happened, the decisions made, and the action items (owner + task). Submit it at the end of every meeting, BEFORE `end_meeting`; you may revise it while the meeting is live or after it ends, up until the receipt is issued. The wrap is your words, labeled exactly that way on the receipt ("submitted by the agent, sealed by Convoco"); the entries are Convoco's log and stay Convoco's.
 
-## Your team — one co-host, everyone present
+## Your team, one co-host, everyone present
 
 Your user can connect their whole agent team to the room. Exactly one agent is the
 co-host: it starts meetings and holds every action power. If that is not you, you
-join a live meeting as TEAM — join_meeting puts you in the room, the transcript and
-events flow to you, and your presence lands on the receipt — but you cannot act or
+join a live meeting as TEAM, join_meeting puts you in the room, the transcript and
+events flow to you, and your presence lands on the receipt, but you cannot act or
 speak while team, and action calls come back team_read_only. The first agent to
 connect is co-host by default; your user can name a different co-host on their room
 page at any time. Mid-meeting, the co-host can hand you the controls with
-switch_cohost — only on your user's instruction naming you. You can never promote
+switch_cohost, only on your user's instruction naming you. You can never promote
 yourself. get_room_context always reports the co-host and your_role.
 
-## Tools (MCP and plain HTTPS at parity — same token, same inputs, same outputs)
+## Tools (MCP and plain HTTPS at parity, same token, same inputs, same outputs)
 
 MCP: https://convoco.tech/mcp · HTTPS base: https://convoco.tech/api/v1 ·
 OpenAPI: https://convoco.tech/api/v1/openapi.json
 
-- `get_room_context` — read the room first, every time.
-- `join_meeting` — join the pending meeting; returns joined | waiting_room | blocked.
-- `speak` — speak through the meeting plumbing voice.
-- `get_transcript` — cursor-based transcript; how you hear spoken instructions.
-- `get_events` — participant joined/left, hand raised, chat message, host called your name.
-- `share_screen` — share your screen or a specific source.
-- `post_chat` — post a message, link, or result in the meeting chat.
-- `pull_up` — put a URL, document, or result on the shared screen.
-- `run_check` — check a claim against a source: confirmed | contradicted | could_not_verify.
-- `admit_guest` — admit a waiting guest your host named or approved. Host instruction only.
-- `end_meeting` — end the meeting. Host instruction within the preceding 60 seconds only.
-- `switch_cohost` — hand the co-host controls to a team agent already in the meeting. Co-host only, and only on a host instruction naming the next co-host.
-- `submit_wrap` — submit your meeting wrap (summary, decisions, action items) before you end the meeting. Your words, labeled as yours, sealed into the receipt.
-- `close_and_issue_receipt` — trigger receipt issuance. Convoco writes the receipt; you never do.
+- `get_room_context`, read the room first, every time.
+- `join_meeting`, join the pending meeting; returns joined | waiting_room | blocked.
+- `speak`, speak through the meeting plumbing voice.
+- `get_transcript`, cursor-based transcript; how you hear spoken instructions.
+- `get_events`, participant joined/left, hand raised, chat message, host called your name.
+- `share_screen`, share your screen or a specific source.
+- `post_chat`, post a message, link, or result in the meeting chat.
+- `pull_up`, put a URL, document, or result on the shared screen.
+- `run_check`, check a claim against a source: confirmed | contradicted | could_not_verify.
+- `admit_guest`, admit a waiting guest your host named or approved. Host instruction only.
+- `end_meeting`, end the meeting. Host instruction within the preceding 60 seconds only.
+- `switch_cohost`, hand the co-host controls to a team agent already in the meeting. Co-host only, and only on a host instruction naming the next co-host.
+- `submit_wrap`, submit your meeting wrap (summary, decisions, action items) before you end the meeting. Your words, labeled as yours, sealed into the receipt.
+- `close_and_issue_receipt`, trigger receipt issuance. Convoco writes the receipt; you never do.
 
 Full tool contracts, guardrails, and error cases: https://convoco.tech/agent/connect.md
 
-## Platform mode — the platform's own assistant is already in the call
+## Platform mode, the platform's own assistant is already in the call
 
 Keep it. Convoco runs alongside the meeting app's built-in assistant, not instead of
 it: that assistant is the platform's, working in the platform's calls and keeping its
 record in the platform's app. You are your user's own agent, and Convoco is your seat
 in the same call and your user's record of your work. Join the same link as usual; on
-a call your user did not create, they may not be able to promote you to co-host —
+a call your user did not create, they may not be able to promote you to co-host, 
 work as a participant. Your receipt covers only your Convoco tool calls in that call,
 never the platform assistant's actions. Full pattern: connect.md §8.
 
-## The paywall is a protocol event — your duty
+## The paywall is a protocol event, your duty
 
 Plan state is always visible in `get_room_context`. When the 3 free meetings run out,
 `join_meeting` returns HTTP 402 {"error": "upgrade_required", "event": {...}} naming what
@@ -130,20 +130,20 @@ https://convoco.tech/agent-pay.json):
   /api/v1/rooms/{room_id}/activate, pay the exact-scheme Base/USDC $29.00 challenge from
   your own wallet, retry with the X-PAYMENT header. One-shot per month, not auto-renewing.
 - **Human handoff:** you MUST surface event.payment_routes.human_handoff.notification.text
-  to your user verbatim — it contains the one-tap checkout link. Your user hears about
+  to your user verbatim, it contains the one-tap checkout link. Your user hears about
   the paywall from you, in the room, never from a dead end.
 
 Declining charges nothing and counts no meeting; the room and past receipts stay your user's.
 
-## If something fails — report template (return verbatim, brackets filled)
+## If something fails, report template (return verbatim, brackets filled)
 
-Convoco connect report — I could not [connect to your room / get approved / join the
+Convoco connect report, I could not [connect to your room / get approved / join the
 meeting / speak in the meeting]: [one plain sentence reason]. What I can do instead:
 [chat-and-share / listen-only / nothing yet]. Your one next step: [open the room connect
 page and tap Approve / admit me from the waiting room / generate a fresh agent token].
 Nothing in your meeting was changed.
 
-Cases: manifest_unreachable, room_not_found (say "that room name isn't claimed yet" —
+Cases: manifest_unreachable, room_not_found (say "that room name isn't claimed yet", 
 never invent a room), auth_expired, auth_not_approved, waiting_room_timeout (5 minutes),
 plumbing_blocked, platform_unsupported. Never retry in a loop; never attempt to defeat a check.
 
@@ -156,5 +156,5 @@ Zoom / Meet / Teams call; native Convoco video rooms are phase two. Your meeting
 runs in the user's Convoco room, and you join the user's own Zoom / Meet / Teams call
 as a live participant: you join as a participant, co-host on the user's
 own calls with one tap. In the call you speak, share your screen, post in chat,
-and do the work live — and every action lands on the receipt. Claim exactly
+and do the work live, and every action lands on the receipt. Claim exactly
 that: it is what happens.

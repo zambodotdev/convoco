@@ -26,7 +26,7 @@
     "note": "PayPal is the only rail that leaves the page, and its button says so."
   },
   "agent_pay": {
-    "mechanism": "x402 (HTTP 402, exact scheme, Base/USDC $29.00, one-shot per month — not auto-renewing), per the published contract at /agent-pay.json (machine-to-machine; human payment order does not apply)",
+    "mechanism": "x402 (HTTP 402, exact scheme, Base/USDC $29.00, one-shot per month, not auto-renewing), per the published contract at /agent-pay.json (machine-to-machine; human payment order does not apply)",
     "endpoint_pattern": "https://convoco.tech/api/v1/rooms/{room_id}/activate",
     "contract": "https://convoco.tech/agent-pay.json"
   }
