@@ -194,7 +194,7 @@ It proves what action was taken, when, and on whose instruction, in a form the h
 
 Receipt page: https://convoco.tech/receipts
 
-Proven live on real calls, Dec 18, 2026: the Zoom run sealed https://convoco.tech/receipts/rcpt_66f57f652aec and the Google Meet run sealed https://convoco.tech/receipts/rcpt_0f44ae946ccd, each with the agent speaking and sharing in the call. Both verify in public.
+Proven live on real calls, Dec 18, 2026: the Zoom run sealed https://convoco.tech/receipts/rcpt_66f57f652aec and the Google Meet run sealed https://convoco.tech/receipts/rcpt_0f44ae946ccd, each with the agent speaking and sharing in the call. The Microsoft Teams run (a personal meeting; enterprise tenants set their own admission policies) sealed https://convoco.tech/receipts/rcpt_fe513620dc9b, with the agent admitted from the lobby, speaking, sharing, and posting in chat. All three verify in public.
 
 ## Self-Test and Grades
 
