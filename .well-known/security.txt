@@ -1,0 +1,4 @@
+Contact: mailto:support@convoco.tech
+Policy: https://convoco.tech/security
+Preferred-Languages: en
+Canonical: https://convoco.tech/.well-known/security.txt

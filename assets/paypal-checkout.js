@@ -190,6 +190,8 @@
     }
   }
 
+  function dropLabel(host) { if (!host) return; var l = host.querySelector(".rail-label"); if (l) l.remove(); }
+
   function renderRails(paypal) {
     var fallback = document.getElementById("convoco-checkout-fallback");
     var rendered = 0;
@@ -215,7 +217,7 @@
 
     RAILS.forEach(function (rail) {
       var host = document.getElementById(rail.slot);
-      if (!host || !paypal.FUNDING || !paypal.FUNDING[rail.funding]) return;
+      if (!host || !paypal.FUNDING || !paypal.FUNDING[rail.funding]) { dropLabel(host); return; }
 
       var button = paypal.Buttons({
         fundingSource: paypal.FUNDING[rail.funding],
@@ -242,9 +244,10 @@
       if (button.isEligible()) {
         button.render("#" + rail.slot).then(function () {
           rendered += 1;
+          dropLabel(host);
           if (fallback && rendered === 1) fallback.hidden = true;
         });
-      }
+      } else { dropLabel(host); }
     });
   }
 
@@ -313,27 +316,39 @@
     gate.innerHTML =
       '<label>Your room name, the payment has to land on your room.<br>' +
       '<input id="convoco-room-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-room" style="margin:8px 0 10px"></label>' +
-      '<p style="margin:0 0 6px">It is the name in your room link, convoco.tech/&lt;name&gt;, your agent has it, and it is on your room page.</p>';
+      '<p style="margin:0 0 6px">It is the name in your room link, convoco.tech/&lt;name&gt;, your agent has it, and it is on your room page.</p>' +
+      '<p style="margin:0 0 6px"><button type="button" id="convoco-room-continue" disabled>Continue</button></p>';
     mount.insertBefore(gate, mount.firstChild);
     var roomInput = gate.querySelector("#convoco-room-input");
     if (roomInput) roomInput.focus();
+    var continueBtn = gate.querySelector("#convoco-room-continue");
+    function roomNameValid() {
+      var v = (roomInput.value || "").trim().toLowerCase();
+      return /^[a-z0-9]([a-z0-9-]{0,28}[a-z0-9])?$/.test(v) && v.length >= 3;
+    }
+    function tryUnlock() {
+      if (!roomNameValid()) return;
+      var v = (roomInput.value || "").trim().toLowerCase();
+      mount.setAttribute("data-room", v);
+      var banner = section("convoco-context");
+      if (banner) {
+        banner.innerHTML =
+          "Room: <strong>convoco.tech/" + v + "</strong>. One tap below and your agent is back in your meetings." +
+          ' After you pay, head back to <a href="/' + v + '/connect">your room page</a>.';
+        banner.hidden = false;
+      }
+      gate.hidden = true;
+      startCheckout();
+    }
     var gateTimer = null;
     if (roomInput) roomInput.addEventListener("input", function () {
+      if (continueBtn) continueBtn.disabled = !roomNameValid();
       if (gateTimer) window.clearTimeout(gateTimer);
-      gateTimer = window.setTimeout(function () {
-        var v = (roomInput.value || "").trim().toLowerCase();
-        if (!/^[a-z0-9]([a-z0-9-]{0,28}[a-z0-9])?$/.test(v) || v.length < 3) return;
-        mount.setAttribute("data-room", v);
-        var banner = section("convoco-context");
-        if (banner) {
-          banner.innerHTML =
-            "Room: <strong>convoco.tech/" + v + "</strong>. One tap below and your agent is back in your meetings." +
-            ' After you pay, head back to <a href="/' + v + '/connect">your room page</a>.';
-          banner.hidden = false;
-        }
-        gate.hidden = true;
-        startCheckout();
-      }, 700);
+      gateTimer = window.setTimeout(tryUnlock, 700);
+    });
+    if (continueBtn) continueBtn.addEventListener("click", function () {
+      if (gateTimer) window.clearTimeout(gateTimer);
+      tryUnlock();
     });
   }
 })();

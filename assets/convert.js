@@ -33,7 +33,8 @@
     '#claim-form-2',
     'form[action="/claim"]',
     'form[id^="claim"]',
-    'form.convoco-claim-form'
+    'form.convoco-claim-form',
+    '#meet-form'
   ].join(',');
 
   function normalizePath(pathname) {

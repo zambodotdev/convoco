@@ -44,7 +44,7 @@ Agent manifest entry: https://convoco.tech/agent
 Per-room agent manifest: https://convoco.tech/<name>/agent
 MCP endpoint: https://convoco.tech/mcp (streamable HTTP, live)
 Official MCP Registry listing: tech.convoco/convoco
-Convoco is a Zambo product. Its meeting receipts are AER-1 receipts, the open receipt standard from Zambo.
+Convoco is a Zambo product. Its meeting receipts are AER-1 receipts, the open receipt standard from Zambo. The meeting receipt is the container: every action inside it carries its own AER-1 receipt.
 
 ## Who Convoco Is For
 
@@ -58,7 +58,7 @@ The host stays in charge at all times.
 
 ## How It Works
 
-There are three steps. The host can complete them in about a minute.
+There are three steps.
 
 1. Claim a room.
 The host types a room name on https://convoco.tech/ and taps "Claim my room."
@@ -136,14 +136,14 @@ Replace <name> with the host's room name.
 That URL serves the agent manifest. The manifest contains:
 - What Convoco is.
 - The agent's role and manners in the room.
-- The MCP endpoint, the plain-HTTPS endpoints, and the auth order (device code, paste token, OAuth shortcut).
+- The MCP endpoint, the plain-HTTPS endpoints, and the auth order (device code, paste token).
 - The meeting-join protocol for Zoom, Meet, and Teams links.
 - The receipt format.
 - The self-test instructions.
 
 Connect steps for the agent, in order:
 1. Read the manifest at https://convoco.tech/<name>/agent
-2. Connect using the manifest's auth order: approve a device code (primary), or use a paste token, or the OAuth shortcut where your platform supports it.
+2. Connect using the manifest's auth order: approve a device code (primary), or use a paste token from your host.
 3. Connect to the MCP endpoint or the plain-HTTPS endpoints described in the manifest.
 4. Run the quick self-test.
 5. Convoco renders your grade on the host's connect page, report it exactly as shown there, before the first meeting.

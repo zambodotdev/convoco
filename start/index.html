@@ -21,14 +21,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-</head><body><header><span class="wordmark">convoco</span></header>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Start a meeting \u00b7 Convoco", "description": "Paste your meeting link. Your agent joins and runs the room.", "url": "https://convoco.tech/start", "isPartOf": {"@id": "https://convoco.tech/#site"}}</script></head><body><header><span class="wordmark">convoco</span></header>
 <h1 class="enter">Start your meeting</h1>
-<form id="meet-form"><input id="meet-link" type="url" placeholder="Paste your Zoom, Meet, or Teams link" aria-label="Meeting link" style="min-width:min(26rem,80vw)"> <button type="submit">Start a meeting</button><p id="meet-msg" role="status" aria-live="polite"></p></form>
+<form id="meet-form"><input id="meet-link" type="url" placeholder="Paste your Zoom, Meet, or Teams link" aria-label="Meeting link" style="min-width:min(26rem,80vw)"> <button type="submit">Check my link</button><p id="meet-msg" role="status" aria-live="polite"></p></form>
 <script>
 document.getElementById('meet-form').addEventListener('submit',function(e){e.preventDefault();
 var v=document.getElementById('meet-link').value.trim(),m=document.getElementById('meet-msg');
 var ok=/^https:\/\/([\w-]+\.)?(zoom\.us|meet\.google\.com|teams\.microsoft\.com|teams\.live\.com)\//i.test(v);
-m.textContent=ok?"Link looks good. Nothing starts on this page, send the link to your agent, and it joins your call and runs the meeting.":"That doesn't look like a Zoom, Meet, or Teams link yet";
+m.textContent=ok?"Link looks good. Send this link to your agent, in the chat where you talk to it, and it joins your call and runs the meeting.":"That doesn't look like a Zoom, Meet, or Teams link yet";
 m.style.color=ok?"#FFFFFF":"#FF9D9D";});
 </script>
 <p>Convoco checks the link before anything counts. A link it can't use never starts a meeting and never spends one of your free ones.</p>

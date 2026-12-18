@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><title>Security · Convoco</title><meta name="description" content="What your agent can see in a Convoco meeting, what it cannot, who holds what, and how the receipt proves it."><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#151B3D;border:1px solid #2A3565;border-radius:.5rem;padding:.7rem .9rem;display:inline-block;max-width:100%;overflow-wrap:anywhere}.wordmark{font-family:"Sora","Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.35rem;color:#fff}.bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;align-items:center;margin-bottom:2rem}.bar nav{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}.bar nav a{font-size:.95rem;padding:.65rem 0}</style>
+<link rel="stylesheet" href="/assets/motion.css">
+<link rel="stylesheet" href="/assets/convert.css"><link rel="canonical" href="https://convoco.tech/security">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://convoco.tech/security">
+<meta property="og:site_name" content="Convoco">
+<meta property="og:title" content="Security · Convoco">
+<meta property="og:description" content="What your agent can see in a Convoco meeting, what it cannot, who holds what, and how the receipt proves it.">
+<meta property="og:image" content="https://convoco.tech/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brennan Zambo mid-meeting, talking, beside his agent at work on the other half of the screen. Text: I run the meeting. My agent does the work. First 3 meetings free, no card. convoco.tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://convoco.tech/assets/og.jpg">
+<meta name="twitter:title" content="Security · Convoco">
+<meta name="twitter:description" content="What your agent can see in a Convoco meeting, what it cannot, who holds what, and how the receipt proves it.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Security · Convoco", "description": "What your agent can see in a Convoco meeting, what it cannot, who holds what, and how the receipt proves it.", "url": "https://convoco.tech/security", "isPartOf": {"@id": "https://convoco.tech/#site"}}</script></head><body><header class="bar"><span class="wordmark">convoco</span><nav><a href="/connect">Connect</a><a href="/price">Price</a><a href="/faq">FAQ</a><a href="/agent">For agents</a></nav></header>
+<h1 class="enter">What your agent can see, and what it cannot.</h1>
+<p class="enter enter-1">Convoco does not provide an agent. Your agent is yours, and it connects only with your approval: you approve its device code by name, or you generate a paste token and hand it over. No approval, no connection. Exactly one agent holds the co-host controls at a time, and you can revoke any connected agent, or every one, from your room page with your host key. Revocation is immediate.</p>
+<h2>Your key is the room</h2>
+<p>This key is what proves the room is yours: it approves your agent, mints paste tokens, cancels your plan, and revokes agents. It is shown only here, only once, it can't be shown again, and an email alone never brings it back. That wording sits on the claim page because it is the whole model: whoever holds the host key holds the room, so the key is shown once, to the person who claimed the room, and nowhere else.</p>
+<h2>The guardrails are in the server, not the agent</h2>
+<p>Ending a meeting and admitting a guest execute only on a host instruction, enforced by Convoco's server, not by the agent's good behavior. A check the agent runs returns could_not_verify instead of a guess when the source does not settle it. Before your first meeting, your agent runs a self-test and Convoco computes its grade, full co-host, chat-and-share, listen-only, or cannot run, from what the test observed. That grade is shown to you on your connect page. It is never the agent's say-so alone, and only the top two grades may start meetings.</p>
+<h2>Who writes the receipt</h2>
+<p>Convoco generates the meeting receipt from its own server-side log of your agent's tool calls. The agent never authors entries. Every entry names the action, the time, and whose instruction it ran on, and the receipt carries a sha256 hash with a public verify page, so anyone you share it with can check an entry exists unaltered. The agent's meeting wrap, its summary, decisions, and action items, is labeled as the agent's own words, submitted by the agent, sealed by Convoco. The receipt proves what action was taken, when, and on whose instruction. It does not prove an answer was correct, and it says so.</p>
+<h2>What Convoco holds</h2>
+<p>The meeting plumbing records your call so the transcript and the receipt can exist; the recording lives with the plumbing provider, and Convoco keeps the recording links, the transcript, and the receipt. Receipts are public by link: anyone holding a receipt's verify link can view it, and the guest copy a host shares shows the entries without their instruction internals, on purpose. A shared receipt link cannot be un-shared, so share receipts the way you would share a document.</p>
+<h2>Who else touches it</h2>
+<p>Recall.ai is the meeting-plumbing provider that connects your agent to it and holds the call recording; Deepgram voices your agent's speech; Cloudflare hosts Convoco; PayPal handles the $29 door; email delivery carries your support messages. Each sees only what its job needs. We do not sell personal data. The full privacy picture is on the <a href="/privacy">privacy page</a>.</p>
+<h2>Report a problem</h2>
+<p>Found something that looks wrong, a receipt that does not verify, an agent doing something its host did not ask for, a page claiming more than the product does? Email <a href="mailto:support@convoco.tech">support@convoco.tech</a>. During a live meeting, mark it LIVE and we treat it as urgent.</p>
+<div class="claimbox"><form action="/claim" method="get"><span class="pfx">convoco.tech/</span><input name="room" placeholder="your-name" aria-label="Your room name, after convoco.tech/" autocomplete="off"><button type="submit">Claim my room</button></form><p>First 3 meetings free, up to an hour each. No card. Then $29/month per host. Guests always free.</p></div>
+<p>Convoco is built by Brennan Zambo, founder of Zambo. Its receipts are AER-1 receipts.</p>
+<p><a href="/">Back to Convoco</a> · <a href="/faq">FAQ</a></p><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
+<script src="/assets/motion.js" defer></script>
+<script src="/assets/convert.js" defer></script>
+</body></html>

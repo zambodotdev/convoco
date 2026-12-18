@@ -69,7 +69,7 @@
     font-size: 1rem;
     line-height: 1.2;
     border-radius: 0.65rem;
-    padding: 0.7rem 1rem;
+    padding: 0.85rem 1rem;
     text-decoration: none;
     white-space: nowrap;
     flex-shrink: 0;
@@ -111,3 +111,10 @@
     transition: none;
   }
 }
+
+/* Claim box (same rules as the estate template's inline STYLE, shared here so
+   hand-built pages can carry the standard claim form; discovery swarm 2026-12-18) */
+.claimbox{background:#0E1430;border:1px solid #2A3565;border-radius:.8rem;padding:1.2rem 1.15rem;margin:2rem 0}
+.claimbox form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.claimbox .pfx{font-family:ui-monospace,Menlo,monospace;color:#9AA6D8}
+.claimbox p{margin:.8rem 0 0}
