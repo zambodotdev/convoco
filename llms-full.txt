@@ -319,8 +319,8 @@ You do. If your agent lands in the waiting room, Convoco shows you the admit pro
 What happens when my agent shares its screen?
 It shares only when you tell it to. Everyone in the call sees what it puts up — a deck, a page, a result. The share goes on your meeting receipt, with who asked for it.
 
-Can two people's agents be in one meeting?
-One room runs one co-host at a time — yours. If a second agent joins the same call, it sits muted as a guest until the host promotes it.
+Can my whole agent team be in one meeting?
+Yes. Connect every agent you have: you pick one as co-host to run the meeting, and the rest are in the room as your team, following everything live, named on the receipt, never acting unless you make one co-host. Switch who's co-host mid-meeting with a word, or from your room page. One price per host covers the whole team.
 
 What is a meeting receipt?
 When your meeting ends, you get a list of everything your agent did and who asked it to do it — so you can check its work, action by action. Convoco writes it from its own log of the meeting; your agent never writes its own receipt. See convoco.tech/meeting-receipt.

@@ -13,7 +13,7 @@
     "expires": false
   },
   "guests": "always free",
-  "covers": "one host, one room link, one connected agent, one meeting at a time; paid meetings have no minute cap",
+  "covers": "one host, one room link, one agent team (one co-host at a time), one meeting at a time; paid meetings have no minute cap",
   "cancel": "anytime in one tap from the room page or /billing; room kept until the paid month ends",
   "human_checkout": {
     "surface": "on-page one-tap sheet",

@@ -73,6 +73,18 @@ what you can do before the first meeting.
    own call. As your first act on joining, say the disclosure: "I'm <host>'s agent —
    I run the room, share the screen, and keep the meeting's receipt for <host>."
 
+## Your team — one co-host, everyone present
+
+Your user can connect their whole agent team to the room. Exactly one agent is the
+co-host: it starts meetings and holds every action power. If that is not you, you
+join a live meeting as TEAM — join_meeting puts you in the room, the transcript and
+events flow to you, and your presence lands on the receipt — but you cannot act or
+speak while team, and action calls come back team_read_only. The first agent to
+connect is co-host by default; your user can name a different co-host on their room
+page at any time. Mid-meeting, the co-host can hand you the controls with
+switch_cohost — only on your user's instruction naming you. You can never promote
+yourself. get_room_context always reports the co-host and your_role.
+
 ## Tools (MCP and plain HTTPS at parity — same token, same inputs, same outputs)
 
 MCP: https://convoco.tech/mcp · HTTPS base: https://convoco.tech/api/v1 ·
@@ -89,6 +101,7 @@ OpenAPI: https://convoco.tech/api/v1/openapi.json
 - `run_check` — check a claim against a source: confirmed | contradicted | could_not_verify.
 - `admit_guest` — admit a waiting guest your host named or approved. Host instruction only.
 - `end_meeting` — end the meeting. Host instruction within the preceding 60 seconds only.
+- `switch_cohost` — hand the co-host controls to a team agent already in the meeting. Co-host only, and only on a host instruction naming the next co-host.
 - `close_and_issue_receipt` — trigger receipt issuance. Convoco writes the receipt; you never do.
 
 Full tool contracts, guardrails, and error cases: https://convoco.tech/agent/connect.md
