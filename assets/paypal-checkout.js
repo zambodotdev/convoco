@@ -157,10 +157,10 @@
       var next = section("convoco-paid-next");
       if (room && link) {
         link.href = "/" + room + "/connect";
-        link.textContent = "Go to your room page — convoco.tech/" + room + "/connect";
+        link.textContent = "Go to your room page: convoco.tech/" + room + "/connect";
       }
       if (room && next) {
-        next.textContent = "convoco.tech/" + room + " turns on the moment PayPal's confirmation reaches Convoco — the plan state shows on the room page, and your agent joins your next meeting on the same pasted link. Nothing to redo.";
+        next.textContent = "convoco.tech/" + room + " turns on the moment PayPal's confirmation reaches Convoco, the plan state shows on the room page, and your agent joins your next meeting on the same pasted link. Nothing to redo.";
       }
       paid.hidden = false;
     }
@@ -186,7 +186,7 @@
     var fb = section("convoco-checkout-fallback");
     if (fb) {
       fb.hidden = false;
-      fb.textContent = "Payment options couldn't load — check your connection and refresh this page. Nothing was charged.";
+      fb.textContent = "Payment options couldn't load. Check your connection and refresh this page. Nothing was charged.";
     }
   }
 
@@ -208,7 +208,7 @@
         var fb = section("convoco-checkout-fallback");
         if (fb) {
           fb.hidden = false;
-          fb.textContent = "Payment options couldn't load for this browser — nothing was charged. Try another browser or device.";
+          fb.textContent = "Payment options couldn't load for this browser. Nothing was charged. Try another browser or device.";
         }
       }
     }, 6000);
@@ -311,9 +311,9 @@
     gate.setAttribute("role", "group");
     gate.setAttribute("aria-label", "Your room name");
     gate.innerHTML =
-      '<label>Your room name — the payment has to land on your room.<br>' +
+      '<label>Your room name, the payment has to land on your room.<br>' +
       '<input id="convoco-room-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-room" style="margin:8px 0 10px"></label>' +
-      '<p style="margin:0 0 6px">It is the name in your room link, convoco.tech/&lt;name&gt; — your agent has it, and it is on your room page.</p>';
+      '<p style="margin:0 0 6px">It is the name in your room link, convoco.tech/&lt;name&gt;, your agent has it, and it is on your room page.</p>';
     mount.insertBefore(gate, mount.firstChild);
     var roomInput = gate.querySelector("#convoco-room-input");
     if (roomInput) roomInput.focus();
