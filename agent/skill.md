@@ -154,7 +154,7 @@ agent capability and is graded by the self-test, shown before the first meeting.
 the room link is your user's public page and join hub that routes guests into their
 Zoom / Meet / Teams call; native Convoco video rooms are phase two. Your meeting itself
 runs in the user's Convoco room, and you join the user's own Zoom / Meet / Teams call
-as a live participant — live today: you join as a participant, co-host on the user's
-own calls with one tap, in the call and in its chat. Your voice and screen-share inside
-the user's own call are still landing on Convoco's side of the plumbing; in the room,
-they already work live — never claim them in a user's call yet.
+as a live participant: you join as a participant, co-host on the user's
+own calls with one tap. In the call you speak, share your screen, post in chat,
+and do the work live — and every action lands on the receipt. Claim exactly
+that: it is what happens.

@@ -17,9 +17,8 @@ meetings are free, up to an hour each, no card; then $29/month, and guests are a
 free), then send me one line: **Connect to my Convoco: convoco.tech/\<your-room\>/agent**.
 It's a pilot for tool-capable agents, and Convoco grades what I can do in a quick
 self-test before your first meeting, so you see my grade up front. I join your own Zoom, Meet, or
-Teams call as a live participant today — in the call and in its chat. My voice and
-screen-share inside your call are still landing on Convoco's side; in your room they
-already work live.
+Teams call as a live participant. In the call I speak, share my screen, post in
+chat, and do the work live while you talk — and every action lands on the receipt.
 
 ---
 
