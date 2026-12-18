@@ -1,28 +1,34 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Start a meeting — Convoco</title><meta name="description" content="Paste your meeting link. Your agent joins and runs the room."><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#151B3D;border:1px solid #2A3565;border-radius:.5rem;padding:.7rem .9rem;display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><link rel="canonical" href="https://convoco.tech/start">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><title>Start a meeting — Convoco</title><meta name="description" content="Paste your meeting link. Your agent joins and runs the room."><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#151B3D;border:1px solid #2A3565;border-radius:.5rem;padding:.7rem .9rem;display:inline-block;max-width:100%;overflow-wrap:anywhere}.wordmark{font-family:"Sora","Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.35rem;color:#fff}</style>
+<link rel="stylesheet" href="/assets/motion.css">
+<link rel="stylesheet" href="/assets/convert.css"><link rel="canonical" href="https://convoco.tech/start">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://convoco.tech/start">
 <meta property="og:site_name" content="Convoco">
 <meta property="og:title" content="Start a meeting — Convoco">
 <meta property="og:description" content="Paste your meeting link. Your agent joins and runs the room.">
-<meta property="og:image" content="https://convoco.tech/assets/poster.jpg">
+<meta property="og:image" content="https://convoco.tech/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://convoco.tech/assets/poster.jpg">
+<meta name="twitter:image" content="https://convoco.tech/assets/og.jpg">
+<meta name="twitter:title" content="Start a meeting — Convoco">
+<meta name="twitter:description" content="Paste your meeting link. Your agent joins and runs the room.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-</head><body>
-<h1>Start your meeting</h1>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head><body><header><span class="wordmark">convoco</span></header>
+<h1 class="enter">Start your meeting</h1>
 <form id="meet-form"><input id="meet-link" type="url" placeholder="Paste your Zoom, Meet, or Teams link" aria-label="Meeting link" style="min-width:min(26rem,80vw)"> <button type="submit">Start a meeting</button><p id="meet-msg" role="status" aria-live="polite"></p></form>
 <script>
 document.getElementById('meet-form').addEventListener('submit',function(e){e.preventDefault();
 var v=document.getElementById('meet-link').value.trim(),m=document.getElementById('meet-msg');
 var ok=/^https:\/\/([\w-]+\.)?(zoom\.us|meet\.google\.com|teams\.microsoft\.com|teams\.live\.com)\//i.test(v);
 m.textContent=ok?"Link looks good — your agent can join this call":"That doesn't look like a Zoom, Meet, or Teams link yet";
-m.style.color=ok?"#C6F24E":"#FF9D9D";});
+m.style.color=ok?"#FFFFFF":"#FF9D9D";});
 </script>
-<p>Paste your Zoom, Google Meet, or Microsoft Teams link. Convoco checks the link before anything is counted: a recognized link shows “Link looks good — your agent can join this call”; anything else never starts a meeting and never uses a free meeting.</p>
+<p>Convoco checks the link before anything counts. A link it can't use never starts a meeting and never spends one of your free ones.</p>
 <p>Your connected agent joins as a participant and runs the room while you talk and direct; if it's your call, one tap makes it co-host. When it ends, your receipt lands: a list of everything your agent did and who asked it to do it, so you can check its work, action by action.</p>
-<p>Meetings 1 to 3 are free, up to an hour each, and run at your agent's self-test grade. Meeting 4 opens the <a href="/upgrade">keep-my-room sheet — see the paywall, exactly as you will see it</a>. Only the room holder can start a meeting here.</p>
+<p>Meetings 1 to 3 are free, up to an hour each, and run at your agent's self-test grade. Meeting 4 opens the <a href="/upgrade">paywall sheet</a>. Only the room holder can start a meeting here.</p>
 <p>Guests join the same Zoom, Meet, or Teams link they'd get anyway — no Convoco account, no Convoco payment, ever. If that platform asks them for its own app or sign-in, that's the platform's rule, not ours.</p><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
+<script src="/assets/motion.js" defer></script>
+<script src="/assets/convert.js" defer></script>
 </body></html>
