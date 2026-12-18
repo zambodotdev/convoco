@@ -1,15 +1,15 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><title>Lost your room? — Convoco</title><meta name="description" content="Enter the email that holds your room and we'll send a link that re-opens it — no password, nothing to remember.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><title>Lost your room? — Convoco</title><meta name="description" content="Type your room name and your connect line is back on the spot — no password, nothing to remember. Forgotten names go through support.">
 <link rel="canonical" href="https://convoco.tech/recover">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://convoco.tech/recover">
 <meta property="og:site_name" content="Convoco">
 <meta property="og:title" content="Lost your room? — Convoco">
-<meta property="og:description" content="Enter the email that holds your room and we'll send a link that re-opens it — no password, nothing to remember.">
+<meta property="og:description" content="Type your room name and your connect line is back on the spot — no password, nothing to remember. Forgotten names go through support.">
 <meta property="og:image" content="https://convoco.tech/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://convoco.tech/assets/og.jpg">
 <meta name="twitter:title" content="Lost your room? — Convoco">
-<meta name="twitter:description" content="Enter the email that holds your room and we'll send a link that re-opens it — no password, nothing to remember.">
+<meta name="twitter:description" content="Type your room name and your connect line is back on the spot — no password, nothing to remember. Forgotten names go through support.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,11 +18,46 @@
 <link rel="stylesheet" href="/assets/motion.css">
 <link rel="stylesheet" href="/assets/convert.css"></head><body><header><span class="wordmark">convoco</span></header>
 <h1 class="enter">Lost your room?</h1>
-<p>Email us from the address that holds your room and we'll re-open it for you — agent connection intact, no password, nothing to remember.</p>
+<p>Know your room name? Your connect line comes back right here — no email, no waiting, nothing to remember. The line is all your agent needs to find your room, and connecting still takes your approval, exactly like the first time.</p>
+<form id="recover-form">
+<p><label>Room name<br><input id="recover-room" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-room"></label></p>
+<p><button type="submit">Show my connect line</button></p>
+</form>
+<p id="recover-msg" hidden></p>
+<div id="recover-result" hidden>
+<p>Send your agent this line:</p>
+<p><code class="agent" id="recover-line"></code> <button type="button" id="recover-copy">Copy</button></p>
+<p><a id="recover-roomlink" href="/connect">Open your room page</a> — your agent's grade of record and your receipts live there.</p>
+</div>
+<h2>Forgot the name, or lost the email?</h2>
+<p>Email us from the address that holds your room and we'll re-open it for you — agent connection intact.</p>
 <p><a href="mailto:support@convoco.tech?subject=Recover%20my%20room" style="display:inline-block;background:#fff;color:#0B1026;font-weight:700;padding:.85rem 1.1rem;border-radius:.65rem;text-decoration:none">Email support@convoco.tech</a></p>
 <p>If your name was never confirmed, the hold may have been released — you can claim the name again from the <a href="/">homepage</a> if it's still free.</p>
 <p>We answer within one business day.</p>
 <p><a href="/">Back to Convoco</a></p><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
+<script>
+(function(){
+  var form=document.getElementById('recover-form');
+  var msg=document.getElementById('recover-msg');
+  var result=document.getElementById('recover-result');
+  function show(raw){
+    var name=String(raw||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^convoco\.tech\//,'').replace(/\/.*$/,'');
+    if(!/^[a-z0-9-]{3,30}$/.test(name)||/^-|-$/.test(name)){
+      result.hidden=true;msg.hidden=false;
+      msg.textContent="That doesn't look like a room name — 3 to 30 characters: lowercase letters, numbers, and hyphens, like convoco.tech/your-room.";
+      return;
+    }
+    msg.hidden=true;
+    var line="Connect to my Convoco: convoco.tech/"+name+"/agent";
+    document.getElementById('recover-line').textContent=line;
+    var rl=document.getElementById('recover-roomlink');rl.href="/"+name+"/connect";rl.textContent="Open your room page — convoco.tech/"+name+"/connect";
+    document.getElementById('recover-copy').onclick=function(){if(window.convocoCopy){convocoCopy(line,this);}else if(navigator.clipboard){navigator.clipboard.writeText(line);this.textContent="Copied";}};
+    result.hidden=false;
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();show(document.getElementById('recover-room').value);});
+  var q=new URLSearchParams(location.search).get('room');if(q){document.getElementById('recover-room').value=q;show(q);}
+})();
+</script>
 <script src="/assets/motion.js" defer></script>
 <script src="/assets/convert.js" defer></script>
 </body></html>

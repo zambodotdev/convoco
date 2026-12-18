@@ -23,9 +23,9 @@
 <p data-rv="1"><code class="agent" id="connect-line">Connect to my Convoco: convoco.tech/&lt;your-room&gt;/agent</code> <button type="button" id="copy-btn">Copy</button></p>
 <p data-rv="2">That address serves a plain manifest your agent reads and follows by itself — no SDK, no lock-in. It connects over an <strong>MCP endpoint</strong> or <strong>plain HTTPS tool calls</strong>, at parity. Any agent that can read a URL and call tools can run a room — the Claude, ChatGPT, Codex, and Cursor class, one you run yourself, or your own build.</p>
 <h2 data-rv="1">The quick self-test</h2>
-<p data-rv="2">After connecting, your agent runs a quick self-test and <strong>Convoco renders its grade on this page</strong> — full co-host, chat-and-share, listen-only, or cannot run. This page, not your agent's say-so, is the grade of record. The test grades capabilities, never brands, and you see the grade before your first meeting. No surprises.</p>
+<p data-rv="2">After connecting, your agent runs a quick self-test and <strong>Convoco renders its grade on your room page</strong> — convoco.tech/&lt;your-room&gt;/connect — full co-host, chat-and-share, listen-only, or cannot run. That page, not your agent's say-so, is the grade of record. The test grades capabilities, never brands, and you see the grade before your first meeting. No surprises.</p>
 <h2 data-rv="1">How your agent connects</h2>
-<p data-rv="2">Three ways, in this order. <strong>Approve a code:</strong> your agent shows a device code and you approve that agent by name, here. <strong>Paste a token:</strong> you generate a token on this page and paste it to your agent. <strong>OAuth shortcut:</strong> where your agent's platform supports it, a standard OAuth approval. No approval, no connection — an unapproved agent can read the manifest and nothing more. You can revoke any connected agent in one tap from this page.</p>
+<p data-rv="2">Three ways, in this order. <strong>Approve a code:</strong> your agent shows a device code and you approve that agent by name on the approval page it links you to. <strong>Paste a token:</strong> your room's host controls can mint a token you paste to your agent. <strong>OAuth shortcut:</strong> where your agent's platform supports it, a standard OAuth approval. No approval, no connection — an unapproved agent can read the manifest and nothing more. You can revoke any connected agent in one tap from your room page.</p>
 <h2 data-rv="1">Pilot scope, honestly</h2>
 <p data-rv="2">Universal connect launches as a pilot for tool-capable agents. Depth varies by agent: one that can browse, run tools, and speak through the meeting plumbing can do the full job; a chat-only agent can do part of it, and the self-test says so plainly. Native Convoco video rooms are phase two. Today your room link is your public page and join hub, and your agent joins your Zoom, Meet, or Teams calls as a participant — one tap makes it co-host on your own calls.</p>
 <h2 data-rv="1">If the self-test comes back low</h2>
@@ -35,10 +35,10 @@
 (function(){var room=(new URLSearchParams(location.search).get('room')||sessionStorage.getItem('convoco_room')||'').toLowerCase();
 if(!room)return;var line="Connect to my Convoco: convoco.tech/"+room+"/agent";
 var el=document.getElementById('connect-line');if(el)el.textContent=line;
-var b=document.getElementById('copy-btn');if(b)b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(line);b.textContent="Copied";};})();
+var b=document.getElementById('copy-btn');if(b)b.onclick=function(){if(window.convocoCopy){convocoCopy(line,b);}else if(navigator.clipboard){navigator.clipboard.writeText(line);b.textContent="Copied";}};})();
 </script>
 <script>
-(function(){var i=document.getElementById('room-name');if(!i)return;i.addEventListener('input',function(){var v=i.value.toLowerCase().replace(/[^a-z0-9-]/g,'');var line="Connect to my Convoco: convoco.tech/"+(v||'<your-room>')+"/agent";var el=document.getElementById('connect-line');if(el)el.textContent=line;var b=document.getElementById('copy-btn');if(b)b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(line);b.textContent="Copied";};});})();
+(function(){var i=document.getElementById('room-name');if(!i)return;i.addEventListener('input',function(){var v=i.value.toLowerCase().replace(/[^a-z0-9-]/g,'');var line="Connect to my Convoco: convoco.tech/"+(v||'<your-room>')+"/agent";var el=document.getElementById('connect-line');if(el)el.textContent=line;var b=document.getElementById('copy-btn');if(b)b.onclick=function(){if(window.convocoCopy){convocoCopy(line,b);}else if(navigator.clipboard){navigator.clipboard.writeText(line);b.textContent="Copied";}};});})();
 </script>
 <script src="/assets/motion.js" defer></script>
 <script src="/assets/convert.js" defer></script>

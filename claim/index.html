@@ -70,10 +70,33 @@
     var btn=form.querySelector('button[type="submit"]');
     btn.disabled=true;btn.textContent='Recording…';
     setProgress();
-    return fetch(FS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
-    .then(function(r){return r.json();})
+    /* The claim bridge sometimes answers 500 after a long wait without
+       recording anything (observed live twice, 2026-12-18 funnel audit:
+       36-49s waits, no inbox record). A claimant should not have to
+       notice and retry by hand: retry twice on its own inside the same
+       progress state, and show the honest error only after the third
+       failure. A duplicate record from a retried success is harmless —
+       the inbox dedupes by room, and the connect line is identical. */
+    var attempt=0;
+    function tryOnce(){
+      attempt++;
+      return fetch(FS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!j||String(j.success)!=="true")throw new Error("not recorded");
+        return j;
+      })
+      .catch(function(err){
+        if(attempt>=3)throw err;
+        var cm=document.getElementById('confirm-msg');cm.hidden=false;cm.textContent='';
+        var s=document.createElement('span');s.className='spin';s.setAttribute('aria-hidden','true');
+        cm.appendChild(s);
+        cm.appendChild(document.createTextNode('The claim service did not answer cleanly — retrying on its own (attempt '+(attempt+1)+' of 3). Stay on this page; your connect line appears right here the moment it records.'));
+        return new Promise(function(res){setTimeout(res,3000);}).then(tryOnce);
+      });
+    }
+    return tryOnce()
     .then(function(j){
-      if(!j||String(j.success)!=="true")throw new Error("not recorded");
       var cm=document.getElementById('confirm-msg');cm.hidden=false;cm.textContent='';
       var h=document.createElement('h2');h.className='ok-h';
       var chk=document.createElement('span');chk.className='ok-check';chk.setAttribute('aria-hidden','true');chk.textContent='✓';
@@ -86,7 +109,7 @@
       var line="Connect to my Convoco: convoco.tech/"+room+"/agent";
       document.getElementById('connect-line').textContent=line;
       document.getElementById('connect-block').hidden=false;
-      document.getElementById('copy-btn').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(line);this.textContent="Copied";};
+      document.getElementById('copy-btn').onclick=function(){if(window.convocoCopy){convocoCopy(line,this);}else if(navigator.clipboard){navigator.clipboard.writeText(line);this.textContent="Copied";}};
       document.getElementById('change-btn').hidden=false;
       startResendTimer();
     })
@@ -103,12 +126,12 @@
       name:room,
       email:em,
       room:room,
-      room_link:"https://convoco.tech/"+room,
+      room_link:"https://convoco.tech/"+room+"/connect",
       connect_line:line,
       _subject:"Convoco claim: convoco.tech/"+room,
       _template:"table",
       _captcha:"false",
-      _autoresponse:"Your Convoco claim is recorded.\n\nRoom: convoco.tech/"+room+"\nRoom link: https://convoco.tech/"+room+"\n\nSend your agent this line to connect it:\n"+line+"\n\nYour agent reads the manifest at that address, connects itself over MCP or plain HTTPS, and runs a quick self-test. Then paste any Zoom, Meet, or Teams link to start meeting #1 — the first 3 meetings are free, up to an hour each, no card."
+      _autoresponse:"Your Convoco claim is recorded.\n\nRoom: convoco.tech/"+room+"\nRoom link: https://convoco.tech/"+room+"/connect\n\nSend your agent this line to connect it:\n"+line+"\n\nYour agent reads the manifest at that address, connects itself over MCP or plain HTTPS, and runs a quick self-test. Then paste any Zoom, Meet, or Teams link to start meeting #1 — the first 3 meetings are free, up to an hour each, no card."
     };
     sendClaim(lastPayload,em);
   });
