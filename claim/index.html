@@ -49,7 +49,7 @@
   document.getElementById('email-form').addEventListener('submit',function(e){e.preventDefault();
     var em=document.getElementById('email-input').value.trim();
     var cm=document.getElementById('confirm-msg');cm.hidden=false;
-    cm.textContent="Confirmation sent to "+em+" — tap the link in that email within 24 hours and convoco.tech/"+room+" is yours. That link expired? Enter your email here again for a fresh one.";
+    cm.textContent="Hold requested — check "+em+" for the confirmation link and tap it within 24 hours to make convoco.tech/"+room+" yours. Nothing is confirmed until you tap it. Nothing there after a few minutes? Check spam, or email support@convoco.tech and we will sort it.";
     var rb=document.getElementById('resend-btn');rb.hidden=false;rb.disabled=true;var n=60;rb.textContent="Resend (60s)";
     var iv=setInterval(function(){rb.textContent="Resend ("+--n+"s)";if(n<=0){clearInterval(iv);rb.disabled=false;rb.textContent="Resend";}},1000);
     document.getElementById('change-btn').hidden=false;
@@ -59,7 +59,7 @@
     document.getElementById('copy-btn').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(line);this.textContent="Copied";};
     fetch('/api/rooms/hold',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room:room,email:em})}).catch(function(){});
   });
-  document.getElementById('change-btn').onclick=function(){try{sessionStorage.removeItem('convoco_hold_until');}catch(_){}document.getElementById('email-input').focus();hold.textContent="Hold released — enter the corrected address and we'll re-hold convoco.tech/"+room+" under it.";};
+  document.getElementById('change-btn').onclick=function(){try{sessionStorage.removeItem('convoco_hold_until');}catch(_){}document.getElementById('email-input').focus();hold.textContent="Hold released — enter the corrected address to request the hold for convoco.tech/"+room+" under it.";};
 })();
 </script>
 <script src="/assets/motion.js" defer></script>

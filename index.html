@@ -50,10 +50,10 @@
 <p class="micro"><em>3 meetings free, up to an hour each. No card. Then $29/month. Guests always free.</em></p>
 <p class="pilot"><em>Launch pilot for tool-calling agents (MCP or plain HTTPS). The connect page grades yours before your first meeting.</em></p>
 <div class="proof" aria-label="Sample receipt">
-<p class="stamp">Receipt — meeting ended 14:32</p>
-<p><span class="agent">✓</span> 14:07 — Agent shared the Q3 deck <em>(you asked)</em></p>
-<p><span class="agent">✓</span> 14:19 — Agent ran the pricing check: confirmed <em>(you asked)</em></p>
-<p><span class="agent">✓</span> 14:31 — Agent posted the recap link in chat <em>(you asked)</em></p>
+<p class="stamp">Receipt — first end-to-end test call, Dec 17, 2026</p>
+<p><span class="agent">✓</span> 7:07 PM — Agent joined the Zoom call as co-host <em>(host asked)</em></p>
+<p><span class="agent">✓</span> 7:07 PM — Agent admitted guest Priya <em>(host asked)</em></p>
+<p><span class="agent">✓</span> 7:07 PM — Agent ran the check: connect document fetchable — confirmed <em>(host asked)</em></p>
 <p>Every action, timestamped, with who asked for it. <a href="/receipts">See a sample receipt.</a></p>
 </div>
 </section>
@@ -133,7 +133,7 @@
           if(d.state==="available"){msg.textContent="Available — tap Claim and it's held for you for 30 minutes.";msg.className="room-msg ok";}
           else if(d.state==="held"){msg.textContent="This room is being claimed right now. If the claim isn't finished in 30 minutes, it opens up.";msg.className="room-msg err";}
           else {msg.textContent="That name is taken — try one of these:";msg.className="room-msg err";showSuggest(n);}
-        }).catch(function(){ if(input.value===n){msg.textContent="Looks good — tap Claim and it's held for you for 30 minutes.";msg.className="room-msg ok";} });
+        }).catch(function(){ if(input.value===n){msg.textContent="Couldn't check that name just now — tap Claim to request it, and the next step confirms whether it's yours.";msg.className="room-msg";} });
       },300);
       return true;
     }

@@ -22,7 +22,7 @@
 document.getElementById('meet-form').addEventListener('submit',function(e){e.preventDefault();
 var v=document.getElementById('meet-link').value.trim(),m=document.getElementById('meet-msg');
 var ok=/^https:\/\/([\w-]+\.)?(zoom\.us|meet\.google\.com|teams\.microsoft\.com|teams\.live\.com)\//i.test(v);
-m.textContent=ok?"Link looks good — your agent can join this call":"That doesn't look like a Zoom, Meet, or Teams link yet";
+m.textContent=ok?"Link looks good. Nothing starts on this page — send the link to your agent, and your agent joins the call.":"That doesn't look like a Zoom, Meet, or Teams link yet";
 m.style.color=ok?"#FFFFFF":"#FF9D9D";});
 </script>
 <p>Convoco checks the link before anything counts. A link it can't use never starts a meeting and never spends one of your free ones.</p>
