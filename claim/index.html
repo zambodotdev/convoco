@@ -160,7 +160,7 @@
       .catch(function(err){
         /* One quiet retry, and only when there is no definitive answer
            (network failure or a 5xx): the claim endpoint is idempotent
-           for the same name+email, a re-claim returns already_yours —
+           for the same name+email, a re-claim returns already_yours,
            so a retry can never double-claim. A real answer from the
            core (taken, invalid, rate-limited) is shown, never retried. */
         var retryable=!err.status||err.status>=500;
@@ -214,7 +214,7 @@
       document.getElementById('copy-btn').onclick=function(){if(window.convocoCopy){convocoCopy(line,this);}else if(navigator.clipboard){navigator.clipboard.writeText(line);this.textContent="Copied";}};
       document.getElementById('change-btn').hidden=false;
       /* Refresh survival (break-it finisher, 2026-12-18): the success
-         state, connect line and the one showing of the host key —
+         state, connect line and the one showing of the host key,
          used to live only in this page's memory, so a refresh cost
          the claimant both. It is kept in sessionStorage (this tab
          only; gone when the tab closes) and restored on load. */
