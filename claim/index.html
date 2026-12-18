@@ -26,7 +26,7 @@
 </form>
 <p><em>3 meetings free, up to an hour each. No card. Then $29/month. Guests always free.</em></p>
 <div id="confirm-msg" hidden></div>
-<button id="resend-btn" type="button" hidden disabled>Resend confirmation email</button>
+<button id="resend-btn" type="button" hidden disabled>Resend the claim</button>
 <button id="change-btn" type="button" hidden>Wrong address? Change it</button>
 <div id="connect-block" hidden>
   <p>Next, exactly one step: send your agent this line.</p>
@@ -55,8 +55,8 @@
   var FS_ENDPOINT='https://formsubmit.co/ajax/fa77c6ff36ff9b9e47f043f9a47d900b';
   var lastPayload=null;
   function startResendTimer(){
-    var rb=document.getElementById('resend-btn');rb.hidden=false;rb.disabled=true;var n=60;rb.textContent="Resend confirmation email (60s)";
-    var iv=setInterval(function(){rb.textContent="Resend confirmation email ("+--n+"s)";if(n<=0){clearInterval(iv);rb.disabled=false;rb.textContent="Resend confirmation email";}},1000);
+    var rb=document.getElementById('resend-btn');rb.hidden=false;rb.disabled=true;var n=60;rb.textContent="Resend the claim (60s)";
+    var iv=setInterval(function(){rb.textContent="Resend the claim ("+--n+"s)";if(n<=0){clearInterval(iv);rb.disabled=false;rb.textContent="Resend the claim";}},1000);
   }
   function setProgress(){
     var cm=document.getElementById('confirm-msg');cm.hidden=false;cm.textContent='';
