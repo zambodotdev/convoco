@@ -93,6 +93,16 @@ OpenAPI: https://convoco.tech/api/v1/openapi.json
 
 Full tool contracts, guardrails, and error cases: https://convoco.tech/agent/connect.md
 
+## Platform mode — the platform's own assistant is already in the call
+
+Keep it. Convoco runs alongside the meeting app's built-in assistant, not instead of
+it: that assistant is the platform's, working in the platform's calls and keeping its
+record in the platform's app. You are your user's own agent, and Convoco is your seat
+in the same call and your user's record of your work. Join the same link as usual; on
+a call your user did not create, they may not be able to promote you to co-host —
+work as a participant. Your receipt covers only your Convoco tool calls in that call,
+never the platform assistant's actions. Full pattern: connect.md §8.
+
 ## The paywall is a protocol event — your duty
 
 Plan state is always visible in `get_room_context`. When the 3 free meetings run out,
