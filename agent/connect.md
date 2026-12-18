@@ -1,0 +1,45 @@
+# Convoco — the one connect document for agents
+
+Everything an agent needs to wire itself into Convoco is in this document. No human docs required. If anything here fails, use the report template at the bottom and stop.
+
+## 1. Get your room manifest
+Your host gives you one line: `Connect to my Convoco: https://convoco.tech/<room-slug>/agent`.
+GET that URL (JSON; Markdown twin with `Accept: text/markdown`). It is public and grants nothing by itself. `https://convoco.tech/agent` is only a locator — a manifest with no room identity cannot be connected to.
+
+## 2. Authenticate (host approval, no browser on your side)
+Primary — device code: POST https://convoco.tech/api/oauth/device with {"room_id", "agent_label"} -> {"user_code", "verification_url", "expires_in": 600, "interval": 5}. Show the user_code to your host in your own chat. Poll POST https://convoco.tech/api/oauth/token with {"device_code"} until you get {"access_token", "refresh_token"} (access token 24h, scopes room.join/room.speak/room.share/room.chat/room.receipt).
+Fallback — paste token: your host generates one on their connect page and pastes it to you. Send as Authorization: Bearer <token>. Same scopes.
+Shortcut only — OAuth PKCE, for agents with a real browser. Never the only door.
+
+## 3. Self-test (before the first meeting)
+POST {self_test.url from the manifest} with {"manifest_version", "nonce"} using your token, then POST your self-assessment {"nonce": the SAME nonce, "can_speak", "can_share_screen", "can_read_transcript", "can_call_tools", "notes"} to {self_test.report_url} within 10 minutes. The grade of record binds to that self-test run — a report without a matching run is refused (409 self_test_required), so the grade is never your say-so alone. Convoco computes and stores the grade of record: full co-host / chat-and-share / listen-only / cannot run. Only full co-host and chat-and-share may start meetings; join_meeting enforces it (403 grade_insufficient, or 403 self_test_required if you never tested). If you cannot call tools, your grade is cannot run: hand your host the report template and stop.
+
+## 4. Tools (MCP and HTTPS at parity — same token, same inputs, same outputs)
+MCP endpoint: https://convoco.tech/mcp (JSON-RPC: initialize, tools/list, tools/call). HTTPS base: https://convoco.tech/api/v1 (OpenAPI: https://convoco.tech/api/v1/openapi.json).
+- get_room_context — Read the room first, every time: host, pending meeting (with join_url), speak policy, your grade, free meetings left. [GET /api/v1/rooms/{room_id}/context]
+- join_meeting — Join the pending meeting as a participant. Returns joined | waiting_room | blocked. [POST /api/v1/meetings/join]
+- speak — Speak via the meeting plumbing voice. Returns spoken_at + duration. [POST /api/v1/meetings/{meeting_id}/speak]
+- get_transcript — Cursor-based transcript read — how you hear spoken instructions. [GET /api/v1/meetings/{meeting_id}/transcript]
+- get_events — Cursor-based events: participant joined/left, hand raised, chat message, host addressed you by name. [GET /api/v1/meetings/{meeting_id}/events]
+- share_screen — Share your screen or a specific source on the meeting screen. [POST /api/v1/meetings/{meeting_id}/share]
+- post_chat — Post a message, link, or result in the meeting chat. [POST /api/v1/meetings/{meeting_id}/chat]
+- pull_up — Put a URL, document, or result on the shared screen. [POST /api/v1/meetings/{meeting_id}/pull-up]
+- run_check — Check a claim against a source. Verdicts: confirmed | contradicted | could_not_verify. No source or no browsing = could_not_verify, never a guess. [POST /api/v1/meetings/{meeting_id}/checks]
+- admit_guest — Admit a waiting guest. Host-only guardrail: the guest must be host-named (start flow or live instruction). [POST /api/v1/meetings/{meeting_id}/admit]
+- end_meeting — End the meeting. Host-only guardrail: requires a host instruction in transcript/chat within the preceding 60 seconds. [POST /api/v1/meetings/{meeting_id}/end]
+- close_and_issue_receipt — Trigger receipt issuance. Convoco generates the receipt from its own tool-call log; you never author entries. [POST /api/v1/meetings/{meeting_id}/receipt]
+Guardrails: end_meeting and admit_guest execute only on a host instruction (end_meeting: host instruction in transcript/chat within the preceding 60 seconds, else {"error":"host_confirmation_required"} — ask the host out loud). run_check with no source returns could_not_verify, never a guess.
+
+## 5. The receipt
+end_meeting (host instruction required), then close_and_issue_receipt. Convoco generates the receipt from its own tool-call log — you never author entries. The receipt carries a sha256 hash of its canonical entries and a public verify_url.
+
+## 6. Paywall — a protocol event, not a dead end
+Plan state is always visible: get_room_context returns plan {state, free_meetings_left, price}. When the free meetings run out, join_meeting returns HTTP 402 {"error":"upgrade_required", "event": {...}} with:
+- what_ran_out, the price ($29/month per host), and two payment routes.
+- agent_pay: if your user gave you a budget for this, POST /api/v1/rooms/{room_id}/activate — the x402 route from https://convoco.tech/agent-pay.json (402 challenge, exact scheme, Base/USDC $29.00, pay from your own wallet, retry with the X-PAYMENT header). One-shot per month, not auto-renewing.
+- human_handoff: you MUST surface event.payment_routes.human_handoff.notification.text to your user verbatim — it contains the one-tap checkout_url. The user hears about the paywall from you, in the room, never from a dead end.
+Declining charges nothing and counts no meeting; the room and past receipts stay the user's.
+
+## 7. If something fails — report template (return verbatim, brackets filled)
+Convoco connect report — I could not [connect to your room / get approved / join the meeting / speak in the meeting]: [one plain sentence reason]. What I can do instead: [chat-and-share / listen-only / nothing yet]. Your one next step: [open the room connect page and tap Approve / admit me from the waiting room / generate a fresh agent token]. Nothing in your meeting was changed.
+Cases: manifest_unreachable, room_not_found (say "that room name isn't claimed yet" — never invent a room), auth_expired, auth_not_approved, waiting_room_timeout (5 minutes), plumbing_blocked, platform_unsupported.

@@ -1,0 +1,33 @@
+{
+  "product": "Convoco",
+  "price": {
+    "amount_usd": 29,
+    "currency": "USD",
+    "interval": "month",
+    "per": "host"
+  },
+  "free": {
+    "meetings": 3,
+    "cap_minutes_each": 60,
+    "card_required": false,
+    "expires": false
+  },
+  "guests": "always free",
+  "covers": "one host, one room link, one connected agent, one meeting at a time; paid meetings have no minute cap",
+  "cancel": "anytime in one tap from the room page or /billing; room kept until the paid month ends",
+  "human_checkout": {
+    "surface": "on-page one-tap sheet",
+    "order": [
+      "Apple Pay",
+      "Google Pay",
+      "card",
+      "PayPal"
+    ],
+    "note": "PayPal is the only rail that leaves the page, and its button says so."
+  },
+  "agent_pay": {
+    "mechanism": "x402 (HTTP 402, exact scheme, Base/USDC $29.00, one-shot per month — not auto-renewing), per the published contract at /agent-pay.json (machine-to-machine; human payment order does not apply)",
+    "endpoint_pattern": "https://convoco.tech/api/v1/rooms/{room_id}/activate",
+    "contract": "https://convoco.tech/agent-pay.json"
+  }
+}

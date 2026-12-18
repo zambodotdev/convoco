@@ -1,0 +1,26 @@
+{
+  "product": "Convoco",
+  "what_it_is": "Bring-your-own-agent meeting room: the user's own agent joins their Zoom / Google Meet / Teams call as co-host, runs the room, and Convoco issues a checkable receipt from its own tool-call log.",
+  "manifest_locator": "https://convoco.tech/agent",
+  "room_manifest_pattern": "https://convoco.tech/<room-slug>/agent",
+  "connect_document": "https://convoco.tech/agent/connect.md",
+  "transports": {
+    "mcp": {
+      "endpoint": "https://convoco.tech/mcp",
+      "protocol_version": "2025-06-18"
+    },
+    "https": {
+      "base_url": "https://convoco.tech/api/v1",
+      "openapi_url": "https://convoco.tech/api/v1/openapi.json"
+    },
+    "parity_rule": "Every MCP tool has a 1:1 plain-HTTPS twin; same Bearer token on both."
+  },
+  "auth": [
+    "device_code (primary)",
+    "paste_token (fallback)",
+    "oauth_pkce (shortcut only)"
+  ],
+  "pricing_url": "https://convoco.tech/api/v1/pricing.json",
+  "agent_pay_contract": "https://convoco.tech/agent-pay.json",
+  "paywall_protocol": "Free meetings exhausted -> join_meeting returns upgrade_required with price and the routes from agent-pay.json (Route A x402 self-pay at /api/v1/rooms/{room}/activate; human handoff one-tap checkout link /upgrade?room=<slug>&reason=meeting4 + required verbatim user notification)."
+}
