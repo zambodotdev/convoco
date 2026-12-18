@@ -33,6 +33,8 @@
 - [Gemini as your meeting co-host](https://convoco.tech/gemini-meeting-co-host): What Gemini does in a Convoco room, how it connects with one line, and the meeting receipt it leaves behind.
 - [GitHub Copilot as your meeting co-host](https://convoco.tech/copilot-meeting-co-host): What Copilot does in a Convoco room, how it connects with one line, and the meeting receipt it leaves behind.
 - [An open-framework agent as your meeting co-host](https://convoco.tech/openclaw-meeting-co-host): What an OpenClaw-class framework agent does in a Convoco room, how it connects with one line, and the meeting receipt it leaves behind.
+- [Grok as your meeting co-host](https://convoco.tech/grok-meeting-co-host): What a Grok agent or Grok bot does in a Convoco room, how it connects with one line, and the meeting receipt it leaves behind.
+- [Muse agent as your meeting co-host](https://convoco.tech/muse-meeting-co-host): What a Muse agent does in a Convoco room, how it connects with one line, and the meeting receipt it leaves behind.
 
 ## How It Works
 

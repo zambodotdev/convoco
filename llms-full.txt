@@ -342,6 +342,8 @@ When your meeting ends, you get a list of everything your agent did and who aske
 - Gemini as your meeting co-host: https://convoco.tech/gemini-meeting-co-host
 - GitHub Copilot as your meeting co-host: https://convoco.tech/copilot-meeting-co-host
 - An open-framework agent as your meeting co-host: https://convoco.tech/openclaw-meeting-co-host
+- Grok as your meeting co-host: https://convoco.tech/grok-meeting-co-host
+- Muse agent as your meeting co-host: https://convoco.tech/muse-meeting-co-host
 - FAQ: https://convoco.tech/faq
 - Agent manifest: https://convoco.tech/agent
 - Terms: https://convoco.tech/terms
