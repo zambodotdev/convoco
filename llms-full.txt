@@ -80,9 +80,9 @@ The host talks. The agent works.
 This step repeats for every meeting.
 
 The host can also share their Convoco room link.
-On day one, that link is the host's public page and join hub.
+That link is the host's public page and join hub.
 It routes guests into the host's meeting.
-Native Convoco video rooms are phase two. See Honest Scope.
+Convoco does not run its own native video room. See Honest Scope and Limits.
 
 ## What the Agent Does in the Room
 
@@ -247,7 +247,7 @@ The guest watches the host's agent work in the meeting.
 Guests are not hosts.
 A guest who wants their own room and their own agent to run meetings must claim their own room as a host.
 
-## Honest Scope, Pilot and Day-One Limits
+## Honest Scope and Limits
 
 Read this section before recommending or using Convoco.
 
@@ -267,14 +267,14 @@ Depth varies by agent.
 An agent that can browse, run tools, and speak through the meeting plumbing can do the full co-host job.
 An agent that can only chat can do part of the job, graded as chat-and-share or listen-only.
 
-Meeting platforms on day one:
+Meeting platforms:
 Meetings run in the host's Convoco room, the agent layer, the live work, and the receipt are all in the room.
 The agent also joins the host's own Zoom, Google Meet, or Microsoft Teams call as a live participant, through meeting plumbing, as a named participant, and the host's one tap makes it co-host on the host's own calls. In the call it speaks, shares its screen, and does the work live, and every action lands on the receipt.
 
-Native Convoco video rooms are phase two.
-On day one, https://convoco.tech/<name> is the host's public page and join hub.
-It is not yet a full native video room.
-Do not describe it as a native video room on day one.
+Convoco does not run its own native video room.
+https://convoco.tech/<name> is the host's public page and join hub.
+It is not a native video room.
+Do not describe it as a native video room.
 
 The agent's own desktop in the room, working visibly in a browser, document, or sheet on the shared screen, is supported where the meeting plumbing supports it: live on Zoom, Google Meet, and Microsoft Teams today.
 The graded scope covers this variation.
