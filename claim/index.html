@@ -32,7 +32,7 @@
   <button type="submit">Confirm and claim</button>
 </form>
 <p><em>3 meetings free, up to an hour each. No card. Then $29/month. Guests always free.</em></p>
-<div id="confirm-msg" hidden></div>
+<div id="confirm-msg" aria-live="polite" hidden></div>
 <button id="resend-btn" type="button" hidden disabled>Resend the claim</button>
 <button id="change-btn" type="button" hidden>Wrong address? Change it</button>
 <div id="connect-block" hidden>
@@ -143,6 +143,20 @@
       var p=document.createElement('p');
       p.textContent="Claim recorded for convoco.tech/"+room+". Your connect line is below. It is the record of your claim, so save it now. Anything unclear, email support@convoco.tech and we will sort it.";
       cm.appendChild(h);cm.appendChild(p);
+      if(j.host_key){
+        var kn=document.createElement('p');
+        kn.textContent=j.host_key_note||"Your host key — shown only now, on this claim. Save it somewhere safe; it cannot be shown again.";
+        var kc=document.createElement('p');
+        var kcode=document.createElement('code');kcode.className='agent';kcode.textContent=j.host_key;
+        var kbtn=document.createElement('button');kbtn.type='button';kbtn.textContent='Copy';
+        kbtn.onclick=function(){if(window.convocoCopy){convocoCopy(j.host_key,this);}else if(navigator.clipboard){navigator.clipboard.writeText(j.host_key);this.textContent="Copied";}};
+        kc.appendChild(kcode);kc.appendChild(document.createTextNode(' '));kc.appendChild(kbtn);
+        cm.appendChild(kn);cm.appendChild(kc);
+      }else if(j.state==='already_yours'){
+        var ap=document.createElement('p');
+        ap.textContent="Your host key was shown once, at your first claim of this room. If you didn't save it, email support@convoco.tech from this address and we will sort it.";
+        cm.appendChild(ap);
+      }
       document.getElementById('hold-msg').hidden=true;
       form.hidden=true;
       var line=j.connect_line||("Connect to my Convoco: https://convoco.tech/"+room+"/agent");

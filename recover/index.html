@@ -29,8 +29,8 @@
 <p><label>Room name<br><input id="recover-room" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-room"></label></p>
 <p><button type="submit">Show my connect line</button></p>
 </form>
-<p id="recover-msg" hidden></p>
-<div id="recover-result" hidden>
+<p id="recover-msg" role="status" aria-live="polite" hidden></p>
+<div id="recover-result" aria-live="polite" hidden>
 <p>Send your agent this line:</p>
 <p><code class="agent" id="recover-line"></code> <button type="button" id="recover-copy">Copy</button></p>
 <p><a id="recover-roomlink" href="/connect">Open your room page</a> — your agent's grade of record and your receipts live there.</p>
