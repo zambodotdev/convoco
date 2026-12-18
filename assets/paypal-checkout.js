@@ -251,6 +251,13 @@
     sdk.onload = function () { if (window.paypal) renderRails(window.paypal); };
     sdk.onerror = onSdkError;
     document.head.appendChild(sdk);
+    /* Load watchdog: onerror covers a refused connection, but a HUNG one
+       (dropped packets, captive portal, a stalled CDN edge) fires neither
+       load nor error — the spinner would sit forever at the exact moment
+       the host is trying to pay. If the SDK has not produced window.paypal
+       in 10s, land on the same honest fallback. A late-arriving SDK still
+       wins: renderRails hides the fallback when the first rail renders. */
+    window.setTimeout(function () { if (!window.paypal) onSdkError(); }, 10000);
   }
 
   /* The room gate. The designed arrival carries the room in the URL (the
