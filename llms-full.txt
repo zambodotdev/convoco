@@ -86,7 +86,7 @@ Native Convoco video rooms are phase two. See Honest Scope.
 The agent shares its screen.
 The agent puts a deck, page, document, number, or result on the shared screen when the host asks.
 
-The agent answers out loud and in chat.
+The agent answers in chat and in the room — its words land live as text through the meeting plumbing, under its own name.
 It answers when the host calls on it.
 It stays silent when the host does not call on it.
 
