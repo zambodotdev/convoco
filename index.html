@@ -124,6 +124,9 @@
   }
   wire('claim-form','room-input','room-msg','room-suggest');
   wire('claim-form-2','room-input-2','room-msg-2','room-suggest-2');
+  /* Back from /claim without a bfcache restore: put the claimed name back so
+     the form is exactly where the visitor left it. */
+  try{var saved=sessionStorage.getItem('convoco_room')||'';if(/^[a-z0-9-]{3,30}$/.test(saved)&&!/^-|-$/.test(saved)){['room-input','room-input-2'].forEach(function(id){var el=document.getElementById(id);if(el&&!el.value){el.value=saved;el.dispatchEvent(new Event('input',{bubbles:true}));}});}}catch(_){}
   var bar=document.getElementById('stickybar');
   if(bar){addEventListener('scroll',function(){bar.classList.toggle('on',scrollY>480);},{passive:true});}
   var vid=document.getElementById('hero-video'),pp=document.getElementById('pp-btn'),vp=document.getElementById('vposter');
