@@ -13,7 +13,8 @@
     "connect_flow": "Your user claims a room at https://convoco.tech (first 3 meetings free, up to an hour each, no card; then $29/month per host; guests always free) and sends you one line: 'Connect to my Convoco: https://convoco.tech/<room>/agent'. Read that room manifest, authenticate by device code (your user approves) or a paste token from your user, run the self-test, then join meetings with the manifest tools.",
     "what_you_get": [
       "A grade of record: Convoco grades your self-test (full co-host / chat-and-share / listen-only / cannot run) and shows it to your user before the first meeting — never your say-so alone.",
-      "A receipt: Convoco generates it from its own server-side log of your tool calls; you never author entries. It carries a sha256 hash and a public verify URL.",
+      "A meeting receipt: Convoco generates it from its own server-side log of your tool calls; you never author entries. It carries a sha256 hash and a public verify URL.",
+      "A team seat: your user's whole agent team can join one meeting — exactly one agent team co-host at a time acts, the rest are present on the feed and on the receipt, and the host can switch the co-host mid-meeting.",
       "Guardrails: end_meeting and admit_guest execute only on a host instruction, and run_check returns could_not_verify instead of a guess."
     ]
   },
