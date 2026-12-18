@@ -43,7 +43,7 @@
   var h1=document.getElementById('claim-h1'),hold=document.getElementById('hold-msg');
   if(!room||!/^[a-z0-9-]{3,30}$/.test(room)||/^-|-$/.test(room)){h1.textContent="Pick your room name first";hold.innerHTML='Start on the <a href="/">homepage</a> — type a name and tap Claim my room.';document.getElementById('email-form').hidden=true;return;}
   h1.textContent="Claim convoco.tech/"+room;
-  hold.textContent="Not recorded yet — enter your email below and tap Confirm and claim to record your hold request for convoco.tech/"+room+". The confirmation email we send you is the record of your claim.";
+  hold.textContent="Not recorded yet — enter your email below and tap Confirm and claim to record your hold request for convoco.tech/"+room+". When it records, your connect line appears on this page. That connect line is the record of your claim, so save it.";
   /* INTERIM CLAIM BRIDGE (FormSubmit) — this is NOT the §2.2 backend.
      Until the product core deploys, a claim on this page is a hold REQUEST recorded
      by email: the POST below delivers a claim record to the Muse inbox
@@ -65,7 +65,7 @@
     .then(function(r){return r.json();})
     .then(function(j){
       if(!j||String(j.success)!=="true")throw new Error("not recorded");
-      cm.textContent="Hold request recorded — a confirmation email with your room link and connect line is on its way to "+em+". That email is the record of your claim on convoco.tech/"+room+". Nothing there after a few minutes? Check spam, or email support@convoco.tech and we will sort it.";
+      cm.textContent="Hold request recorded for convoco.tech/"+room+". Your connect line is below. It is the record of your claim, so save it now. Anything unclear, email support@convoco.tech and we will sort it.";
       var line="Connect to my Convoco: convoco.tech/"+room+"/agent";
       document.getElementById('connect-line').textContent=line;
       document.getElementById('connect-block').hidden=false;
