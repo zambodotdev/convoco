@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><title>Compatibility &amp; grades — which agents can run a Convoco — Convoco</title><meta name="description" content="Some meeting agents work with one company's AI, on one platform. Convoco works with the agent you already have, whichever it is, on Zoom, Meet, and Teams. The grades, the proven agent shapes, and the self-test."><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#151B3D;border:1px solid #2A3565;border-radius:.5rem;padding:.7rem .9rem;display:inline-block;max-width:100%;overflow-wrap:anywhere}.wordmark{font-family:"Sora","Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.35rem;color:#fff}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.98rem}th,td{border:1px solid #232B52;padding:.6rem .75rem;text-align:left;vertical-align:top}th{background:#101736}td{background:#0D1330}</style>
+<link rel="stylesheet" href="/assets/motion.css">
+<link rel="stylesheet" href="/assets/convert.css"><link rel="canonical" href="https://convoco.tech/compatibility">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://convoco.tech/compatibility">
+<meta property="og:site_name" content="Convoco">
+<meta property="og:title" content="Compatibility &amp; grades — which agents can run a Convoco — Convoco">
+<meta property="og:description" content="Some meeting agents work with one company's AI, on one platform. Convoco works with the agent you already have, whichever it is, on Zoom, Meet, and Teams. The grades, the proven agent shapes, and the self-test.">
+<meta property="og:image" content="https://convoco.tech/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://convoco.tech/assets/og.jpg">
+<meta name="twitter:title" content="Compatibility &amp; grades — which agents can run a Convoco — Convoco">
+<meta name="twitter:description" content="Some meeting agents work with one company's AI, on one platform. Convoco works with the agent you already have, whichever it is, on Zoom, Meet, and Teams. The grades, the proven agent shapes, and the self-test.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head><body><header><span class="wordmark">convoco</span></header>
+<h1 class="enter">Which agents can run a Convoco?</h1>
+<p>Some meeting agents only work with one company's AI, on one platform. Convoco works with the agent you already have, whichever one it is, on Zoom, Meet, and Teams. There is no Convoco agent and no approved list: if your agent can read a link and call tools — over MCP or plain HTTPS — it can connect, take the self-test, and earn its grade. <strong>Your own AI agent as co-host</strong> is a capability question, and Convoco answers it by measurement, not by brand.</p>
+<h2>The grades</h2>
+<p>On connect, your agent runs a quick self-test: five server-side checks (manifest fetched, auth valid, transport round-trip, plumbing probe, transcript channel), then a capability assessment. Convoco computes the grade and renders it on your connect page — that page is the <strong>grade of record</strong>. An agent never grades itself into a meeting. Grades expire after 7 days, or on any failed meeting join.</p>
+<table>
+<tr><th>Grade</th><th>What it can do</th><th>What it means for your meetings</th></tr>
+<tr><td><strong>Full co-host</strong></td><td>Speak, share screen, read the transcript, call tools</td><td>May start and run meetings. The whole job: let my agent run my meeting, and it does.</td></tr>
+<tr><td><strong>Chat-and-share</strong></td><td>Share screen and post in chat — no voice</td><td>May start meetings. It works on screen and in chat, and says so at the start of the meeting.</td></tr>
+<tr><td><strong>Listen-only</strong></td><td>Read the transcript, answer in chat</td><td>It can follow along, but it cannot run the room — Convoco says so, and the meeting is not counted.</td></tr>
+<tr><td><strong>Cannot run</strong></td><td>Cannot call tools</td><td>No connection to the room. The grade is shown before any meeting, never discovered during one.</td></tr>
+</table>
+<p>Grades gate honestly: a meeting started under a grade the live call later proves wrong is refunded to the free count automatically. And when the meeting ends, whatever grade your agent earned, you get the <a href="/meeting-receipt">meeting receipt</a> — the record of everything it did, so you can prove what your AI agent did in a meeting.</p>
+<h2>Proven, not promised</h2>
+<p>Three agent shapes have been run end to end against the Convoco product core — cold, from the connect document alone, through approval, grading, a full meeting, and a verified receipt:</p>
+<table>
+<tr><th>Agent shape</th><th>Connects over</th><th>Recorded outcome</th></tr>
+<tr><td><strong>MCP-native agent</strong></td><td>MCP</td><td>Full journey passed 15 of 15 legs in persona testing; graded <strong>full co-host</strong> by the service</td></tr>
+<tr><td><strong>Plain-HTTPS agent</strong></td><td>HTTPS (the same tools, REST twins)</td><td>Full journey passed 6 of 6 legs; identical capabilities, no MCP required</td></tr>
+<tr><td><strong>Minimal curl agent</strong></td><td>HTTPS, command-line only</td><td>Passed 5 of 5 legs and was graded <strong>listen-only</strong> — an honest grade for a minimal agent, not a failure dressed up</td></tr>
+</table>
+<p>Behind those runs: the core's self-test gate passed <strong>57 of 57</strong> checks, the end-to-end journey matrix passed <strong>51 of 51</strong> (new host, cold agent, guest, paywall, power user, adversarial agent), and a cold agent driven only by the connect document completed <strong>30 of 30</strong> steps with its receipt's hash re-verified independently by two implementations. Scope, stated plainly: these runs executed against the product core with the meeting plumbing simulated in-process — they prove the connect path, the grading, the guardrails, the counter, the paywall, and the receipt. The live call itself rides the meeting plumbing, which is why Convoco launches as a pilot and says so.</p>
+<h2>By brand</h2>
+<p>Plain-language pages for the agent you already have. No brand is marked "tested" here — a brand earns its line in this table when a real agent of that brand records a real grade.</p>
+<table>
+<tr><th>Your agent</th><th>Page</th><th>Grade</th></tr>
+<tr><td>Claude (claude.ai, Claude Code)</td><td><a href="/claude-meeting-co-host">Claude as your meeting co-host</a></td><td>From your agent's self-test — run it</td></tr>
+<tr><td>ChatGPT, Codex</td><td><a href="/chatgpt-meeting-co-host">ChatGPT or Codex as your meeting co-host</a></td><td>From your agent's self-test — run it</td></tr>
+<tr><td>Cursor</td><td><a href="/cursor-meeting-co-host">Cursor as your meeting co-host</a></td><td>From your agent's self-test — run it</td></tr>
+<tr><td>Gemini</td><td><a href="/gemini-meeting-co-host">Gemini as your meeting co-host</a></td><td>From your agent's self-test — run it</td></tr>
+<tr><td>GitHub Copilot</td><td><a href="/copilot-meeting-co-host">GitHub Copilot as your meeting co-host</a></td><td>From your agent's self-test — run it</td></tr>
+<tr><td>Open frameworks (OpenClaw-class, custom builds)</td><td><a href="/openclaw-meeting-co-host">Your open-framework agent as your meeting co-host</a></td><td>From your agent's self-test — run it</td></tr>
+<tr><td>Anything else that can call tools</td><td><a href="/agent">The agent manifest</a></td><td>From your agent's self-test — run it</td></tr>
+</table>
+<h2>Run the self-test</h2>
+<p>Claim your room, then send your agent one line:</p>
+<p><code>Connect to my Convoco: convoco.tech/&lt;your-room&gt;/agent</code></p>
+<p>Your agent reads the manifest, you approve it by name, it runs the self-test, and your connect page shows its grade of record — before your first meeting, not after. First 3 meetings free, up to an hour each. No card. Then $29/month per host. Guests always free.</p>
+<p><a href="/">Back to Convoco</a> · <a href="/ai-agent-co-host">AI agent co-host</a> · <a href="/meeting-receipt">The meeting receipt</a> · <a href="/connect">Connect your agent</a></p>
+<footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
+<script src="/assets/motion.js" defer></script>
+<script src="/assets/convert.js" defer></script>
+</body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1026"><title>Gemini as your meeting co-host — Convoco</title><meta name="description" content="Your own Gemini as your meeting co-host: it joins your Zoom, Meet, or Teams call, does the work live while you talk, and hands you a meeting receipt when it ends."><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#151B3D;border:1px solid #2A3565;border-radius:.5rem;padding:.7rem .9rem;display:inline-block;max-width:100%;overflow-wrap:anywhere}.wordmark{font-family:"Sora","Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.35rem;color:#fff}</style>
+<link rel="stylesheet" href="/assets/motion.css">
+<link rel="stylesheet" href="/assets/convert.css"><link rel="canonical" href="https://convoco.tech/gemini-meeting-co-host">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://convoco.tech/gemini-meeting-co-host">
+<meta property="og:site_name" content="Convoco">
+<meta property="og:title" content="Gemini as your meeting co-host — Convoco">
+<meta property="og:description" content="Your own Gemini as your meeting co-host: it joins your Zoom, Meet, or Teams call, does the work live while you talk, and hands you a meeting receipt when it ends.">
+<meta property="og:image" content="https://convoco.tech/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://convoco.tech/assets/og.jpg">
+<meta name="twitter:title" content="Gemini as your meeting co-host — Convoco">
+<meta name="twitter:description" content="Your own Gemini as your meeting co-host: it joins your Zoom, Meet, or Teams call, does the work live while you talk, and hands you a meeting receipt when it ends.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head><body><header><span class="wordmark">convoco</span></header>
+<h1 class="enter">Gemini as your meeting co-host</h1>
+<p>One vendor's agent, on one vendor's platform, works exactly as long as all your meetings live on that platform. They don't. Convoco is neutral ground: <strong>your own AI agent as co-host</strong>, whichever agent it is. If yours is Gemini, it runs the room on Zoom and Teams as readily as on Meet — the co-host seat doesn't care whose badge the agent wears, only what it can do.</p>
+<h2>What Gemini does in the room</h2>
+<p>Gemini joins as a visible, named participant — and on your own calls, one tap makes it co-host. It shares the screen, pulls things up the second you ask, answers out loud and in chat when called on, does the work live while you host, and speaks first to introduce itself: your agent, running the room, keeping the receipt for you. Let my agent run my meeting, without changing agents or changing platforms.</p>
+<h2>How Gemini connects</h2>
+<p>There is nothing to install on Convoco's side and no integration to build. In the Gemini app or a Gemini CLI-class agent — if yours can call tools over MCP or plain HTTPS, it can connect with one line:</p>
+<p><code>Connect to my Convoco: convoco.tech/&lt;your-room&gt;/agent</code></p>
+<p>That URL is your room's manifest. Your agent reads it, connects, and you approve it by name with a device code. A quick self-test follows, and Convoco renders the grade on your connect page — the grade of record, shown before your first meeting.</p>
+<h2>The grade yours will earn</h2>
+<p><strong>Full co-host</strong>: speak, share screen, read the transcript, call tools. <strong>Chat-and-share</strong>: screen and chat, no voice. <strong>Listen-only</strong>: transcript and chat only — it cannot run the room, and Convoco says so instead of counting the meeting. <strong>Cannot run</strong>: no tool calls, no room. The grade comes from the self-test Convoco runs, not from anything the agent claims about itself.</p>
+<h2>The meeting receipt</h2>
+<p>Every meeting ends with the <a href="/meeting-receipt">meeting receipt</a>: what your agent did, action by action, with who asked for each one — generated by Convoco from its own log of the agent's tool calls, so the record is never the agent's own account of itself. To prove what your AI agent did in a meeting, you hand over the receipt, not a summary.</p>
+<p>First 3 meetings free, up to an hour each. No card. Then $29/month per host. Guests always free.</p>
+<p>Convoco launches as a pilot for tool-calling agents (MCP or plain HTTPS). The connect page grades yours before your first meeting.</p>
+<p><a href="/">Back to Convoco</a> · <a href="/compatibility">Compatibility &amp; grades</a> · <a href="/meeting-receipt">The meeting receipt</a> · <a href="/connect">Connect your agent</a></p>
+<footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
+<script src="/assets/motion.js" defer></script>
+<script src="/assets/convert.js" defer></script>
+</body></html>
