@@ -262,3 +262,47 @@
     }
   } catch (e) { /* never throw */ }
 })();
+
+/* Robust one-tap copy (funnel audit, 2026-12-18). The page-local
+   handlers this replaces set the button to "Copied" even when the
+   clipboard write was unavailable or rejected (in-app browsers,
+   denied permission) — a false success at the exact step where the
+   user carries the connect line to their agent. convocoCopy reports
+   "Copied" only when a copy actually happened: async clipboard API
+   first, legacy selection copy as fallback, and if neither works it
+   selects nothing and tells the user to long-press the line instead
+   of lying about it. */
+(function () {
+  'use strict';
+  window.convocoCopy = function (text, btn) {
+    function ok() {
+      if (!btn) return;
+      var old = btn.getAttribute('data-label') || btn.textContent;
+      btn.setAttribute('data-label', old);
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = old; }, 2200);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (done) { ok(); return; }
+      if (btn) btn.textContent = 'Long-press the line to copy it';
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, fallback);
+      } else {
+        fallback();
+      }
+    } catch (e) { fallback(); }
+  };
+})();

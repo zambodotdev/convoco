@@ -49,7 +49,11 @@
     var reason = lines[q.get("reason")] ? q.get("reason") : "meeting4";
     banner.innerHTML =
       "Room: <strong>convoco.tech/" + room + "</strong>. " + lines[reason] +
-      ' After you pay, head back to <a href="/' + room + '">your room</a>.';
+      ' After you pay, head back to <a href="/' + room + '/connect">your room page</a>.';
+    if (reason === "renewal_failed") {
+      var h1 = document.querySelector("h1");
+      if (h1) h1.textContent = "Your renewal didn't go through.";
+    }
     banner.hidden = false;
     mount.setAttribute("data-room", room);
   })();
@@ -122,8 +126,8 @@
       var link = section("convoco-paid-room");
       var next = section("convoco-paid-next");
       if (room && link) {
-        link.href = "/" + room;
-        link.textContent = "Go to your room — convoco.tech/" + room;
+        link.href = "/" + room + "/connect";
+        link.textContent = "Go to your room page — convoco.tech/" + room + "/connect";
       }
       if (room && next) {
         next.textContent = "convoco.tech/" + room + " is live. Your agent joins your next meeting on the same pasted link — nothing to redo.";
