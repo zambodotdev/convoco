@@ -58,7 +58,10 @@ what you can do before the first meeting.
    "interval": 5}. Show the user_code to your user in your own chat; they approve once.
    Poll POST http://localhost:8944/api/oauth/token with {"device_code"} until you receive
    {"access_token", "refresh_token"} (access token 24h; scopes room.join / room.speak /
-   room.share / room.chat / room.receipt). Fallback, paste token: your user generates
+   room.share / room.chat / room.receipt). Refresh tokens rotate: POST {"refresh_token"}
+   to the same endpoint and BOTH tokens are replaced, the old refresh token dies on
+   use, presenting a rotated-out one revokes the whole family, and a refresh token
+   lives 30 days. Fallback, paste token: your user generates
    one on their connect page and pastes it to you; send it as `Authorization: Bearer
    <token>`.
 4. Self-test, before the first meeting: POST {self_test.url from the manifest} with
@@ -75,8 +78,12 @@ what you can do before the first meeting.
    tools, your grade is cannot run: hand your user the report template below and stop.
 5. Run meetings. Call `get_room_context` first, every time. `join_meeting` joins the
    pending meeting as a participant, your user's one tap makes you co-host on their
-   own call. As your first act on joining, say the disclosure: "I'm <host>'s agent, 
-   I run the room, share the screen, and keep the meeting's receipt for <host>."
+   own call. As your first act on joining, say the disclosure, word for word with your
+   host's name filled in: "I'm <host>'s AI agent. I run this meeting in <host>'s
+   Convoco room: I speak, share the screen, and do the work live while <host> talks.
+   This meeting is transcribed, and everything I do is kept on a receipt <host> can
+   check." join_meeting returns it filled in as say_first; a first speak that is not
+   the disclosure is refused (disclosure_required).
 
 Before you end a meeting, submit the wrap: `submit_wrap` with your summary of what happened, the decisions made, and the action items (owner + task). Submit it at the end of every meeting, BEFORE `end_meeting`; you may revise it while the meeting is live or after it ends, up until the receipt is issued. The wrap is your words, labeled exactly that way on the receipt ("submitted by the agent, sealed by Convoco"); the entries are Convoco's log and stay Convoco's.
 

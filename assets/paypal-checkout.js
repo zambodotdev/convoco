@@ -102,6 +102,10 @@
   }
 
   function onError() {
+    /* FO-N2: the already-paid refusal below rejects its create promise,
+       which PayPal reports here. It is not a decline: the room is paid,
+       the message is already on screen, and the sheet stays as it is. */
+    if (mount.getAttribute("data-state") === "already-paid") return;
     /* Decline handling: the sheet never closes, no meeting is
        counted, nothing was charged, rails stay in order. After three
        failed attempts the take-it-to-another-device option joins the
@@ -231,10 +235,45 @@
              paid subscription could never be attributed to its room. The
              room gate below guarantees a room is always set before any
              rail can render, so this is never empty in practice. */
-          return actions.subscription.create({
-            plan_id: cfg.planId,
-            custom_id: mount.getAttribute("data-room") || undefined
-          });
+          var room = mount.getAttribute("data-room") || "";
+          var create = function () {
+            return actions.subscription.create({
+              plan_id: cfg.planId,
+              custom_id: room || undefined
+            });
+          };
+          if (!room || !window.fetch) return create();
+          /* FO-N2 plan-state check (elite swarm, 2026-12-18): a host who
+             already pays for this room must never be able to stack a
+             second live subscription on it from a stale sheet. Ask the
+             core for the room's plan state first; a paid room with an
+             ACTIVE subscription refuses here with the already-paid
+             message instead of creating. A payment_failed or suspended
+             room is NOT refused: re-subscribing is exactly how those
+             rooms recover (the renewal_failed handoff lands here). The
+             check is a guard, not a gate: a failed read falls through
+             to the create, so it can never block a legitimate first
+             payment. */
+          return window.fetch("/api/v1/rooms/" + encodeURIComponent(room) + "/plan-summary", { headers: { accept: "application/json" } })
+            .then(function (r) { return r && r.ok ? r.json() : null; })
+            .then(function (ps) {
+              if (ps && ps.state === "paid" && ps.subscription_status === "active") {
+                mount.setAttribute("data-state", "already-paid");
+                lockAll(false);
+                var fb = section("convoco-checkout-fallback");
+                if (fb) {
+                  fb.hidden = false;
+                  fb.textContent = "This room is already paid and its plan is live, so there is nothing to buy here. Head back to your room page: convoco.tech/" + room + "/connect";
+                  flash(fb);
+                }
+                return Promise.reject(new Error("already_paid"));
+              }
+              return create();
+            })
+            .catch(function (e) {
+              if (e && e.message === "already_paid") throw e;
+              return create();
+            });
         },
         onApprove: onApprove,
         onError: onError,
@@ -317,6 +356,7 @@
       '<label>Your room name, the payment has to land on your room.<br>' +
       '<input id="convoco-room-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-room" style="margin:8px 0 10px"></label>' +
       '<p style="margin:0 0 6px">It is the name in your room link, convoco.tech/&lt;name&gt;, your agent has it, and it is on your room page.</p>' +
+      '<p id="convoco-room-error" role="alert" style="margin:0 0 6px" hidden></p>' +
       '<p style="margin:0 0 6px"><button type="button" id="convoco-room-continue" disabled>Continue</button></p>';
     mount.insertBefore(gate, mount.firstChild);
     var roomInput = gate.querySelector("#convoco-room-input");
@@ -326,9 +366,11 @@
       var v = (roomInput.value || "").trim().toLowerCase();
       return /^[a-z0-9]([a-z0-9-]{0,28}[a-z0-9])?$/.test(v) && v.length >= 3;
     }
-    function tryUnlock() {
-      if (!roomNameValid()) return;
-      var v = (roomInput.value || "").trim().toLowerCase();
+    function gateError(msg) {
+      var er = gate.querySelector("#convoco-room-error");
+      if (er) { er.textContent = msg || ""; er.hidden = !msg; }
+    }
+    function unlockRoom(v) {
       mount.setAttribute("data-room", v);
       var banner = section("convoco-context");
       if (banner) {
@@ -340,9 +382,38 @@
       gate.hidden = true;
       startCheckout();
     }
+    var checking = false;
+    function tryUnlock() {
+      if (!roomNameValid() || checking) return;
+      var v = (roomInput.value || "").trim().toLowerCase();
+      /* F-C6 existence check (UX swarm, 2026-12-18): a well-formed name
+         is not enough — the payment has to land on a room that EXISTS.
+         The core's public name check answers taken (claimed) /
+         available / invalid; only "taken" renders the rails. An
+         unclaimed name gets the not-claimed message and no rails, so
+         nobody can pay into a room that was never claimed. */
+      if (!window.fetch) { unlockRoom(v); return; }
+      checking = true;
+      if (continueBtn) continueBtn.disabled = true;
+      gateError("");
+      window.fetch("/api/rooms/check?name=" + encodeURIComponent(v), { headers: { accept: "application/json" } })
+        .then(function (r) { return r && r.ok ? r.json() : null; })
+        .then(function (res) {
+          checking = false;
+          if (res && res.state === "taken") { unlockRoom(v); return; }
+          gateError("That room name isn't claimed yet. Check the name, it is the one in your room link, or claim it free on the home page first.");
+          if (continueBtn) continueBtn.disabled = !roomNameValid();
+        })
+        .catch(function () {
+          checking = false;
+          gateError("Couldn't check that room name just now. Check your connection and press Continue again.");
+          if (continueBtn) continueBtn.disabled = !roomNameValid();
+        });
+    }
     var gateTimer = null;
     if (roomInput) roomInput.addEventListener("input", function () {
       if (continueBtn) continueBtn.disabled = !roomNameValid();
+      gateError("");
       if (gateTimer) window.clearTimeout(gateTimer);
       gateTimer = window.setTimeout(tryUnlock, 700);
     });
