@@ -1,77 +1,92 @@
 {
   "format": "convoco-receipt/2.0",
   "product": "Convoco",
-  "receipt_id": "rcpt_ee4f6f374772",
-  "room_id": "room_d1e1d318a815",
+  "receipt_id": "rcpt_29325427bd76",
+  "room_id": "room_35c85df248b3",
   "meeting": {
     "title": "Convoco launch test call",
     "platform": "zoom",
-    "started_at": "2026-12-18T08:26:04.864Z",
-    "ended_at": "2026-12-18T08:27:14.974Z"
+    "started_at": "2026-12-18T10:30:48.240Z",
+    "ended_at": "2026-12-18T10:36:35.763Z",
+    "origin": "host_preset"
   },
   "host": "Brennan",
   "agent_label": "rambo",
+  "team": [
+    {
+      "agent_label": "rambo",
+      "joined_at": "2026-12-18T10:30:48.240Z",
+      "left_at": null
+    }
+  ],
+  "cohost_history": [
+    {
+      "agent_label": "rambo",
+      "from": "2026-12-18T10:30:48.240Z",
+      "to": "2026-12-18T10:36:35.763Z"
+    }
+  ],
   "entries": [
     {
-      "ts": "2026-12-18T08:26:04.864Z",
+      "ts": "2026-12-18T10:30:48.240Z",
       "action": "joined",
       "detail": "Joined Zoom meeting \"Convoco launch test call\" as rambo · Convoco co-host",
       "instructed_by": "host",
       "result": "joined"
     },
     {
-      "ts": "2026-12-18T08:26:12.880Z",
+      "ts": "2026-12-18T10:31:52.625Z",
       "action": "spoke",
       "detail": "I'm Brennan's agent — I run the room, share the screen, and keep the meeting's receipt for Brennan.",
       "instructed_by": "host",
       "result": "spoken 7s"
     },
     {
-      "ts": "2026-12-18T08:26:23.893Z",
+      "ts": "2026-12-18T10:32:46.598Z",
       "action": "admitted_guest",
       "detail": "Admitted guest Priya",
       "instructed_by": "host",
       "result": "admitted"
     },
     {
-      "ts": "2026-12-18T08:26:30.903Z",
+      "ts": "2026-12-18T10:33:42.368Z",
       "action": "pulled_up",
-      "detail": "Pulled up http://localhost:8791/agent/connect.md",
+      "detail": "Pulled up https://convoco.tech/agent/connect.md",
       "instructed_by": "host",
-      "target_url": "http://localhost:8791/agent/connect.md",
+      "target_url": "https://convoco.tech/agent/connect.md",
       "result": "on screen"
     },
     {
-      "ts": "2026-12-18T08:26:34.908Z",
+      "ts": "2026-12-18T10:34:12.364Z",
       "action": "spoke",
       "detail": "On screen now.",
       "instructed_by": "host",
       "result": "spoken 1s"
     },
     {
-      "ts": "2026-12-18T08:26:47.950Z",
+      "ts": "2026-12-18T10:35:18.799Z",
       "action": "ran_check",
       "detail": "Check: \"Convoco connect document is publicly fetchable\" -> confirmed",
       "instructed_by": "host",
-      "target_url": "http://localhost:8791/agent/connect.md",
+      "target_url": "https://convoco.tech/agent/connect.md",
       "result": "confirmed"
     },
     {
-      "ts": "2026-12-18T08:26:53.956Z",
+      "ts": "2026-12-18T10:35:51.697Z",
       "action": "ran_check",
       "detail": "Check: \"an unsourced claim\" -> could_not_verify",
       "instructed_by": "host",
       "result": "could_not_verify"
     },
     {
-      "ts": "2026-12-18T08:27:02.961Z",
+      "ts": "2026-12-18T10:36:14.053Z",
       "action": "posted_chat",
-      "detail": "Launch pack summary: http://localhost:8791/agent/connect.md",
+      "detail": "Launch pack summary: https://convoco.tech/agent/connect.md",
       "instructed_by": "host",
       "result": "posted"
     },
     {
-      "ts": "2026-12-18T08:27:14.974Z",
+      "ts": "2026-12-18T10:36:35.763Z",
       "action": "ended",
       "detail": "Meeting ended on host instruction",
       "instructed_by": "host",
@@ -80,9 +95,9 @@
   ],
   "aer1_receipts": [
     {
-      "id": "77ed7777-0e1d-4c34-aeec-6f152ec0ee88",
+      "id": "6d027aad-c3d3-4e45-bfe2-b925a8c7afcf",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T08:26:04.864Z",
+      "created_at": "2026-12-18T10:30:48.240Z",
       "tool": {
         "name": "join_meeting",
         "version": "1.0",
@@ -94,9 +109,9 @@
       "verification_status": "verified"
     },
     {
-      "id": "c6ef1fb0-fced-4d75-9162-82ae1fd91019",
+      "id": "73a9024b-72fb-4a6d-b65a-ad77073769c7",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T08:26:12.880Z",
+      "created_at": "2026-12-18T10:31:52.625Z",
       "tool": {
         "name": "speak",
         "version": "1.0",
@@ -108,9 +123,9 @@
       "verification_status": "verified"
     },
     {
-      "id": "dd563c76-d399-4211-8869-90a9aaa76fc0",
+      "id": "507010c9-0603-486a-832c-000d6f0e9c2d",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T08:26:23.893Z",
+      "created_at": "2026-12-18T10:32:46.598Z",
       "tool": {
         "name": "admit_guest",
         "version": "1.0",
@@ -122,23 +137,23 @@
       "verification_status": "verified"
     },
     {
-      "id": "04f4a571-c468-43bb-9a61-d2ffa0dae6be",
+      "id": "051889b9-aa27-4947-8db7-e4d29c055fde",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T08:26:30.903Z",
+      "created_at": "2026-12-18T10:33:42.368Z",
       "tool": {
         "name": "pull_up",
         "version": "1.0",
         "scope": "public"
       },
       "provenance_class": "EXECUTED BY CONVOCO",
-      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiUHVsbGVkIHVwIGh0dHA6Ly9sb2NhbGhvc3Q6ODc5MS9hZ2VudC9jb25uZWN0Lm1kIiwiaW5zdHJ1Y3RlZF9ieSI6Imhvc3QiLCJ0YXJnZXRfdXJsIjoiaHR0cDovL2xvY2FsaG9zdDo4NzkxL2FnZW50L2Nvbm5lY3QubWQifSwib3V0cHV0Ijoib24gc2NyZWVuIiwidG9vbCI6InB1bGxfdXAifQ==",
-      "output_hash": "sha256:a8af1740a80b4636780be269eb6a4795c4628bc909aa4fda7159e01dfce672ba",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiUHVsbGVkIHVwIGh0dHBzOi8vY29udm9jby50ZWNoL2FnZW50L2Nvbm5lY3QubWQiLCJpbnN0cnVjdGVkX2J5IjoiaG9zdCIsInRhcmdldF91cmwiOiJodHRwczovL2NvbnZvY28udGVjaC9hZ2VudC9jb25uZWN0Lm1kIn0sIm91dHB1dCI6Im9uIHNjcmVlbiIsInRvb2wiOiJwdWxsX3VwIn0=",
+      "output_hash": "sha256:b777aa7a6ed4fcd948863fa93afcd73eea94c3bb7603022cb2f858d8762b49d9",
       "verification_status": "verified"
     },
     {
-      "id": "2600e3ae-637e-4dfe-b8e3-1250b18cade4",
+      "id": "53231964-e8ec-46f6-8cda-821f23870b50",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T08:26:34.908Z",
+      "created_at": "2026-12-18T10:34:12.364Z",
       "tool": {
         "name": "speak",
         "version": "1.0",
@@ -150,23 +165,23 @@
       "verification_status": "verified"
     },
     {
-      "id": "dfa66e52-79b0-489a-bc43-c5bf7778c052",
+      "id": "eb52ea0f-3cbf-4257-84df-c7169af7b8a4",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T08:26:47.950Z",
+      "created_at": "2026-12-18T10:35:18.799Z",
       "tool": {
         "name": "run_check",
         "version": "1.0",
         "scope": "public"
       },
       "provenance_class": "EXECUTED BY CONVOCO",
-      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiQ2hlY2s6IFwiQ29udm9jbyBjb25uZWN0IGRvY3VtZW50IGlzIHB1YmxpY2x5IGZldGNoYWJsZVwiIC0+IGNvbmZpcm1lZCIsImluc3RydWN0ZWRfYnkiOiJob3N0IiwidGFyZ2V0X3VybCI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODc5MS9hZ2VudC9jb25uZWN0Lm1kIn0sIm91dHB1dCI6ImNvbmZpcm1lZCIsInRvb2wiOiJydW5fY2hlY2sifQ==",
-      "output_hash": "sha256:a285e76eca933d0c439069c693be352db28883fe6178a05766713e1c0f835f5d",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiQ2hlY2s6IFwiQ29udm9jbyBjb25uZWN0IGRvY3VtZW50IGlzIHB1YmxpY2x5IGZldGNoYWJsZVwiIC0+IGNvbmZpcm1lZCIsImluc3RydWN0ZWRfYnkiOiJob3N0IiwidGFyZ2V0X3VybCI6Imh0dHBzOi8vY29udm9jby50ZWNoL2FnZW50L2Nvbm5lY3QubWQifSwib3V0cHV0IjoiY29uZmlybWVkIiwidG9vbCI6InJ1bl9jaGVjayJ9",
+      "output_hash": "sha256:2d0d2f74a73889840695c11435d49c67871fefbbfc3435351e00ab678a1963f6",
       "verification_status": "verified"
     },
     {
-      "id": "4cfd7dea-b8ed-4e68-b581-11e32ce8ec3c",
+      "id": "18de4f56-df8d-4917-94cf-10e50b4e2bc6",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T08:26:53.956Z",
+      "created_at": "2026-12-18T10:35:51.697Z",
       "tool": {
         "name": "run_check",
         "version": "1.0",
@@ -178,23 +193,23 @@
       "verification_status": "verified"
     },
     {
-      "id": "fdf6bf43-d4d9-4df4-88bd-c1f3dab70366",
+      "id": "ab3b582a-8ec3-41c2-8c38-47e61e971ddf",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T08:27:02.961Z",
+      "created_at": "2026-12-18T10:36:14.053Z",
       "tool": {
         "name": "post_chat",
         "version": "1.0",
         "scope": "public"
       },
       "provenance_class": "EXECUTED BY CONVOCO",
-      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiTGF1bmNoIHBhY2sgc3VtbWFyeTogaHR0cDovL2xvY2FsaG9zdDo4NzkxL2FnZW50L2Nvbm5lY3QubWQiLCJpbnN0cnVjdGVkX2J5IjoiaG9zdCJ9LCJvdXRwdXQiOiJwb3N0ZWQiLCJ0b29sIjoicG9zdF9jaGF0In0=",
-      "output_hash": "sha256:2b56068f86c1fa7bd898ec3842b0ea8009ee384e1be004a0185ea4f71886b98a",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiTGF1bmNoIHBhY2sgc3VtbWFyeTogaHR0cHM6Ly9jb252b2NvLnRlY2gvYWdlbnQvY29ubmVjdC5tZCIsImluc3RydWN0ZWRfYnkiOiJob3N0In0sIm91dHB1dCI6InBvc3RlZCIsInRvb2wiOiJwb3N0X2NoYXQifQ==",
+      "output_hash": "sha256:6fb1cc902d1d8d95b432d69e05e405f49240fc883b301df003d94cd718595cea",
       "verification_status": "verified"
     },
     {
-      "id": "797254b3-d82a-4c8d-b792-be483166cfd7",
+      "id": "f9604d62-4ec4-43e9-85c5-1f8edf5159f0",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T08:27:14.974Z",
+      "created_at": "2026-12-18T10:36:35.763Z",
       "tool": {
         "name": "end_meeting",
         "version": "1.0",
@@ -206,15 +221,20 @@
       "verification_status": "verified"
     }
   ],
+  "coverage": {
+    "covers": "Every entry in this receipt is a tool call Convoco's service executed for the named agent, or a roster event (a team agent joining or leaving, the co-host seat changing hands) that Convoco's service itself enforced and logged, in this meeting, at the moment it happened. That — and only that — is what the AER-1 verification below checks.",
+    "does_not_cover": "Anything done outside Convoco's tools is not in this receipt and is never claimed by it: the meeting platform's own features or built-in assistant, any other participant, and the named agent's work anywhere else. If the platform's own assistant took notes or acted in the same call, its record is the platform's own, not this one."
+  },
   "aer1": {
     "standard": "AER-1 (draft-zambo-aer1)",
     "receipt_schema_version": "0.3",
     "provenance_class": "EXECUTED BY CONVOCO",
-    "granularity": "one AER-1 receipt per logged tool call, in aer1_receipts, in the same order as entries",
-    "envelope_note": "The meeting metadata and the entries projection on this container are Convoco envelope fields, outside the AER-1 artifacts. Each AER-1 receipt commits only to its own {tool, inputs, output} payload."
+    "corpus_url": "https://zambo.dev/aer1/corpus.json",
+    "granularity": "one AER-1 receipt per logged entry (tool call or roster event), in aer1_receipts, in the same order as entries",
+    "envelope_note": "The meeting metadata, the coverage statement, and the entries projection on this container are Convoco envelope fields, outside the AER-1 artifacts. Each AER-1 receipt commits only to its own {tool, inputs, output} payload."
   },
-  "verify_url": "http://localhost:8791/receipts/rcpt_ee4f6f374772",
+  "verify_url": "https://convoco.tech/receipts/rcpt_29325427bd76",
   "how_to_verify": "Every action in entries is committed by its own AER-1 receipt in aer1_receipts (same order). To verify one: base64-decode its canonical_bytes, recompute sha256 over the decoded bytes, and compare with its output_hash — or run the AER-1 reference verifier (verifyReceipt) on the receipt object; a valid receipt returns no failures. The verify_url page runs the same checks against the server copy. A receipt proves the recorded bytes were not changed after the fact; it does not prove the tool was correct.",
-  "free_meetings_left_after_this_one": 3,
-  "issued_at": "2026-12-18T08:27:14.976Z"
+  "free_meetings_left_after_this_one": 1,
+  "issued_at": "2026-12-18T10:36:37.384Z"
 }
