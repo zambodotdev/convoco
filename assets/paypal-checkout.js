@@ -113,6 +113,11 @@
     attempts += 1;
     lockAll(false);
     flash(section("payment-decline"));
+    /* Announce the decline (break-it finisher, 2026-12-18): the copy
+       was pre-rendered, so a live region alone never fired. Rewriting
+       the same words makes the region speak without changing them. */
+    var dm = section("payment-decline-msg");
+    if (dm) { var dt = dm.textContent; dm.textContent = ""; dm.textContent = dt; }
     if (attempts >= 3) {
       var em = section("payment-alt-device");
       if (em) em.hidden = false;
@@ -168,6 +173,11 @@
     var note = section("convoco-rails-note"); if (note) note.hidden = true;
     var banner = section("convoco-context"); if (banner) banner.hidden = true;
     if (paid) flash(paid);
+    /* Focus lands on the one next action (break-it finisher,
+       2026-12-18): approval used to drop keyboard and screen-reader
+       users wherever the closed sheet left them. */
+    var paidLink = section("convoco-paid-room");
+    if (paidLink) paidLink.focus();
   }
 
   function onSdkError() {
@@ -300,12 +310,15 @@
     if (btn0) { btn0.disabled = true; btn0.textContent = "Enter your room name to continue"; }
     var gate = document.createElement("div");
     gate.id = "convoco-room-gate";
+    gate.setAttribute("role", "group");
+    gate.setAttribute("aria-label", "Your room name");
     gate.innerHTML =
       '<label>Your room name — the payment has to land on your room.<br>' +
       '<input id="convoco-room-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-room" style="margin:8px 0 10px"></label>' +
       '<p style="margin:0 0 6px">It is the name in your room link, convoco.tech/&lt;name&gt; — your agent has it, and it is on your room page.</p>';
     mount.insertBefore(gate, mount.firstChild);
     var roomInput = gate.querySelector("#convoco-room-input");
+    if (roomInput) roomInput.focus();
     var gateTimer = null;
     if (roomInput) roomInput.addEventListener("input", function () {
       if (gateTimer) window.clearTimeout(gateTimer);

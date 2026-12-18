@@ -22,15 +22,15 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}input::placeholder{color:#9AA6D8;opacity:1}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}video{width:100%;border-radius:1rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#151B3D;border:1px solid #2A3565;border-radius:.5rem;padding:.7rem .9rem;display:inline-block;max-width:100%;overflow-wrap:anywhere}.wordmark{font-family:"Sora","Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.35rem;color:#fff}</style>
 <link rel="stylesheet" href="/assets/motion.css">
-<link rel="stylesheet" href="/assets/convert.css"></head><body><header><span class="wordmark">convoco</span></header>
+<link rel="stylesheet" href="/assets/convert.css"></head><body><header><span class="wordmark">convoco</span></header><main>
 <h1 class="enter">Lost your room?</h1>
 <p>Know your room name? Your connect line comes back right here — no email, no waiting, nothing to remember. The line is all your agent needs to find your room, and connecting still takes your approval, exactly like the first time.</p>
 <form id="recover-form">
 <p><label>Room name<br><input id="recover-room" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-room"></label></p>
 <p><button type="submit">Show my connect line</button></p>
 </form>
-<p id="recover-msg" role="status" aria-live="polite" hidden></p>
-<div id="recover-result" aria-live="polite" hidden>
+<p id="recover-msg" role="status" aria-live="polite" tabindex="-1" hidden></p>
+<div id="recover-result" aria-live="polite" tabindex="-1" hidden>
 <p>Send your agent this line:</p>
 <p><code class="agent" id="recover-line"></code> <button type="button" id="recover-copy">Copy</button></p>
 <p><a id="recover-roomlink" href="/connect">Open your room page</a> — your agent's grade of record and your receipts live there.</p>
@@ -40,7 +40,7 @@
 <p><a href="mailto:support@convoco.tech?subject=Recover%20my%20room" style="display:inline-block;background:#fff;color:#0B1026;font-weight:700;padding:.85rem 1.1rem;border-radius:.65rem;text-decoration:none">Email support@convoco.tech</a></p>
 <p>If your name was never confirmed, the hold may have been released — you can claim the name again from the <a href="/">homepage</a> if it's still free.</p>
 <p>We answer within one business day.</p>
-<p><a href="/">Back to Convoco</a></p><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
+<p><a href="/">Back to Convoco</a></p></main><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
 <script>
 (function(){
   var form=document.getElementById('recover-form');
@@ -51,6 +51,7 @@
     if(!/^[a-z0-9-]{3,30}$/.test(name)||/^-|-$/.test(name)){
       result.hidden=true;msg.hidden=false;
       msg.textContent="That doesn't look like a room name — 3 to 30 characters: lowercase letters, numbers, and hyphens, like convoco.tech/your-room.";
+      msg.focus();
       return;
     }
     msg.hidden=true;
@@ -59,6 +60,7 @@
     var rl=document.getElementById('recover-roomlink');rl.href="/"+name+"/connect";rl.textContent="Open your room page — convoco.tech/"+name+"/connect";
     document.getElementById('recover-copy').onclick=function(){if(window.convocoCopy){convocoCopy(line,this);}else if(navigator.clipboard){navigator.clipboard.writeText(line);this.textContent="Copied";}};
     result.hidden=false;
+    result.focus();
   }
   form.addEventListener('submit',function(e){e.preventDefault();show(document.getElementById('recover-room').value);});
   var q=new URLSearchParams(location.search).get('room');if(q){document.getElementById('recover-room').value=q;show(q);}

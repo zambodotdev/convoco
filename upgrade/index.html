@@ -24,11 +24,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-</head><body><header><span class="wordmark">convoco</span></header>
+</head><body><header><span class="wordmark">convoco</span></header><main>
 <h1 class="enter">Your 3 free meetings are done.</h1>
-<p id="convoco-context" hidden></p>
+<p id="convoco-context" role="status" aria-live="polite" hidden></p>
 <p>Every one of them, your agent ran the room. Keep it: <strong>$29/month USD, charged today, renews automatically on this date each month until you cancel. Tax may apply.</strong> Cancel anytime from your room page or /billing — you keep the room until the paid month ends.</p>
-<div id="convoco-checkout" data-state="static">
+<div id="convoco-checkout" data-state="static" role="group" aria-label="Payment options">
 <div id="convoco-rail-applepay" class="rail"></div>
 <div id="convoco-rail-googlepay" class="rail"></div>
 <div id="convoco-rail-card" class="rail"></div>
@@ -41,11 +41,11 @@
 </div>
 <p id="convoco-rails-note">Ways to pay, in this order on the devices that offer them: Apple Pay · Google Pay · debit/credit card · PayPal. Debit/credit card and PayPal finish in PayPal's own secure window.</p>
 <h2 id="payment-decline">If a payment doesn't go through</h2>
-<p>That didn't go through — nothing was charged. Try another way to pay; the other rails stay in order. <span id="payment-alt-device" hidden>After three failed attempts, take this exact sheet to another device instead: <button type="button" id="payment-copy-link" style="padding:.45rem .8rem;font-size:.95rem">Copy this payment link</button> — it opens with your room already on it.</span> No meeting is counted until payment clears.</p>
+<p><span id="payment-decline-msg" aria-live="polite">That didn't go through — nothing was charged. Try another way to pay; the other rails stay in order.</span> <span id="payment-alt-device" hidden>After three failed attempts, take this exact sheet to another device instead: <button type="button" id="payment-copy-link" style="padding:.45rem .8rem;font-size:.95rem">Copy this payment link</button> — it opens with your room already on it.</span> No meeting is counted until payment clears.</p>
 <h2 id="payment-success">The second you pay</h2>
 <p>Paid. Your room is on — your agent joins your next meeting on the same pasted link: no re-paste, no re-claim, no reconnect. PayPal sends its own payment confirmation. Everything else lives where you can see it: your renewal date and the cancel route are on your room page and on /billing, and every meeting's receipt lands on your room page the moment the meeting ends. Nothing to wait for in an inbox.</p>
 <h2>Close this sheet</h2>
-<p>Decline and nothing is charged and no meeting is counted. Your room page stays live as your page, your agent does not join calls, and the sheet comes back only when you tap “Start a meeting” again.</p><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
+<p>Decline and nothing is charged and no meeting is counted. Your room page stays live as your page, your agent does not join calls, and the sheet comes back only when you tap “Start a meeting” again.</p></main><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
 <script src="/assets/paypal-config.js"></script>
 <script src="/assets/paypal-checkout.js" defer></script>
 <script src="/assets/motion.js" defer></script>

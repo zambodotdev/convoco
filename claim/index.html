@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-</head><body><header><span class="wordmark">convoco</span></header>
+</head><body><header><span class="wordmark">convoco</span></header><main>
 <h1 class="enter" id="claim-h1">Claim your room</h1>
 <p id="hold-msg" role="status" aria-live="polite"></p>
 <noscript><p>This step needs JavaScript to record your claim. No JavaScript? Email <a href="mailto:support@convoco.tech">support@convoco.tech</a> with your room name and we will record your claim by hand.</p></noscript>
@@ -48,7 +48,7 @@
   <p><a href="/start">Start your first meeting</a> · <a href="/connect">How connect works</a></p>
 </div>
 <p>Stuck? Email support from the address holding your room and we answer within one business day — during a live meeting, mark it LIVE and we treat it as urgent.</p>
-<footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
+</main><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
 <script>
 (function(){
   var q=new URLSearchParams(location.search);
@@ -58,6 +58,45 @@
   if(!room||!/^[a-z0-9-]{3,30}$/.test(room)||/^-|-$/.test(room)){h1.textContent="Pick your room name first";hold.innerHTML='Start on the <a href="/">homepage</a> — type a name and tap Claim my room.';document.getElementById('email-form').hidden=true;return;}
   h1.textContent="Claim convoco.tech/"+room;
   hold.textContent="Not recorded yet — enter your email below and tap Confirm and claim to record your claim for convoco.tech/"+room+". When it records, your connect line appears on this page. That connect line is the record of your claim, so save it.";
+  /* Refresh survival restore (break-it finisher, 2026-12-18): if this
+     tab already recorded this room's claim, rebuild the success state
+     — heading, connect line, host key if it was this tab's first
+     claim — instead of asking for the email again. */
+  try{
+    var savedClaim=JSON.parse(sessionStorage.getItem('convoco_claimed')||'null');
+    if(savedClaim&&savedClaim.room===room){
+      var savedEmailInput=document.getElementById('email-input');if(savedEmailInput&&savedClaim.email)savedEmailInput.value=savedClaim.email;
+      var cmR=document.getElementById('confirm-msg');cmR.hidden=false;cmR.textContent='';
+      var hR=document.createElement('h2');hR.className='ok-h';hR.setAttribute('tabindex','-1');
+      var chkR=document.createElement('span');chkR.className='ok-check';chkR.setAttribute('aria-hidden','true');chkR.textContent='✓';
+      hR.appendChild(chkR);hR.appendChild(document.createTextNode('Your claim is recorded'));
+      var pR=document.createElement('p');
+      pR.textContent="Claim recorded for convoco.tech/"+room+". Your connect line is below. It is the record of your claim, so save it now. Anything unclear, email support@convoco.tech and we will sort it.";
+      cmR.appendChild(hR);cmR.appendChild(pR);
+      if(savedClaim.host_key){
+        var knR=document.createElement('p');knR.textContent="Your host key — shown only now, on this claim. Save it somewhere safe; it cannot be shown again.";
+        var kcR=document.createElement('p');var kcodeR=document.createElement('code');kcodeR.className='agent';kcodeR.textContent=savedClaim.host_key;
+        var kbtnR=document.createElement('button');kbtnR.type='button';kbtnR.textContent='Copy';
+        (function(hk,btn){btn.onclick=function(){if(window.convocoCopy){convocoCopy(hk,btn);}else if(navigator.clipboard){navigator.clipboard.writeText(hk);btn.textContent="Copied";}};})(savedClaim.host_key,kbtnR);
+        kcR.appendChild(kcodeR);kcR.appendChild(document.createTextNode(' '));kcR.appendChild(kbtnR);
+        cmR.appendChild(knR);cmR.appendChild(kcR);
+        document.getElementById('host-key').textContent=savedClaim.host_key;
+        document.getElementById('host-key-block').hidden=false;
+        var hkSaved=savedClaim.host_key;
+        document.getElementById('host-key-copy-btn').onclick=function(){if(window.convocoCopy){convocoCopy(hkSaved,this);}else if(navigator.clipboard){navigator.clipboard.writeText(hkSaved);this.textContent="Copied";}};
+      }else{
+        var apR=document.createElement('p');apR.textContent="Your host key was shown once, at your first claim of this room. If you didn't save it, email support@convoco.tech from this address and we will sort it.";
+        cmR.appendChild(apR);
+      }
+      hold.hidden=true;
+      document.getElementById('email-form').hidden=true;
+      var lineR=savedClaim.line||("Connect to my Convoco: https://convoco.tech/"+room+"/agent");
+      document.getElementById('connect-line').textContent=lineR;
+      document.getElementById('connect-block').hidden=false;
+      document.getElementById('copy-btn').onclick=function(){if(window.convocoCopy){convocoCopy(lineR,this);}else if(navigator.clipboard){navigator.clipboard.writeText(lineR);this.textContent="Copied";}};
+      document.getElementById('change-btn').hidden=false;
+    }
+  }catch(_){}
   /* CORE-NATIVE CLAIM — the claim POST goes to the product core's own
      claim endpoint, which creates the room in its store BEFORE it
      answers: when the success state renders below, the room is real
@@ -137,7 +176,7 @@
     .then(function(j){
       claimInFlight=false;
       var cm=document.getElementById('confirm-msg');cm.hidden=false;cm.textContent='';
-      var h=document.createElement('h2');h.className='ok-h';
+      var h=document.createElement('h2');h.className='ok-h';h.setAttribute('tabindex','-1');
       var chk=document.createElement('span');chk.className='ok-check';chk.setAttribute('aria-hidden','true');chk.textContent='✓';
       h.appendChild(chk);h.appendChild(document.createTextNode('Your claim is recorded'));
       var p=document.createElement('p');
@@ -174,8 +213,15 @@
       }
       document.getElementById('copy-btn').onclick=function(){if(window.convocoCopy){convocoCopy(line,this);}else if(navigator.clipboard){navigator.clipboard.writeText(line);this.textContent="Copied";}};
       document.getElementById('change-btn').hidden=false;
+      /* Refresh survival (break-it finisher, 2026-12-18): the success
+         state — connect line and the one showing of the host key —
+         used to live only in this page's memory, so a refresh cost
+         the claimant both. It is kept in sessionStorage (this tab
+         only; gone when the tab closes) and restored on load. */
+      try{sessionStorage.setItem('convoco_claimed',JSON.stringify({room:room,email:em,line:line,host_key:j.host_key||null,state:j.state||'claimed'}));}catch(_){}
       notifyCopy();
       startResendTimer();
+      h.focus();
     })
     .catch(function(err){
       claimInFlight=false;

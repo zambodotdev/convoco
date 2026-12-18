@@ -37,11 +37,17 @@
     color: #fff;
     font-family: inherit;
     transform: translateY(110%);
-    transition: transform 0.3s ease;
+    /* visibility keeps the hidden bar out of the tab order and the
+       accessibility tree (break-it finisher, 2026-12-18): a merely
+       translated bar stayed keyboard-reachable off-screen. */
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
   }
 
   .convoco-claimbar.convoco-on {
     transform: none;
+    visibility: visible;
+    transition: transform 0.3s ease;
   }
 
   /* A claim form is on screen: the bar always yields. */
@@ -91,6 +97,7 @@
    (scroll > 480px, inline script) is left untouched; suppression wins. */
 .stickybar.convoco-suppressed {
   transform: translateY(110%) !important;
+  visibility: hidden;
 }
 
 /* ---------- Reduced motion ---------- */
