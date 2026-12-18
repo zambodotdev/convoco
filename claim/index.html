@@ -44,7 +44,7 @@
   <p>This key is what proves the room is yours: it approves your agent, mints paste tokens, cancels your plan, and revokes agents. It is shown only here, only once — it can't be shown again, and an email alone never brings it back.</p>
   <p><code id="host-key"></code> <button type="button" id="host-key-copy-btn">Copy</button></p>
   <p>Save it in your password manager before you close this page. Lost it later? Email support from the address holding your room and we will sort it.</p>
-  <p>Your agent reads the manifest, connects itself over MCP or plain HTTPS, and runs a quick self-test that grades what it can do. Then hand your agent any Zoom, Meet, or Teams link — it joins as a participant, and on your own calls one tap makes it co-host.</p>
+  <p>Your agent reads the manifest, connects itself over MCP or plain HTTPS, and runs a quick self-test that grades what it can do. Then hand your agent your meeting link — it runs the meeting in your room.</p>
   <p><a href="/start">Start your first meeting</a> · <a href="/connect">How connect works</a></p>
 </div>
 <p>Stuck? Email support from the address holding your room and we answer within one business day — during a live meeting, mark it LIVE and we treat it as urgent.</p>
@@ -252,7 +252,7 @@
       _subject:"Convoco claim: convoco.tech/"+room,
       _template:"table",
       _captcha:"false",
-      _autoresponse:"Your Convoco claim is recorded.\n\nRoom: convoco.tech/"+room+"\nRoom link: https://convoco.tech/"+room+"/connect\n\nSend your agent this line to connect it:\n"+line+"\n\nYour agent reads the manifest at that address, connects itself over MCP or plain HTTPS, and runs a quick self-test. Then paste any Zoom, Meet, or Teams link to start meeting #1 — the first 3 meetings are free, up to an hour each, no card.\n\nYour plan, receipts, and cancelling live on your room page and at https://convoco.tech/billing."
+      _autoresponse:"Your Convoco claim is recorded.\n\nRoom: convoco.tech/"+room+"\nRoom link: https://convoco.tech/"+room+"/connect\n\nSend your agent this line to connect it:\n"+line+"\n\nYour agent reads the manifest at that address, connects itself over MCP or plain HTTPS, and runs a quick self-test. Then start meeting #1 from your room page — the first 3 meetings are free, up to an hour each, no card.\n\nYour plan, receipts, and cancelling live on your room page and at https://convoco.tech/billing."
     };
     sendClaim(em);
   });

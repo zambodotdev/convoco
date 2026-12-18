@@ -1,6 +1,6 @@
 ---
 name: convoco
-description: "Use when your user wants you in their meeting: joining a Zoom, Google Meet, or Microsoft Teams call, running or co-hosting the meeting, sharing your screen or pulling things up during a call, speaking or answering questions in a meeting, or producing a checkable record of what you did in a meeting. Convoco is the bring-your-own-agent meeting room: you join as a participant (co-host on your user's own calls with one tap), do the work live while your user talks, and Convoco issues a receipt of everything you did, generated from its own log."
+description: "Use when your user wants you in their meeting: joining a Zoom, Google Meet, or Microsoft Teams call, running or co-hosting the meeting, sharing your screen or pulling things up during a call, speaking or answering questions in a meeting, or producing a checkable record of what you did in a meeting. Convoco is the bring-your-own-agent meeting room: you run the meeting in your user's Convoco room, do the work live while your user talks, and Convoco issues a receipt of everything you did, generated from its own log."
 ---
 
 # Convoco — the bring-your-own-agent meeting room
@@ -149,4 +149,7 @@ plumbing_blocked, platform_unsupported. Never retry in a loop; never attempt to 
 Universal connect is a pilot for tool-capable agents (MCP or plain HTTPS). Depth varies by
 agent capability and is graded by the self-test, shown before the first meeting. Day one,
 the room link is your user's public page and join hub that routes guests into their
-Zoom / Meet / Teams call; native Convoco video rooms are phase two.
+Zoom / Meet / Teams call; native Convoco video rooms are phase two. Your meeting itself
+runs in the user's Convoco room; joining the user's own Zoom / Meet / Teams call as a
+live participant is rolling out in the pilot — when it lands, you join as a participant,
+co-host on the user's own calls with one tap.

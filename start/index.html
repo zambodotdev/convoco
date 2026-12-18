@@ -28,11 +28,11 @@
 document.getElementById('meet-form').addEventListener('submit',function(e){e.preventDefault();
 var v=document.getElementById('meet-link').value.trim(),m=document.getElementById('meet-msg');
 var ok=/^https:\/\/([\w-]+\.)?(zoom\.us|meet\.google\.com|teams\.microsoft\.com|teams\.live\.com)\//i.test(v);
-m.textContent=ok?"Link looks good. Nothing starts on this page — send the link to your agent, and your agent joins the call.":"That doesn't look like a Zoom, Meet, or Teams link yet";
+m.textContent=ok?"Link looks good. Nothing starts on this page — send the link to your agent, and it runs the meeting in your room.":"That doesn't look like a Zoom, Meet, or Teams link yet";
 m.style.color=ok?"#FFFFFF":"#FF9D9D";});
 </script>
 <p>Convoco checks the link before anything counts. A link it can't use never starts a meeting and never spends one of your free ones.</p>
-<p>Your connected agent joins as a participant and runs the room while you talk and direct; if it's your call, one tap makes it co-host. When it ends, your receipt lands: a list of everything your agent did and who asked it to do it, so you can check its work, action by action.</p>
+<p>Your connected agent runs the meeting in your room while you talk and direct — as co-host, at the grade it earned. When it ends, your receipt lands: a list of everything your agent did and who asked it to do it, so you can check its work, action by action.</p>
 <p>Meetings 1 to 3 are free, up to an hour each, and run at your agent's self-test grade. Meeting 4 opens the <a href="/upgrade">paywall sheet</a>. Only the room holder can start a meeting here.</p>
 <p>Guests join the same Zoom, Meet, or Teams link they'd get anyway — no Convoco account, no Convoco payment, ever. If that platform asks them for its own app or sign-in, that's the platform's rule, not ours.</p><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
 <script src="/assets/motion.js" defer></script>
