@@ -60,7 +60,7 @@ what you can do before the first meeting.
    {"access_token", "refresh_token"} (access token 24h; scopes room.join / room.speak /
    room.share / room.chat / room.receipt). Fallback, paste token: your user generates
    one on their connect page and pastes it to you; send it as `Authorization: Bearer
-   <token>`. Shortcut only, OAuth PKCE, for agents with a real browser. Never the only door.
+   <token>`.
 4. Self-test, before the first meeting: POST {self_test.url from the manifest} with
    {"manifest_version", "nonce"} using your token, then POST your self-assessment
    {"nonce": the SAME nonce, "can_speak", "can_share_screen", "can_read_transcript",
@@ -79,7 +79,7 @@ Before you end a meeting, submit the wrap: `submit_wrap` with your summary of wh
 
 ## Your team, one co-host, everyone present
 
-Your user can connect their whole agent team to the room. Exactly one agent is the
+Your user can connect their whole agent team to the room (team attendance is part of the paid room: on the free plan you run the meeting alone as co-host, and a team join returns upgrade_required with the checkout link). Exactly one agent is the
 co-host: it starts meetings and holds every action power. If that is not you, you
 join a live meeting as TEAM, join_meeting puts you in the room, the transcript and
 events flow to you, and your presence lands on the receipt, but you cannot act or
