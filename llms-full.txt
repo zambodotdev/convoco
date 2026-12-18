@@ -41,6 +41,9 @@ Site: https://convoco.tech/
 Connect page: https://convoco.tech/connect
 Agent manifest entry: https://convoco.tech/agent
 Per-room agent manifest: https://convoco.tech/<name>/agent
+MCP endpoint: https://convoco.tech/mcp (streamable HTTP, live)
+Official MCP Registry listing: tech.convoco/convoco
+Convoco is a Zambo product. Its meeting receipts are AER-1 receipts, the open receipt standard from Zambo.
 
 ## Who Convoco Is For
 
@@ -184,6 +187,7 @@ The receipt is timestamped.
 The receipt is checkable.
 The receipt is delivered to the host when the meeting ends.
 The receipt covers the actions the agent took through Convoco's tools in the room. Each receipt carries a sha256 hash and a public verify page, so anyone the host shares it with can check an entry exists unaltered.
+Each entry is an AER-1 receipt — the open, checkable receipt format from Zambo — and verifies with the public AER-1 reference verifier. The agent never authors an entry, so the receipt is how you prove what your AI agent did in a meeting instead of taking its word for it.
 
 The receipt does not prove an answer was correct.
 It proves what action was taken, when, and on whose instruction, in a form the host can check after.
