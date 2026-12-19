@@ -52,14 +52,17 @@
       meeting4: "Your agent ran your 3 free meetings in this room and hit the limit. One tap below and it is back in your next meeting.",
       renewal_failed: "This room's last renewal payment did not go through. One tap below and your agent keeps joining your meetings."
     };
-    var reason = lines[q.get("reason")] ? q.get("reason") : "meeting4";
+    /* The headline asserts a spent pool ONLY when the arrival
+     * carries the reason (every designed link does); a bare
+     * ?room= arrival gets the neutral line, never an assumption
+     * (swarm argue 2, A11/C9). */
+    var reason = lines[q.get("reason")] ? q.get("reason") : null;
     banner.innerHTML =
-      "Room: <strong>convoco.tech/" + room + "</strong>. " + lines[reason] +
+      "Room: <strong>convoco.tech/" + room + "</strong>. " + (reason ? lines[reason] : "Keep this room on the plan below.") +
       ' After you pay, head back to <a href="/' + room + '/connect">your room page</a>.';
-    if (reason === "renewal_failed") {
-      var h1 = document.querySelector("h1");
-      if (h1) h1.textContent = "Your renewal didn't go through.";
-    }
+    var h1 = document.querySelector("h1");
+    if (h1 && reason === "renewal_failed") h1.textContent = "Your renewal didn't go through.";
+    if (h1 && reason === "meeting4") h1.textContent = "Your 3 free meetings are done.";
     banner.hidden = false;
     mount.setAttribute("data-room", room);
   })();

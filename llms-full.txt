@@ -48,7 +48,7 @@ Convoco is the room, the stage, and the connection that lets that agent run a me
 
 Site: https://convoco.tech/
 Connect page: https://convoco.tech/connect
-Agent manifest entry: https://convoco.tech/agent
+Agent locator entry: https://convoco.tech/agent (the per-room manifest lives at https://convoco.tech/<room>/agent)
 Per-room agent manifest: https://convoco.tech/<name>/agent
 MCP endpoint: https://convoco.tech/mcp (streamable HTTP, live)
 Official MCP Registry listing: tech.convoco/convoco
@@ -374,7 +374,7 @@ When your meeting ends, you get a list of everything your agent did and who aske
 - Grok as your meeting co-host: https://convoco.tech/grok-meeting-co-host
 - Muse agent as your meeting co-host: https://convoco.tech/muse-meeting-co-host
 - FAQ: https://convoco.tech/faq
-- Agent manifest: https://convoco.tech/agent
+- Agent locator: https://convoco.tech/agent (the per-room manifest lives at https://convoco.tech/<room>/agent)
 - Terms: https://convoco.tech/terms
 - Privacy: https://convoco.tech/privacy
 

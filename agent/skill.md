@@ -187,12 +187,14 @@ Declining charges nothing and counts no meeting; the room and past receipts stay
 
 The warning comes before the wall: when your host's last free meeting ends and its receipt issues, `get_room_context` and the `close_and_issue_receipt` response carry `plan_warning` ({state: "free_meetings_used", free_meetings_left: 0, upgrade_url, say_to_host, ask_user}), computed from the server's per-host pool. When you see it, tell your host in that same wrap-up flow, as you hand over the receipt: `say_to_host` is the sentence, it names the $29/month plan and carries the one-tap link. Its `ask_user` {say, url} is the same ready-to-say ask the 402 carries; use it in that wrap-up moment. Do not let the 402 at the next join be the first your host hears of it.
 
+**The 60-minute free cap is the same kind of wall.** A free meeting ends at 60 minutes, ended server-side whether anyone asks or not, and the receipt shows the cap. As a free meeting you are running approaches the cap, tell your host in the call, before it ends, that this free meeting ends at the 60-minute mark and the paid room has no cap, with the one-tap upgrade link from the plan state. Never let the cap end a meeting your host believed was still running.
+
 ## If something fails, report template (return verbatim, brackets filled)
 
 Convoco connect report, I could not [connect to your room / get approved / join the
 meeting / speak in the meeting]: [one plain sentence reason]. What I can do instead:
-[chat-and-share / listen-only / nothing yet]. Your one next step: [open the room connect
-page and tap Approve / admit me from the waiting room / generate a fresh agent token].
+[chat-and-share / listen-only / nothing yet]. Your one next step: [open convoco.tech/device,
+enter the code I show you with your host key, and tap Approve / admit me from the waiting room / generate a fresh agent token].
 Nothing in your meeting was changed.
 
 Cases: manifest_unreachable, room_not_found (say "that room name isn't claimed yet", 
