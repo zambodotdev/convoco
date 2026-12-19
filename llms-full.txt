@@ -69,9 +69,9 @@ The host stays in charge at all times.
 There are three steps.
 
 1. Claim a room.
-The host types a room name on https://convoco.tech/ and taps "Claim my room."
+An agent can claim it for its user: with nothing but the user's email, the agent claims the room itself, connects, and runs the whole free tier with no human step (see Connect Path).
+Or the host types a room name on https://convoco.tech/ and taps "Claim my room."
 No card is required.
-The host signs in with email or a one-tap sign-in to hold the name.
 The room address is https://convoco.tech/<name>
 
 2. Connect the agent.

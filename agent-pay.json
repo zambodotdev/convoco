@@ -1,1 +1,75 @@
-{"convoco_agent_pay_version":"1.0","free_allowance":{"counted_by":"Convoco, never by a payment provider. A meeting counts when the agent is live in a call with at least one other human, once, at minute 5.","meetings":3},"price":{"amount":"29.00","currency":"USD","per":"month","per_what":"one host, one room: unlimited meetings with no minute cap, the whole agent team in the meeting (up to 10 agents, one co-host at a time), the full receipt history with the wrap archive and one-file export"},"product":"Convoco","route_agent_pays":{"endpoint":"POST https://convoco.tech/api/v1/rooms/{room}/activate","flow":["1. Agent POSTs the activation request with its room token (same Bearer token as the room connection).","2. Service replies 402 with the payment requirements above (amount, asset, network, pay_to).","3. Agent signs and submits the payment from its wallet and retries the same request with the X-PAYMENT header.","4. Service verifies settlement, marks the room paid through the end of the paid month, and returns the activation receipt. The agent rejoins the meeting; the meeting counter resumes."],"honest_limits":["x402 settles a one-shot payment. It is NOT an auto-renewing subscription: each month is a fresh agent payment, or the host converts to the PayPal subscription (route_human_handoff) and the agent route steps aside.","The agent needs a funded wallet on Base holding USDC. An agent with no wallet cannot use this route and must hand off to its human.","Settlement depends on the x402 facilitator the service is configured with; if verification fails, the room is not marked paid and nothing is double-charged (the service checks settlement before marking)."],"mechanism":"HTTP 402 Payment Required (x402 protocol, the same pattern as the Zambo Day Pass). The agent requests activation for the room; the service answers 402 with payment requirements; the agent pays from its own wallet and retries with the payment proof header; the service verifies settlement and marks the room paid.","name":"x402 (agent pays programmatically)","payment_requirements":{"amount_usd":"29.00","asset":"USDC","max_timeout_seconds":60,"network":"base","pay_to":"0xb753be5Eac5B29c711051DfF91279834e9C9b9AC","scheme":"exact"},"status":"Live on this service (test-mode settlement locally; live settlement verifies through the configured x402 facilitator)."},"route_agent_pays_paypal":{"honest_limits":["Requires the human's prior grant inside their agent platform; an agent must never ask for, receive, or store PayPal credentials or passwords.","A plain PayPal checkout link is NOT programmable payment: opening it still needs a human (or a signed-in browser session) to approve."],"name":"PayPal delegated payment (agent pays with its human's PayPal)","status":"Available only where the agent's platform supports PayPal's Agent Toolkit / delegated payments and the human has connected their PayPal there. Not a Convoco endpoint."},"route_human_handoff":{"name":"Hand the human the one-tap sheet","params":{"reason":"meeting4 (free meetings used up) or renewal_failed (a renewal payment did not go through)","room":"the room slug the agent is connected to (required)"},"status":"Live with the site. This is the default route and the fallback for every agent that cannot pay itself.","url_template":"https://convoco.tech/upgrade?room={room}&reason=meeting4","what_the_agent_says":"I have run your 3 free Convoco meetings, so I cannot join the next one yet. Keeping the room is $29/month: {url}, one tap and I am back in.","the_ask":"The upgrade_required event and the plan_warning carry ask_user {say, url}: the ready-to-say ask. It names what ran out (the 3 free meetings), the price, and carries this route's one-tap url for the room. Deliver say to your user in your own channel, exactly as written; the user answers one word, \"allow\", and taps the link. Raise it from the plan_warning at the third meeting already, before the wall. This ask is the default; route_agent_pays (x402) is the no-ask alternative, only where the user has pre-authorized the agent to spend."},"rule":"One room carries one paid month at a time. Paying by any route marks the room paid for the current month. No route may ever create a second concurrent charge for the same room and month.","what_this_is":"How an agent pays for its host's Convoco room when the 3 free meetings run out, and how it hands the payment to its human instead. The human checkout order (Apple Pay, Google Pay, card, PayPal) governs the human sheet only; this document is the machine route."}
+{
+  "convoco_agent_pay_version": "1.0",
+  "free_allowance": {
+    "counted_by": "Convoco, never by a payment provider. A meeting counts when the agent is live in a call with at least one other human, once, at minute 5.",
+    "meetings": 3
+  },
+  "price": {
+    "amount": "29.00",
+    "currency": "USD",
+    "per": "month",
+    "per_what": "one host, one room: unlimited meetings with no minute cap, the whole agent team in the meeting (up to 10 agents, one co-host at a time), the full receipt history with the wrap archive and one-file export",
+    "payment_scope": "Payment is per room: each room a host wants paid is its own $29 payment; paying one room does not pay another."
+  },
+  "product": "Convoco",
+  "route_agent_pays": {
+    "endpoint": "POST https://convoco.tech/api/v1/rooms/{room}/activate",
+    "flow": [
+      "1. Agent POSTs the activation request with its room token (same Bearer token as the room connection).",
+      "2. Service replies 402 with the payment requirements above (amount, asset, network, pay_to).",
+      "3. Agent signs the payment authorization from its wallet and retries the same request with the X-PAYMENT header: the base64 JSON of the standard x402 envelope, {x402Version: 1, payload: {authorization: {the signed authorization, its nonce at payload.authorization.nonce}, signature}}. No Convoco-specific mode field exists or is needed; a standard x402 client proof is accepted as-is.",
+      "4. Service verifies settlement, marks the room paid through the end of the paid month, and returns the activation receipt. The agent rejoins the meeting; the meeting counter resumes."
+    ],
+    "honest_limits": [
+      "x402 settles a one-shot payment. It is NOT an auto-renewing subscription: each month is a fresh agent payment, or the host converts to the PayPal subscription (route_human_handoff) and the agent route steps aside.",
+      "The agent needs a funded wallet on Base holding USDC. An agent with no wallet cannot use this route and must hand off to its human.",
+      "Settlement depends on the x402 facilitator the service is configured with; if verification fails, the room is not marked paid and nothing is double-charged (the service checks settlement before marking).",
+      "Payment is per room: each room a host wants paid is its own $29 x402 payment; paying one room does not pay another.",
+      "Month 2 on this route is a fresh payment by you, the agent: watch plan.paid_through in get_room_context; when the room's x402 month is ending (x402_notice rides the context) or lapsed, POST the same activate endpoint with a fresh authorization to keep the room. Nothing charges itself.",
+      "Live settlement is configured and verify-paired with the facilitator; no live settlement has completed yet. If a settle fails, the room is not marked paid and the same authorization can be retried (see settlement_unknown handling)."
+    ],
+    "mechanism": "HTTP 402 Payment Required (x402 protocol, the same pattern as the Zambo Day Pass). The agent requests activation for the room; the service answers 402 with payment requirements; the agent pays from its own wallet and retries with the payment proof header; the service verifies settlement and marks the room paid.",
+    "name": "x402 (agent pays programmatically)",
+    "payment_requirements": {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "29000000",
+      "resource": "https://convoco.tech/api/v1/rooms/{room_id}/activate",
+      "description": "Convoco, $29 for one paid month for this room (one-shot x402 payment, not an auto-renewing subscription).",
+      "mimeType": "application/json",
+      "payTo": "0xb753be5Eac5B29c711051DfF91279834e9C9b9AC",
+      "maxTimeoutSeconds": 60,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": {
+        "name": "USD Coin",
+        "version": "2"
+      },
+      "amount": "29.00",
+      "amount_usd": "29.00",
+      "pay_to": "0xb753be5Eac5B29c711051DfF91279834e9C9b9AC",
+      "max_timeout_seconds": 60
+    },
+    "status": "Live on this service: live settlement verifies and settles through the configured x402 facilitator."
+  },
+  "route_agent_pays_paypal": {
+    "honest_limits": [
+      "Requires the human's prior grant inside their agent platform; an agent must never ask for, receive, or store PayPal credentials or passwords.",
+      "A plain PayPal checkout link is NOT programmable payment: opening it still needs a human (or a signed-in browser session) to approve."
+    ],
+    "name": "PayPal delegated payment (agent pays with its human's PayPal)",
+    "status": "Available only where the agent's platform supports PayPal's Agent Toolkit / delegated payments and the human has connected their PayPal there. Not a Convoco endpoint."
+  },
+  "route_human_handoff": {
+    "name": "Hand the human the one-tap sheet",
+    "params": {
+      "reason": "meeting4 (free meetings used up) or renewal_failed (a renewal payment did not go through)",
+      "room": "the room slug the agent is connected to (required)"
+    },
+    "status": "Live with the site. This is the default route and the fallback for every agent that cannot pay itself.",
+    "url_template": "https://convoco.tech/upgrade?room={room}&reason=meeting4",
+    "what_the_agent_says": "I have run your 3 free Convoco meetings, so I cannot join the next one yet. Keeping the room is $29/month: {url}, one tap and I am back in.",
+    "the_ask": "The upgrade_required event and the plan_warning carry ask_user {say, url}: the ready-to-say ask. It names what ran out (the 3 free meetings), the price, and carries this route's one-tap url for the room. Deliver say to your user in your own channel, exactly as written; the user answers one word, \"allow\", and taps the link. Raise it from the plan_warning at the third meeting already, before the wall. This ask is the default; route_agent_pays (x402) is the no-ask alternative, only where the user has pre-authorized the agent to spend."
+  },
+  "rule": "One room carries one paid month at a time. Paying by any route marks the room paid for the current month. No route may ever create a second concurrent charge for the same room and month.",
+  "what_this_is": "How an agent pays for its host's Convoco room when the 3 free meetings run out, and how it hands the payment to its human instead. The human checkout order (Apple Pay, Google Pay, card, PayPal) governs the human sheet only; this document is the machine route."
+}

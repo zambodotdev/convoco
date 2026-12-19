@@ -182,6 +182,13 @@ http://localhost:8944/agent-pay.json):
   out (your 3 free Convoco meetings), the price, and the one-tap link; your user answers
   one word, "allow", and taps. The plan_warning at meeting 3 carries the same ask_user:
   raise it there already, before the wall.
+- **Which text you say:** in your own channel, say `ask_user.say`. `notification.text` is the
+  surface-verbatim handoff text; do not substitute it for the ask.
+- **The countdown:** `plan_notice` rides `get_room_context` and the receipt response
+  after meetings 1 and 2, and `free_meetings_left` is in every context read. Say the
+  count as you hand over each receipt; when 1 is left, tell your host before that
+  meeting starts that it is the last free one, and name the upgrade ($29/month, the
+  room's upgrade_url).
 
 Declining charges nothing and counts no meeting; the room and past receipts stay your user's.
 

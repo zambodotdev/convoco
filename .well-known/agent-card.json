@@ -57,7 +57,7 @@
         }
     ],
     "supportsAuthenticatedExtendedCard": false,
-    "url": "https://convoco.tech/agent",
+    "url": "https://convoco.tech/mcp",
     "version": "1.0",
     "founder": {
         "name": "Brennan Zambo",

@@ -41,6 +41,7 @@
   <button type="submit">Confirm and claim</button>
 </form>
 <p><em>3 meetings free, up to an hour each. No card. Then $29/month. Guests always free.</em></p>
+<p>Three is a full client arc: the kickoff, the working call, and the sign-off, each with its receipt.</p>
 <p>How the counting works, stated before you start: a meeting counts once, at minute five, only when another human is in the call with you, and the 3 free meetings are counted per host across all your rooms. Testing your agent alone never counts.</p>
 <div id="confirm-msg" aria-live="polite" hidden></div>
 <button id="resend-btn" type="button" hidden disabled>Resend the claim</button>
@@ -54,8 +55,8 @@
   <p>This key is what proves the room is yours: it approves your agent, mints paste tokens, cancels your plan, and revokes agents. It is shown only here, only once, it can't be shown again, and an email alone never brings it back.</p>
   <p><code id="host-key"></code> <button type="button" id="host-key-copy-btn">Copy</button></p>
   <p>Save it in your password manager before you close this page. Lost it later? Email support from the address holding your room and we will sort it. If this room was billed by a PayPal subscription, your PayPal automatic payments record names it, and cancelling it there cancels the plan here too, the same door the billing page uses.</p>
-  <p>Your agent reads the manifest, connects itself over MCP or plain HTTPS, and runs a quick self-test that grades what it can do. Then hand your agent your meeting link, it joins your call and runs the meeting.</p>
-  <p>Order that works: first send your agent the connect line above. When your agent shows you a code, approve it on <a href="/device">the approval page</a>, that is where your host key goes. The key above can wait in this tab while you do it, and this page restores it if you refresh.</p>
+  <p>Your agent reads the manifest, connects itself over MCP or plain HTTPS, and runs a quick self-test that grades what it can do. Then hand your agent your meeting link, it joins your call and runs the meeting. One requirement: your agent has to be able to call tools. A chat-only agent can't connect, so if no code ever appears for it, that is why.</p>
+  <p>Order that works: first send your agent the connect line above. When your agent shows you a code, approve it on <a href="/device">the approval page</a>, that is where your host key goes. The key above can wait in this tab while you do it, and this tab restores it if you refresh.</p>
   <p><a href="/start">Start your first meeting</a> · <a id="room-page-link" href="/connect">How connect works</a></p>
 </div>
 <p>Stuck? Email support from the address holding your room and we answer within one business day, during a live meeting, mark it LIVE and we treat it as urgent.</p>

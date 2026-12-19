@@ -39,32 +39,46 @@
   var mount = document.getElementById("convoco-checkout");
   if (!mount) return;
 
-  /* Human handoff context (same as the live sheet): the agent's link
-     carries the room and the reason; show exactly what ran out and
-     where the human lands after paying. */
+  /* Human handoff context: the agent's link carries the room and a
+     reason. The reason is a HINT, never a fact (swarm argue 3, C3-1):
+     the sheet asserts a spent pool or a failed renewal ONLY when the
+     core's plan-summary for THIS room says so (the FO-N2 pattern,
+     ported to this sheet's render path). Any stale, forged, or
+     wrong-reason link renders the neutral sheet. The banner names
+     the room either way, so the buyer sees which room the payment
+     lands on before any rail renders. */
   (function showContext() {
     var banner = document.getElementById("convoco-context");
     if (!banner || !window.URLSearchParams) return;
     var q = new URLSearchParams(window.location.search);
     var room = q.get("room") || "";
     if (!/^[a-z0-9]([a-z0-9-]{0,28}[a-z0-9])?$/.test(room) || room.length < 3) return;
-    var lines = {
-      meeting4: "Your agent ran your 3 free meetings in this room and hit the limit. One tap below and it is back in your next meeting.",
-      renewal_failed: "This room's last renewal payment did not go through. One tap below and your agent keeps joining your meetings."
-    };
-    /* The headline asserts a spent pool ONLY when the arrival
-     * carries the reason (every designed link does); a bare
-     * ?room= arrival gets the neutral line, never an assumption
-     * (swarm argue 2, A11/C9). */
-    var reason = lines[q.get("reason")] ? q.get("reason") : null;
+    var reason = q.get("reason") || "";
+    var tail = ' After you pay, head back to <a href="/' + room + '/connect">your room page</a>.';
     banner.innerHTML =
-      "Room: <strong>convoco.tech/" + room + "</strong>. " + (reason ? lines[reason] : "Keep this room on the plan below.") +
-      ' After you pay, head back to <a href="/' + room + '/connect">your room page</a>.';
-    var h1 = document.querySelector("h1");
-    if (h1 && reason === "renewal_failed") h1.textContent = "Your renewal didn't go through.";
-    if (h1 && reason === "meeting4") h1.textContent = "Your 3 free meetings are done.";
+      "Room: <strong>convoco.tech/" + room + "</strong>. Keep this room on the plan below." + tail;
     banner.hidden = false;
     mount.setAttribute("data-room", room);
+    var coreBase = (window.CONVOCO_PAYPAL_VAULT && window.CONVOCO_PAYPAL_VAULT.coreBase) || "";
+    fetch(coreBase + "/api/v1/rooms/" + encodeURIComponent(room) + "/plan-summary")
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (plan) {
+        if (!plan) return;
+        var h1 = document.querySelector("h1");
+        if (reason === "meeting4" && plan.free_meetings_left === 0) {
+          if (h1) h1.textContent = "Your 3 free meetings are done.";
+          banner.innerHTML =
+            "Room: <strong>convoco.tech/" + room + "</strong>. Your 3 free meetings are used up. " +
+            "Your last three meetings ended in receipts your clients can check. This keeps the next ones doing the same. " +
+            "One tap below and your agent is back in your next meeting." + tail;
+        } else if (reason === "renewal_failed" && plan.renewal_state === "renewal_failed") {
+          if (h1) h1.textContent = "Your renewal didn't go through.";
+          banner.innerHTML =
+            "Room: <strong>convoco.tech/" + room + "</strong>. This room's last renewal payment did not go through. " +
+            "One tap below and your agent keeps joining your meetings." + tail;
+        }
+      })
+      .catch(function () { /* the neutral sheet stands */ });
   })();
 
   var cfg = window.CONVOCO_PAYPAL_VAULT || {};
