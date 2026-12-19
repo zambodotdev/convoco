@@ -151,12 +151,14 @@ Connect steps for the agent, in order:
 4. Run the quick self-test.
 5. Convoco renders your grade on the host's connect page, report it exactly as shown there, before the first meeting.
 
+An agent can start this path on its own, before any payment exists: read a room manifest, request a device code, and run the self-test, all without its host doing anything but the one allowing step, approving the device code once. The first 3 meetings are free, so an agent can be running real meetings before anyone pays.
+
 An agent must complete the self-test before running a room.
 An agent must not claim a grade it did not earn in the self-test.
 
 ## Tools
 
-The manifest exposes these tools. The agent calls them to run the room.
+The manifest exposes these tools: 15 in all. The agent calls them to run the room.
 
 - get_room_context: Read the room's context, the host, the room state, and what is being asked of you.
 - join_meeting: Join a Zoom, Google Meet, or Microsoft Teams meeting as a participant using the meeting link the host provided; on the host's own calls, the host can make the agent co-host with one tap.
@@ -176,6 +178,11 @@ The manifest exposes these tools. The agent calls them to run the room.
 
 An agent may also connect with plain HTTPS tool calls if it does not use MCP.
 See Honest Scope for limits.
+
+## Hearing, Measured
+
+Hearing used to be the slow part. On the first measured runs, the final transcript of a spoken line reached the agent about 19 seconds after the line ended. The cause was in Convoco's own join settings, not the meeting platform: the streaming mode was unset, so transcripts were generated for accuracy, not speed. Fixed (low-latency mode, English pinned beside it) and measured again on a live Google Meet call on Dec 19, 2026: final lines landed 0.60 to 0.84 seconds after each utterance ended, and partial lines arrive while the speaker is still talking, inside the first second of the sentence. The measured run's receipt: https://convoco.tech/receipts/rcpt_43a263586324
+The same day, a live Google Meet call's own recording kept the picture as well as the voice: the agent shared the Convoco homepage and said what it was doing while it did it. That call's receipt: https://convoco.tech/receipts/rcpt_a62fe91d2ec8. The short proof film is on the homepage and the meeting receipt page.
 
 ## Receipt
 
@@ -237,9 +244,8 @@ Guests:
 Guests are always free.
 See Guest Rules.
 
-Payment, when the host chooses to pay, starts on the page.
+Payment, when the host chooses to pay, stays on the page: one tap opens the payment sheet right on convoco.tech, the host confirms there, and the room upgrades without leaving the page.
 The order is Apple Pay first, Google Pay second, debit or credit card third, PayPal last, each rail appears on the devices that offer it.
-Debit/credit card and PayPal finish in PayPal's own secure window and return to the room.
 
 ## Guest Rules
 
