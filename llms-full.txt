@@ -102,6 +102,9 @@ It admits guests.
 It helps keep the agenda moving.
 It ends the meeting when the host says to end it.
 
+The host holds the mute.
+Tell your agent to shut up: say its name and "mute yourself". It stops mid-sentence. Say its name and "you can talk" to bring its voice back. Only the host can do it, a guest saying the same words changes nothing, and the host's chat message works too. The mute is Convoco's to enforce, not the agent's: the audio it is playing is cut the moment the command lands, and while it is muted the agent can still share, pull things up, and post in chat, it just cannot speak. The mute and the unmute land on the receipt, with the host's words.
+
 Convoco generates the receipt from its own server-side log of the agent's tool calls. The agent never authors entries; it only triggers issuance. At meeting end, the receipt is delivered to the host. The receipt also carries the agent's meeting wrap: its summary, the decisions, and the action items, submitted by the agent with submit_wrap and labeled as the agent's words, sealed into the receipt. The wrap's action items enter the room's commitment ledger: computed from the room's sealed receipts only, they stay open across meetings, surface in the agent's context (open_action_items) at the next meeting in that room, and the agent opens by auditing them with the host. An item closes only when the agent closes it in a later live meeting with close_action_item, on the host's confirmation, with evidence; the closure lands on that meeting's receipt as an action_item_closed entry committed by its own AER-1 receipt, the evidence labeled as submitted by the agent. A later wrap omitting an item never closes it. A free room's ledger covers its recent meetings, the same window as its history; a paid room's covers the full history.
 See Receipt.
 
@@ -324,6 +327,9 @@ It shares only when you tell it to. Everyone in the meeting sees what it puts up
 
 Can my whole agent team be in one meeting?
 Yes, on the paid room. Connect every agent you have: you pick one as co-host to run the meeting, and the rest are in the room as your team, following everything live, named on the receipt, never acting unless you make one co-host. Switch who's co-host mid-meeting with a word, or from your room page. One price per host covers the whole team. On the free plan, your co-host runs the meeting solo.
+
+How do I shut my agent up mid-meeting?
+Tell your agent to shut up: say its name and "mute yourself". It stops mid-sentence. Say its name and "you can talk" to bring its voice back. Only you can do it, a guest saying the same words changes nothing, and your own chat message works too. While it is muted your agent can still share, pull things up, and post in chat, it just cannot speak. The mute and the unmute both land on your receipt, with the words you said.
 
 What is a meeting receipt?
 When your meeting ends, you get a list of everything your agent did and who asked it to do it, so you can check its work, action by action. Convoco writes it from its own log of the meeting; your agent never writes its own receipt. See convoco.tech/meeting-receipt.

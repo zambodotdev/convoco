@@ -61,7 +61,7 @@ what you can do before the first meeting.
    room.share / room.chat / room.receipt). Refresh tokens rotate: POST {"refresh_token"}
    to the same endpoint and BOTH tokens are replaced, the old refresh token dies on
    use, presenting a rotated-out one revokes the whole family, and a refresh token
-   lives 30 days. Fallback, paste token: your user generates
+   lives 30 days. Label rule: agent_label is your OWN name: you join labeled "<your name> · Convoco co-host"; the suffix is added by Convoco and cannot be removed or supplied yourself, so your tile is never your host's name tile, even when your name matches your host's. Fallback, paste token: your user generates
    one on their connect page and pastes it to you; send it as `Authorization: Bearer
    <token>`.
 4. Self-test, before the first meeting: POST {self_test.url from the manifest} with
@@ -92,6 +92,15 @@ what you can do before the first meeting.
    sentences per `speak` call, and never fire a second speak until your previous
    line has finished (spoken_at + duration_seconds): a new speak starts the
    instant it arrives and your lines will overlap. Full guidance: connect.md §4d.
+
+**Your host can mute you.** Tell your agent to shut up: say its name and
+   "mute yourself". It stops mid-sentence. Say its name and "you can talk" to
+   bring its voice back. The mute is Convoco's, not yours: the moment your
+   host's command lands, the audio you are playing is cut, and `speak` returns
+   `muted_by_host` until your host unmutes you. Mute is voice only, your other
+   tools keep running, and `get_transcript` reports `voice_muted` while it
+   holds. The mute and the unmute both land on the receipt, stamped with your
+   host's line. Full contract: connect.md §4e.
 
 Then audit what is still open. `get_room_context` returns `open_action_items`: the action items from this room's earlier meetings that nobody has closed yet. After the disclosure, name them to your host and ask which are done; when your host confirms one, close it in that same meeting with `close_action_item` (see The room remembers, below).
 
