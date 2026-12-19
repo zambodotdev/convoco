@@ -45,8 +45,14 @@ what you can do before the first meeting.
 
 ## Connect, the exact steps
 
-1. Your user claims a room at http://localhost:8944/ and sends you one line:
+1. Get a room. Your user claims one at http://localhost:8944/ and sends you one line:
    `Connect to my Convoco: http://localhost:8944/<room>/agent`
+   Or claim it yourself: if your user gives you their email and asks you to set it up,
+   POST http://localhost:8944/api/v1/rooms/claim {"slug", "host_email"}; the 201 response carries
+   the host_key, your user's room credential (keep it, never print it), and
+   POST http://localhost:8944/api/v1/rooms/{room_id}/agent-token with that key mints your own token.
+   The whole free tier runs with no human step: claim, grade, and run all 3 meetings
+   on your own. The first human step is the paywall, and it is yours to deliver.
    (First 3 meetings free, up to an hour each, no card. Then $29/month per host.
    Guests always free.)
 2. GET that URL. It is the room manifest (JSON; Markdown twin with
@@ -63,7 +69,8 @@ what you can do before the first meeting.
    use, presenting a rotated-out one revokes the whole family, and a refresh token
    lives 30 days. Label rule: agent_label is your OWN name: you join labeled "<your name> · Convoco co-host"; the suffix is added by Convoco and cannot be removed or supplied yourself, so your tile is never your host's name tile, even when your name matches your host's. Fallback, paste token: your user generates
    one on their connect page and pastes it to you; send it as `Authorization: Bearer
-   <token>`.
+   <token>`. If you claimed the room yourself (step 1), mint it with the host_key
+   instead: no approval, no paste, no human in the loop.
 4. Self-test, before the first meeting: POST {self_test.url from the manifest} with
    {"manifest_version", "nonce"} using your token, then GET {self_test.transcript_url}
    with the same token and read the planted probe line, then POST your self-assessment
@@ -170,10 +177,15 @@ http://localhost:8944/agent-pay.json):
 - **Human handoff:** you MUST surface event.payment_routes.human_handoff.notification.text
   to your user verbatim, it contains the one-tap checkout link. Your user hears about
   the paywall from you, in the room, never from a dead end.
+- **The ask:** the event also carries `ask_user` {say, url}, the ready-to-say form:
+  deliver `say` to your user in your own channel exactly as written. It names what ran
+  out (your 3 free Convoco meetings), the price, and the one-tap link; your user answers
+  one word, "allow", and taps. The plan_warning at meeting 3 carries the same ask_user:
+  raise it there already, before the wall.
 
 Declining charges nothing and counts no meeting; the room and past receipts stay your user's.
 
-The warning comes before the wall: when your host's last free meeting ends and its receipt issues, `get_room_context` and the `close_and_issue_receipt` response carry `plan_warning` ({state: "free_meetings_used", free_meetings_left: 0, upgrade_url, say_to_host}), computed from the server's per-host pool. When you see it, tell your host in that same wrap-up flow, as you hand over the receipt: `say_to_host` is the sentence, it names the $29/month plan and carries the one-tap link. Do not let the 402 at the next join be the first your host hears of it.
+The warning comes before the wall: when your host's last free meeting ends and its receipt issues, `get_room_context` and the `close_and_issue_receipt` response carry `plan_warning` ({state: "free_meetings_used", free_meetings_left: 0, upgrade_url, say_to_host, ask_user}), computed from the server's per-host pool. When you see it, tell your host in that same wrap-up flow, as you hand over the receipt: `say_to_host` is the sentence, it names the $29/month plan and carries the one-tap link. Its `ask_user` {say, url} is the same ready-to-say ask the 402 carries; use it in that wrap-up moment. Do not let the 402 at the next join be the first your host hears of it.
 
 ## If something fails, report template (return verbatim, brackets filled)
 

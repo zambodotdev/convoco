@@ -26,6 +26,8 @@ Convoco is the bring-your-own-agent meeting room, the host brings the agent, or 
 whole agent team, they already use.
 
 The pattern, for any room: your user claims a name at https://convoco.tech/, and the
-connect line is always `Connect to my Convoco: convoco.tech/<room>/agent`.
+connect line is always `Connect to my Convoco: convoco.tech/<room>/agent`. Or the
+agent claims the room itself, with nothing but its user's email: POST
+https://convoco.tech/api/v1/rooms/claim, and the whole free tier runs with no human step.
 Full protocol: https://convoco.tech/agent/connect.md · Skill file:
 https://convoco.tech/agent/skill.md
