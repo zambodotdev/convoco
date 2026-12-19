@@ -1,10 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B1026"><title>Keep my room — Convoco</title><meta name="description" content="Your 3 free meetings are done. Keep your room for $29/month."><!--
-  STAGED CUTOVER SHEET — vault-then-subscribe rebuild (2026-12-18).
-  This is the /upgrade page for the vault architecture, staged outside
-  the deployed site tree so the live subscription sheet keeps selling
-  until cutover. At cutover this file replaces site/upgrade/index.html
-  and assets/paypal-vault-*.js join site/assets/ (steps in
-  vault-rebuild.md). The copy below may claim the four rails on-page
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B1026"><title>Keep my room · Convoco</title><meta name="description" content="Your 3 free meetings are done. Keep your room for $29/month."><!--
+  VAULT CHECKOUT SHEET · vault-then-subscribe, LIVE since the
+  2026-12-19 flip (PAYPAL_BILLING_MODE=vault; record in
+  vault-flip-1219.md). This file is the live /upgrade page; the
+  vault-sheet/ copy is its staged twin, kept identical. The copy below may claim the four rails on-page
   because on THIS flow they actually fire: Apple Pay, Google Pay and
   card finish on this page; PayPal finishes in its own window.
 --><style>*{box-sizing:border-box}body{background:#0B1026;color:#fff;font-family:"Space Grotesk",system-ui,-apple-system,sans-serif;margin:0;padding:2.5rem 1.25rem 3rem;max-width:54rem;margin-inline:auto;line-height:1.6;font-size:1.05rem}a{color:#8EA2FF;text-decoration-color:rgba(142,162,255,.4)}a:hover{color:#fff}.agent{color:#C6F24E}h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:.4em 0 .5em}h2{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:-.01em;margin-top:2.2em}input,button{font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;border:0}input{background:#151B3D;color:#fff;border:1px solid #2A3565;min-width:min(16rem,70vw)}input:focus{outline:2px solid #fff;outline-offset:1px}button{background:#fff;color:#0B1026;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}button:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #232B52;color:#9AA6D8;font-size:.92rem}::selection{background:#fff;color:#0B1026}:focus-visible{outline:2px solid #fff;outline-offset:2px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#151B3D;border:1px solid #2A3565;border-radius:.5rem;padding:.7rem .9rem;display:inline-block;max-width:100%;overflow-wrap:anywhere}#convoco-checkout{max-width:26rem;margin:1.2rem 0}.rail{margin:.55rem 0}.rail:empty{margin:0}#convoco-checkout.is-locked{opacity:.55;pointer-events:none}.loadspin{display:inline-block;width:1.05em;height:1.05em;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:convocorot .7s linear infinite;vertical-align:-.18em;margin-right:.55em}@keyframes convocorot{to{transform:rotate(360deg)}}#convoco-checkout-fallback button[disabled]{background:#151B3D;color:#C9D2F5;border:1px solid #2A3565;cursor:wait}#convoco-paid .paid-line{font-size:1.12rem}#convoco-paid .paid-btn{display:inline-block;background:#fff;color:#0B1026;font-weight:700;font-size:1.05rem;padding:.85rem 1.1rem;border-radius:.65rem;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}#convoco-paid .paid-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,255,255,.22)}#convoco-paid .paid-btn:active{transform:scale(.97)}@media (prefers-reduced-motion:reduce){.loadspin{animation:none}}#convoco-context{background:#151B3D;border:1px solid #2A3565;border-radius:.8rem;padding:.85rem 1.1rem}.state-flash{animation:convocoflash 1.2s ease-in-out 2}@keyframes convocoflash{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px #fff}}.wordmark{font-family:"Sora","Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.35rem;color:#fff}.card-field{background:#151B3D;border:1px solid #2A3565;border-radius:.65rem;padding:.85rem 1.1rem;margin:.55rem 0;min-height:3.2rem}.convoco-applepay-btn{width:100%;background:#000;color:#fff;border:1px solid #333}</style>
@@ -23,7 +21,7 @@
 </head><body><header><span class="wordmark">convoco</span></header>
 <h1 class="enter">Your 3 free meetings are done.</h1>
 <p id="convoco-context" hidden></p>
-<p>Every one of them, your agent ran the room. Keep it: <strong>$29/month USD, charged today, renews automatically on this date each month by charging the payment method you use today, until you cancel. Tax may apply.</strong> Cancel anytime from your room page or /billing — it stops future charges in Convoco itself, and you keep the room until the paid month ends.</p>
+<p>Every one of them, your agent ran the room. Keep it: <strong>$29/month USD, charged today, renews automatically on this date each month by charging the payment method you use today, until you cancel. Tax may apply.</strong> Cancel anytime from your room page or /billing, it stops future charges in Convoco itself, and you keep the room until the paid month ends.</p>
 <div id="convoco-checkout" data-state="static">
 <div id="convoco-rail-applepay" class="rail"></div>
 <div id="convoco-rail-googlepay" class="rail"></div>
@@ -32,20 +30,20 @@
 <div id="convoco-card-number" class="card-field"></div>
 <div id="convoco-card-expiry" class="card-field"></div>
 <div id="convoco-card-cvv" class="card-field"></div>
-<button type="button" id="convoco-card-submit" hidden>Pay $29 — keep my room</button>
+<button type="button" id="convoco-card-submit" hidden>Pay $29 · keep my room</button>
 </div>
 <div id="convoco-rail-paypal" class="rail"></div>
-<p id="convoco-checkout-fallback"><button>Keep my room — $29/month</button></p>
+<p id="convoco-checkout-fallback"><button>Keep my room · $29/month</button></p>
 <div id="convoco-paid" aria-live="polite" hidden>
-<p class="paid-line"><strong>Paid — your room is on.</strong> <span id="convoco-paid-next">Your agent joins your next meeting on the same link. There is nothing else to do.</span></p>
+<p class="paid-line"><strong>Paid. Your room is on.</strong> <span id="convoco-paid-next">Your agent joins your next meeting on the same link. There is nothing else to do.</span></p>
 <p><a class="paid-btn" id="convoco-paid-room" href="/">Go to your room</a></p>
 </div>
 </div>
-<p id="convoco-rails-note">Ways to pay, in this order on the devices that offer them: Apple Pay · Google Pay · debit/credit card · PayPal. Apple Pay, Google Pay and card finish right here on this page. PayPal finishes in PayPal's own secure window — its button says so.</p>
+<p id="convoco-rails-note">Ways to pay, in this order on the devices that offer them: Apple Pay · Google Pay · debit/credit card · PayPal. Apple Pay, Google Pay and card finish right here on this page. PayPal finishes in PayPal's own secure window, its button says so.</p>
 <h2 id="payment-decline">If a payment doesn't go through</h2>
-<p>That didn't go through — nothing was charged. Try another way to pay; the other rails stay in order. <span id="payment-alt-device" hidden>After three failed attempts, take this exact sheet to another device instead: <button type="button" id="payment-copy-link" style="padding:.45rem .8rem;font-size:.95rem">Copy this payment link</button> — it opens with your room already on it.</span> No meeting is counted until payment clears.</p>
+<p>That didn't go through, nothing was charged. Try another way to pay; the other rails stay in order. <span id="payment-alt-device" hidden>After three failed attempts, take this exact sheet to another device instead: <button type="button" id="payment-copy-link" style="padding:.45rem .8rem;font-size:.95rem">Copy this payment link</button>, it opens with your room already on it.</span> No meeting is counted until payment clears.</p>
 <h2 id="payment-success">The second you pay</h2>
-<p>Paid. Your room is on — your agent joins your next meeting on the same pasted link: no re-paste, no re-claim, no reconnect. PayPal sends its own payment confirmation. Everything else lives where you can see it: your renewal date and the cancel route are on your room page and on /billing, and every meeting's receipt lands on your room page the moment the meeting ends. Nothing to wait for in an inbox.</p>
+<p>Paid. Your room is on, your agent joins your next meeting on the same pasted link: no re-paste, no re-claim, no reconnect. PayPal sends its own payment confirmation. Everything else lives where you can see it: your renewal date and the cancel route are on your room page and on /billing, and every meeting's receipt lands on your room page the moment the meeting ends. Nothing to wait for in an inbox.</p>
 <h2>Close this sheet</h2>
 <p>Decline and nothing is charged and no meeting is counted. Your room page stays live as your page, your agent does not join calls, and the sheet comes back only when you tap “Start a meeting” again.</p><footer>© 2026 Convoco. Your agent works for you. So do we.</footer>
 <script src="/assets/paypal-vault-config.js"></script>

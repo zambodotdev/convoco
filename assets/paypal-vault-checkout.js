@@ -1,15 +1,14 @@
 /* ============================================================================
-   CONVOCO — VAULT CHECKOUT (the cutover money door, /upgrade).
+   CONVOCO · VAULT CHECKOUT (the money door, /upgrade).
 
-   STAGED FILE — not the live sheet. It becomes the /upgrade sheet at
-   cutover (PAYPAL_BILLING_MODE=vault on the core + this file set
-   replacing the subscription sheet; see vault-rebuild.md). Until then
-   the live subscription sheet keeps selling, untouched.
+   LIVE FILE since the 2026-12-19 flip (PAYPAL_BILLING_MODE=vault on
+   the core + this file set serving /upgrade; record in
+   vault-flip-1219.md).
 
-   Brennan's payment law, implemented literally — and this time the
+   Brennan's payment law, implemented literally, and this time the
    mechanism can actually keep it:
      Apple Pay first, Google Pay second, debit/credit card third,
-     PayPal LAST — every rail on this page. The first payment is a
+     PayPal LAST, every rail on this page. The first payment is a
      one-time Orders API checkout (the flow where the wallet rails and
      Card Fields are eligible), created SERVER-SIDE by the Convoco
      core with the vault attributes that save the buyer's payment
@@ -19,12 +18,12 @@
 
    Flow per rail:
      1. createOrder -> POST {core}/api/v1/rooms/<room>/billing/vault/order
-        {rail} — the core builds the PayPal order (amount fixed
+        {rail}: the core builds the PayPal order (amount fixed
         server-side, custom_id = the room, vault attributes per rail)
         and returns its id.
      2. The rail collects the buyer's approval on this page (wallet
         sheet / card fields / PayPal window).
-     3. onApprove -> POST .../billing/vault/capture {order_id} — the
+     3. onApprove -> POST .../billing/vault/capture {order_id}: the
         core captures, reads the vault result from PayPal, binds the
         token to the room server-side, and marks the room paid.
    The vault token never touches this page.
@@ -138,10 +137,10 @@
       var next = section("convoco-paid-next");
       if (r && link) {
         link.href = "/" + r + "/connect";
-        link.textContent = "Go to your room page — convoco.tech/" + r + "/connect";
+        link.textContent = "Go to your room page: convoco.tech/" + r + "/connect";
       }
       if (r && next) {
-        next.textContent = "convoco.tech/" + r + " is live. Your agent joins your next meeting on the same pasted link — nothing to redo.";
+        next.textContent = "convoco.tech/" + r + " is live. Your agent joins your next meeting on the same pasted link, nothing to redo.";
       }
       paid.hidden = false;
     }
@@ -159,7 +158,7 @@
     var fb = section("convoco-checkout-fallback");
     if (fb) {
       fb.hidden = false;
-      fb.textContent = "Payment options couldn't load — check your connection and refresh this page. Nothing was charged.";
+      fb.textContent = "Payment options couldn't load, check your connection and refresh this page. Nothing was charged.";
     }
   }
 
@@ -248,7 +247,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "convoco-applepay-btn";
-      btn.textContent = "Buy with Apple Pay — $29/month";
+      btn.textContent = "Buy with Apple Pay · $29/month";
       btn.addEventListener("click", function () {
         if (locked) return;
         lockAll(true);
@@ -347,7 +346,7 @@
       if (fallback && rendered >= 1) fallback.hidden = true;
     }
     /* Render in law order; wallet configs resolve async, so each rail
-       mounts into its own fixed slot — the visual order is the slot
+       mounts into its own fixed slot; the visual order is the slot
        order regardless of resolution order. */
     Promise.resolve(renderApplePayRail(paypal)).then(count);
     Promise.resolve(renderGooglePayRail(paypal)).then(count);
@@ -362,7 +361,7 @@
         var fb = section("convoco-checkout-fallback");
         if (fb) {
           fb.hidden = false;
-          fb.textContent = "Payment options couldn't load for this browser — nothing was charged. Try another browser or device.";
+          fb.textContent = "Payment options couldn't load for this browser, nothing was charged. Try another browser or device.";
         }
       }
     }, 6000);
@@ -387,7 +386,7 @@
        script to render-test the sheet with no real credentials. In
        production nothing sets CONVOCO_PAYPAL_STUB and the real SDK
        loads. The stub surface: Buttons, CardFields, ApplePay,
-       GooglePay, FUNDING — plus window.ApplePaySession and
+       GooglePay, FUNDING, plus window.ApplePaySession and
        window.google.payments for the wallet rails. */
     if (window.CONVOCO_PAYPAL_STUB) {
       renderRails(window.CONVOCO_PAYPAL_STUB);
@@ -410,7 +409,7 @@
     window.setTimeout(function () { if (!window.paypal) onSdkError(); }, 10000);
   }
 
-  /* The room gate — identical discipline to the live sheet. */
+  /* The room gate: identical discipline to the live sheet. */
   if (mount.getAttribute("data-room")) {
     startCheckout();
   } else {
@@ -420,9 +419,9 @@
     var gate = document.createElement("div");
     gate.id = "convoco-room-gate";
     gate.innerHTML =
-      '<label>Your room name — the payment has to land on your room.<br>' +
+      '<label>Your room name, the payment has to land on your room.<br>' +
       '<input id="convoco-room-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your-room" style="margin:8px 0 10px"></label>' +
-      '<p style="margin:0 0 6px">It is the name in your room link, convoco.tech/&lt;name&gt; — your agent has it, and it is on your room page.</p>';
+      '<p style="margin:0 0 6px">It is the name in your room link, convoco.tech/&lt;name&gt;, your agent has it, and it is on your room page.</p>';
     mount.insertBefore(gate, mount.firstChild);
     var roomInput = gate.querySelector("#convoco-room-input");
     var gateTimer = null;
