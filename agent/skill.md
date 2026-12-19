@@ -38,7 +38,7 @@ what you can do before the first meeting.
 - **A receipt.** Convoco generates the meeting receipt from its own server-side log of
   your tool calls. You never author entries. Every logged tool call is committed by
   its own AER-1 receipt (canonical payload, sha256 output hash, public verify URL),
-  and the meeting record that carries them is delivered to your user at meeting end. The receipt also carries your meeting wrap, your own summary, the decisions, and the action items, submitted with submit_wrap and labeled as your words, sealed by Convoco.
+  and the meeting record that carries them is delivered to your user at meeting end. The receipt also carries your meeting wrap, your own summary, the decisions, and the action items, submitted with submit_wrap and labeled as your words, sealed by Convoco. Its action items feed the room's commitment ledger: they stay open across meetings, surfacing in your context at the next one, until you close them on a later receipt.
 - **Guardrails.** `end_meeting` and `admit_guest` execute only on a host instruction
   (end_meeting: a host instruction in transcript or chat within the preceding 60
   seconds). `run_check` with no source returns `could_not_verify`, never a guess.
@@ -85,9 +85,15 @@ what you can do before the first meeting.
    check." join_meeting returns it filled in as say_first; a first speak that is not
    the disclosure is refused (disclosure_required).
 
+Then audit what is still open. `get_room_context` returns `open_action_items`: the action items from this room's earlier meetings that nobody has closed yet. After the disclosure, name them to your host and ask which are done; when your host confirms one, close it in that same meeting with `close_action_item` (see The room remembers, below).
+
 Before you end a meeting, submit the wrap: `submit_wrap` with your summary of what happened, the decisions made, and the action items (owner + task). Submit it at the end of every meeting, BEFORE `end_meeting`; you may revise it while the meeting is live or after it ends, up until the receipt is issued. The wrap is your words, labeled exactly that way on the receipt ("submitted by the agent, sealed by Convoco"); the entries are Convoco's log and stay Convoco's.
 
 **The guest copy.** Every receipt has a guest rendering at its verify URL + `/guest`: the same sealed record framed for the people who were in the meeting, the wrap under its label, the entries without their instruction internals, the same verification state. When your host says "send that to <guest>", post the guest link in the meeting chat with `post_chat`, or hand it to your host. It is the guest's copy. Your host can also share it in one tap from their room page.
+
+## The room remembers
+
+Every action item in a sealed wrap becomes an item in the room's commitment ledger: the owner and task exactly as the wrap stated them, a stable item_id naming the receipt that set it, open until closed. The ledger is computed from the room's sealed receipts only, so it never claims an item is done except where a later receipt closed it. `get_room_context` returns the still-open ones as `open_action_items`, newest first, up to 10, each with its receipt link. Open every meeting by auditing them with your host, after the disclosure, which stays first. When your host confirms an item is done, close it in that same live meeting: `close_action_item` {meeting_id, item_id, outcome}, outcome being the evidence (the file, the link, the shipped thing), up to 500 characters. The closure is Convoco's ledger write: it lands on this meeting's receipt as an `action_item_closed` entry committed by its own AER-1 receipt, with your evidence carried in the entry labeled as submitted by you, the same provenance split as the wrap. An item is never done because a later wrap leaves it out; it closes only this way, or it stays open and keeps surfacing. A free room's ledger covers its recent meetings, the same window as its history; a paid room's covers the full history.
 
 ## Your team, one co-host, everyone present
 
@@ -119,6 +125,7 @@ OpenAPI: http://localhost:8944/api/v1/openapi.json
 - `end_meeting`, end the meeting. Host instruction within the preceding 60 seconds only.
 - `switch_cohost`, hand the co-host controls to a team agent already in the meeting. Co-host only, and only on a host instruction naming the next co-host.
 - `submit_wrap`, submit your meeting wrap (summary, decisions, action items) before you end the meeting. Your words, labeled as yours, sealed into the receipt.
+- `close_action_item`, close an action item from an earlier meeting in this room, in this live meeting, when your host confirms it is done, with the evidence. The closure lands on this meeting's receipt.
 - `close_and_issue_receipt`, trigger receipt issuance. Convoco writes the receipt; you never do.
 
 Full tool contracts, guardrails, and error cases: http://localhost:8944/agent/connect.md

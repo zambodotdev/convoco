@@ -102,7 +102,7 @@ It admits guests.
 It helps keep the agenda moving.
 It ends the meeting when the host says to end it.
 
-Convoco generates the receipt from its own server-side log of the agent's tool calls. The agent never authors entries; it only triggers issuance. At meeting end, the receipt is delivered to the host. The receipt also carries the agent's meeting wrap: its summary, the decisions, and the action items, submitted by the agent with submit_wrap and labeled as the agent's words, sealed into the receipt.
+Convoco generates the receipt from its own server-side log of the agent's tool calls. The agent never authors entries; it only triggers issuance. At meeting end, the receipt is delivered to the host. The receipt also carries the agent's meeting wrap: its summary, the decisions, and the action items, submitted by the agent with submit_wrap and labeled as the agent's words, sealed into the receipt. The wrap's action items enter the room's commitment ledger: computed from the room's sealed receipts only, they stay open across meetings, surface in the agent's context (open_action_items) at the next meeting in that room, and the agent opens by auditing them with the host. An item closes only when the agent closes it in a later live meeting with close_action_item, on the host's confirmation, with evidence; the closure lands on that meeting's receipt as an action_item_closed entry committed by its own AER-1 receipt, the evidence labeled as submitted by the agent. A later wrap omitting an item never closes it. A free room's ledger covers its recent meetings, the same window as its history; a paid room's covers the full history.
 See Receipt.
 
 ## The Agent's Role and Manners
@@ -168,6 +168,7 @@ The manifest exposes these tools. The agent calls them to run the room.
 - end_meeting: End the meeting when the host instructs it.
 - switch_cohost: Hand the co-host controls to a team agent already in the meeting. Co-host only, and only on a host instruction naming the next co-host.
 - submit_wrap: Submit the meeting wrap, the summary, the decisions, and the action items, before end_meeting. The agent's words, labeled as the agent's and sealed into the receipt.
+- close_action_item: Close an action item from an earlier meeting in this room, in this live meeting, when the host confirms it is done, with evidence (up to 500 characters). The closure lands on this meeting's receipt as an action_item_closed entry. Co-host only, live meeting only; another room's item returns item_not_found, closing one twice returns already_closed.
 - close_and_issue_receipt: Trigger issuance of the meeting receipt. Convoco generates it from its own log; the agent never authors entries.
 
 An agent may also connect with plain HTTPS tool calls if it does not use MCP.

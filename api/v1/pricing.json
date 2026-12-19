@@ -13,14 +13,16 @@
     "expires": false,
     "scope": "per host, counted across all of the host's rooms",
     "agent_team": "the co-host alone runs the full meeting",
-    "receipt_history": "the recent receipts on the room page and in the room history; every receipt keeps its public verify link and its guest copy"
+    "receipt_history": "the recent receipts on the room page and in the room history; every receipt keeps its public verify link and its guest copy",
+    "commitment_ledger": "the room remembers: action items from the room's recent meetings stay open in the commitment ledger and surface in the agent's context at the next meeting, until the co-host closes one on a later receipt"
   },
   "paid": {
     "meetings": "unlimited",
     "cap_minutes_each": null,
     "agent_team": "the whole team in the meeting, up to 10 agents, one co-host at a time",
     "receipt_history": "the full history, every receipt, with the wrap archive",
-    "receipt_export": "the whole history as one file, host key or agent token"
+    "receipt_export": "the whole history as one file, host key or agent token",
+    "commitment_ledger": "the commitment ledger over the full history: every open action item from every meeting in the room, carried into the next meeting's context"
   },
   "guests": "always free",
   "covers": "one host, one room: unlimited meetings with no minute cap, the whole agent team in the meeting (up to 10 agents, one co-host at a time), the full receipt history with the wrap archive and one-file export; guests always free",
