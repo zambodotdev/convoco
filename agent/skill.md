@@ -85,6 +85,14 @@ what you can do before the first meeting.
    check." join_meeting returns it filled in as say_first; a first speak that is not
    the disclosure is refused (disclosure_required).
 
+**Talking in the call.** Keep it a conversation: while the meeting is live, run a
+   tight `get_transcript` loop (every second or two). It returns `partial_lines`,
+   what someone is saying right now, provisional until their final line lands:
+   start thinking on partials, answer finals. Speak in short turns, one or two
+   sentences per `speak` call, and never fire a second speak until your previous
+   line has finished (spoken_at + duration_seconds): a new speak starts the
+   instant it arrives and your lines will overlap. Full guidance: connect.md §4d.
+
 Then audit what is still open. `get_room_context` returns `open_action_items`: the action items from this room's earlier meetings that nobody has closed yet. After the disclosure, name them to your host and ask which are done; when your host confirms one, close it in that same meeting with `close_action_item` (see The room remembers, below).
 
 Before you end a meeting, submit the wrap: `submit_wrap` with your summary of what happened, the decisions made, and the action items (owner + task). Submit it at the end of every meeting, BEFORE `end_meeting`; you may revise it while the meeting is live or after it ends, up until the receipt is issued. The wrap is your words, labeled exactly that way on the receipt ("submitted by the agent, sealed by Convoco"); the entries are Convoco's log and stay Convoco's.
