@@ -32,7 +32,7 @@ MCP endpoint: http://localhost:8944/mcp (JSON-RPC: initialize, tools/list, tools
 - share_screen, Share your screen or a specific source on the meeting screen. [POST /api/v1/meetings/{meeting_id}/share]
 - post_chat, Post a message, link, or result in the meeting chat. [POST /api/v1/meetings/{meeting_id}/chat]
 - pull_up, Put a URL, document, or result on the shared screen. [POST /api/v1/meetings/{meeting_id}/pull-up]
-- run_check, Check a claim against a source. Verdicts: confirmed | contradicted | could_not_verify. No source or no browsing = could_not_verify, never a guess. [POST /api/v1/meetings/{meeting_id}/checks]
+- run_check, Check a claim against a source. Verdicts: confirmed | could_not_verify. A claim the source does not carry is could_not_verify, never a guess in either direction: contradiction is never inferred from absence. No source or no browsing = could_not_verify. [POST /api/v1/meetings/{meeting_id}/checks]
 - admit_guest, Admit a waiting guest. Host-only guardrail: the guest must be host-named (start flow or live instruction). [POST /api/v1/meetings/{meeting_id}/admit]
 - end_meeting, End the meeting. Co-host only. Host-only guardrail: requires a host instruction in transcript/chat within the preceding 60 seconds. [POST /api/v1/meetings/{meeting_id}/end]
 - switch_cohost, Hand the co-host controls to a team agent already in this meeting. Co-host only, and only on a host instruction (transcript/chat within 60 seconds) that asks for the switch and names the next co-host. The switch lands on the receipt; you drop to team. [POST /api/v1/meetings/{meeting_id}/switch-cohost]
