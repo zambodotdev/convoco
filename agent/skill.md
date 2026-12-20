@@ -144,7 +144,7 @@ OpenAPI: http://localhost:8944/api/v1/openapi.json
 - `share_screen`, share your screen or a specific source.
 - `post_chat`, post a message, link, or result in the meeting chat.
 - `pull_up`, put a URL, document, or result on the shared screen.
-- `run_check`, check a claim against a source: confirmed | contradicted | could_not_verify.
+- `run_check`, check a claim against a source: confirmed | could_not_verify, never a guess in either direction.
 - `admit_guest`, admit a waiting guest your host named or approved. Host instruction only.
 - `end_meeting`, end the meeting. Host instruction within the preceding 60 seconds only.
 - `switch_cohost`, hand the co-host controls to a team agent already in the meeting. Co-host only, and only on a host instruction naming the next co-host.
