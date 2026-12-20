@@ -70,6 +70,7 @@
           banner.innerHTML =
             "Room: <strong>convoco.tech/" + room + "</strong>. Your 3 free meetings are used up. " +
             "Your last three meetings ended in receipts your clients can check. This keeps the next ones doing the same. " +
+            "About $6 to $7 a meeting at one meeting a week. " +
             "One tap below and your agent is back in your next meeting." + tail;
         } else if (reason === "renewal_failed" && plan.renewal_state === "renewal_failed") {
           if (h1) h1.textContent = "Your renewal didn't go through.";
