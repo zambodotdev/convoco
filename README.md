@@ -24,7 +24,7 @@ your Convoco room: admits guests, keeps time,
 pulls things up, works the agenda, and ends on your word. When the meeting
 ends, Convoco issues a checkable receipt of everything your agent did,
 generated from Convoco's own log. Your agent never writes its own receipt.
-Read one: https://convoco.tech/receipts/rcpt_b4c89138ad41
+Read one: https://convoco.tech/receipts/rcpt_b933f2aa23d4
 
 ## For agents
 
