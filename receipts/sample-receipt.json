@@ -1,215 +1,358 @@
 {
   "format": "convoco-receipt/2.0",
   "product": "Convoco",
-  "receipt_id": "rcpt_66f57f652aec",
-  "room_id": "room_1e7722fcb8c3",
+  "receipt_id": "rcpt_b4c89138ad41",
+  "room_id": "room_4daee0e62419",
   "meeting": {
-    "title": "Convoco media re-proof",
+    "title": "Weekly client call: proposal numbers",
     "platform": "zoom",
-    "started_at": "2026-12-18T12:13:57.341Z",
-    "ended_at": "2026-12-18T12:19:20.983Z",
+    "started_at": "2026-12-20T00:36:18.520Z",
+    "ended_at": "2026-12-20T00:42:09.788Z",
     "origin": "host_preset"
   },
   "host": "Brennan Zambo",
-  "agent_label": "reproof-agent",
+  "agent_label": "rambo",
   "team": [
     {
-      "agent_label": "reproof-agent",
-      "joined_at": "2026-12-18T12:13:57.341Z",
+      "agent_label": "rambo",
+      "joined_at": "2026-12-20T00:36:18.520Z",
       "left_at": null
     }
   ],
   "cohost_history": [
     {
-      "agent_label": "reproof-agent",
-      "from": "2026-12-18T12:13:57.341Z",
-      "to": "2026-12-18T12:19:20.983Z"
+      "agent_label": "rambo",
+      "from": "2026-12-20T00:36:18.520Z",
+      "to": "2026-12-20T00:42:09.788Z"
     }
   ],
   "entries": [
     {
-      "ts": "2026-12-18T12:14:00.959Z",
+      "ts": "2026-12-20T00:36:22.029Z",
       "action": "joined",
-      "detail": "Joined Zoom meeting \"Convoco media re-proof\" as reproof-agent · Convoco co-host",
+      "detail": "Joined Zoom meeting \"Weekly client call: proposal numbers\" as rambo · Convoco co-host",
       "instructed_by": "host",
+      "instruction_source": "host_evidenced",
       "result": "joined"
     },
     {
-      "ts": "2026-12-18T12:14:05.152Z",
+      "ts": "2026-12-20T00:36:35.149Z",
       "action": "spoke",
-      "detail": "I am Brennan’s agent, live in this Zoom meeting through Convoco. I run the room, share the screen, and keep this meeting’s receipt.",
+      "detail": "I'm Brennan Zambo's AI agent. I run this meeting in Brennan Zambo's Convoco room: I speak, share the screen, and do the work live while Brennan Zambo talks. This meeting is transcribed, and everything I do is kept on a receipt Brennan Zambo can check.",
       "instructed_by": "host",
-      "result": "spoken 9.3s"
+      "instruction_source": "agent_claimed",
+      "result": "spoken 17s"
     },
     {
-      "ts": "2026-12-18T12:14:05.632Z",
-      "action": "pulled_up",
-      "detail": "Pulled up https://convoco.tech/",
+      "ts": "2026-12-20T00:36:58.794Z",
+      "action": "spoke",
+      "detail": "On the agenda: the proposal numbers. I am putting the pricing brief on the shared screen now.",
       "instructed_by": "host",
-      "target_url": "https://convoco.tech/",
+      "instruction_source": "agent_claimed",
+      "result": "spoken 6.2s"
+    },
+    {
+      "ts": "2026-12-20T00:37:07.649Z",
+      "action": "pulled_up",
+      "detail": "Pulled up https://convoco.tech/price",
+      "instructed_by": "host",
+      "instruction_source": "agent_claimed",
+      "target_url": "https://convoco.tech/price",
       "result": "on screen"
     },
     {
-      "ts": "2026-12-18T12:14:16.802Z",
+      "ts": "2026-12-20T00:37:12.242Z",
       "action": "spoke",
-      "detail": "The Convoco homepage is on screen now.",
+      "detail": "The brief is on screen: the published pricing page, with the per-meeting math your proposal uses.",
       "instructed_by": "host",
-      "result": "spoken 2.3s"
+      "instruction_source": "agent_claimed",
+      "result": "spoken 6s"
     },
     {
-      "ts": "2026-12-18T12:14:29.569Z",
-      "action": "posted_chat",
-      "detail": "Live in this Zoom call via Convoco — this meeting’s receipt is kept by Convoco.",
+      "ts": "2026-12-20T00:37:54.992Z",
+      "action": "spoke",
+      "detail": "Checking that against the brief now, live.",
       "instructed_by": "host",
+      "instruction_source": "agent_claimed",
+      "result": "spoken 2.9s"
+    },
+    {
+      "ts": "2026-12-20T00:37:58.729Z",
+      "action": "ran_check",
+      "detail": "Check: \"One meeting a week works out to about $6 to $7 a meeting\" -> confirmed",
+      "instructed_by": "host",
+      "instruction_source": "host_evidenced",
+      "instruction_channel": "transcript",
+      "instruction_line": "Before we wrap: you said one meeting a week works out to about six or seven dollars a meeting. Check that against the brief for me.",
+      "target_url": "https://convoco.tech/price",
+      "result": "confirmed"
+    },
+    {
+      "ts": "2026-12-20T00:38:11.319Z",
+      "action": "spoke",
+      "detail": "Checked against the brief: confirmed. The pricing page says one meeting a week, four or five a month, works out to about six to seven dollars a meeting. The number in the proposal matches the brief.",
+      "instructed_by": "host",
+      "instruction_source": "agent_claimed",
+      "result": "spoken 13s"
+    },
+    {
+      "ts": "2026-12-20T00:38:26.987Z",
+      "action": "posted_chat",
+      "detail": "Check against the brief: CONFIRMED — one meeting a week works out to about $6 to $7 a meeting. Source: https://convoco.tech/price",
+      "instructed_by": "host",
+      "instruction_source": "agent_claimed",
       "result": "posted"
     },
     {
-      "ts": "2026-12-18T12:14:57.633Z",
+      "ts": "2026-12-20T00:38:28.945Z",
+      "action": "posted_chat",
+      "detail": "The brief: https://convoco.tech/price",
+      "instructed_by": "host",
+      "instruction_source": "agent_claimed",
+      "result": "posted"
+    },
+    {
+      "ts": "2026-12-20T00:38:36.350Z",
+      "action": "spoke",
+      "detail": "Last item: the decision and the follow-up go into the wrap now, so they are on the record and carry into the next call.",
+      "instructed_by": "host",
+      "instruction_source": "agent_claimed",
+      "result": "spoken 7.6s"
+    },
+    {
+      "ts": "2026-12-20T00:38:46.173Z",
       "action": "wrap_submitted",
-      "detail": "Meeting wrap submitted by reproof-agent (revision 1) — wrap sha256:92a06c9e482414035022d2b25a4936a1a3a6f400b10ba7d080d06c7bfaf3fdb6",
-      "instructed_by": "agent:reproof-agent",
+      "detail": "Meeting wrap submitted by rambo (revision 1), wrap sha256:c4e73534596b2f4841fb2742f11a3e838631513821e66a3761bceb4519514500",
+      "instructed_by": "agent:rambo",
+      "instruction_source": "agent_claimed",
       "result": "recorded"
     },
     {
-      "ts": "2026-12-18T12:19:25.249Z",
+      "ts": "2026-12-20T00:45:15.634Z",
       "action": "ended",
       "detail": "Meeting ended on host instruction",
       "instructed_by": "host",
+      "instruction_source": "host_evidenced",
       "instruction_channel": "transcript",
-      "instruction_line": "That’s everything — end the meeting and hand me the receipt.",
+      "instruction_line": "That is everything. End the meeting and hand me the receipt.",
       "result": "ended"
     }
   ],
   "aer1_receipts": [
     {
-      "id": "f2800fc3-1398-47cc-8dfa-9d7ed987f915",
+      "id": "f1630b5c-6503-4d34-b6bb-73e3ba8a111b",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T12:14:00.959Z",
+      "created_at": "2026-12-20T00:36:22.029Z",
       "tool": {
         "name": "join_meeting",
         "version": "1.0",
         "scope": "public"
       },
       "provenance_class": "EXECUTED BY CONVOCO",
-      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiSm9pbmVkIFpvb20gbWVldGluZyBcIkNvbnZvY28gbWVkaWEgcmUtcHJvb2ZcIiBhcyByZXByb29mLWFnZW50IFx1MDBiNyBDb252b2NvIGNvLWhvc3QiLCJpbnN0cnVjdGVkX2J5IjoiaG9zdCJ9LCJvdXRwdXQiOiJqb2luZWQiLCJ0b29sIjoiam9pbl9tZWV0aW5nIn0=",
-      "output_hash": "sha256:abb71fdf71b215f5d47e2cdced7bc73a6c0bca7567b75b16a6f1d382037ee5ab",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiSm9pbmVkIFpvb20gbWVldGluZyBcIldlZWtseSBjbGllbnQgY2FsbDogcHJvcG9zYWwgbnVtYmVyc1wiIGFzIHJhbWJvIFx1MDBiNyBDb252b2NvIGNvLWhvc3QiLCJpbnN0cnVjdGVkX2J5IjoiaG9zdCIsImluc3RydWN0aW9uX3NvdXJjZSI6Imhvc3RfZXZpZGVuY2VkIn0sIm91dHB1dCI6ImpvaW5lZCIsInRvb2wiOiJqb2luX21lZXRpbmcifQ==",
+      "output_hash": "sha256:9d301240bc7b8b665093775a7dd3c45a8f84698ea27e919288d168f527c61ddd",
       "verification_status": "verified"
     },
     {
-      "id": "fc38d1c5-e1d8-4426-934a-c86d5df54cdd",
+      "id": "071f8d4b-a850-4a74-920a-c484045d5d2c",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T12:14:05.152Z",
+      "created_at": "2026-12-20T00:36:35.149Z",
       "tool": {
         "name": "speak",
         "version": "1.0",
         "scope": "public"
       },
       "provenance_class": "EXECUTED BY CONVOCO",
-      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiSSBhbSBCcmVubmFuXHUyMDE5cyBhZ2VudCwgbGl2ZSBpbiB0aGlzIFpvb20gbWVldGluZyB0aHJvdWdoIENvbnZvY28uIEkgcnVuIHRoZSByb29tLCBzaGFyZSB0aGUgc2NyZWVuLCBhbmQga2VlcCB0aGlzIG1lZXRpbmdcdTIwMTlzIHJlY2VpcHQuIiwiaW5zdHJ1Y3RlZF9ieSI6Imhvc3QifSwib3V0cHV0Ijoic3Bva2VuIDkuM3MiLCJ0b29sIjoic3BlYWsifQ==",
-      "output_hash": "sha256:3570dc3b71e49e3dfe0bd69084253d421ecbe0f4b93ec4c4c6b13453c65cdfac",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiSSdtIEJyZW5uYW4gWmFtYm8ncyBBSSBhZ2VudC4gSSBydW4gdGhpcyBtZWV0aW5nIGluIEJyZW5uYW4gWmFtYm8ncyBDb252b2NvIHJvb206IEkgc3BlYWssIHNoYXJlIHRoZSBzY3JlZW4sIGFuZCBkbyB0aGUgd29yayBsaXZlIHdoaWxlIEJyZW5uYW4gWmFtYm8gdGFsa3MuIFRoaXMgbWVldGluZyBpcyB0cmFuc2NyaWJlZCwgYW5kIGV2ZXJ5dGhpbmcgSSBkbyBpcyBrZXB0IG9uIGEgcmVjZWlwdCBCcmVubmFuIFphbWJvIGNhbiBjaGVjay4iLCJpbnN0cnVjdGVkX2J5IjoiaG9zdCIsImluc3RydWN0aW9uX3NvdXJjZSI6ImFnZW50X2NsYWltZWQifSwib3V0cHV0Ijoic3Bva2VuIDE3cyIsInRvb2wiOiJzcGVhayJ9",
+      "output_hash": "sha256:90755abcbb912dd0d5943ba2a6e91a7dd9ab32f7ae7f2bfcb3591fa04611ad73",
       "verification_status": "verified"
     },
     {
-      "id": "4953f564-5731-488b-9a28-f24ae0e6fde2",
+      "id": "d983c965-0959-4ba3-ae29-a45c1c097f61",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T12:14:05.632Z",
+      "created_at": "2026-12-20T00:36:58.794Z",
+      "tool": {
+        "name": "speak",
+        "version": "1.0",
+        "scope": "public"
+      },
+      "provenance_class": "EXECUTED BY CONVOCO",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiT24gdGhlIGFnZW5kYTogdGhlIHByb3Bvc2FsIG51bWJlcnMuIEkgYW0gcHV0dGluZyB0aGUgcHJpY2luZyBicmllZiBvbiB0aGUgc2hhcmVkIHNjcmVlbiBub3cuIiwiaW5zdHJ1Y3RlZF9ieSI6Imhvc3QiLCJpbnN0cnVjdGlvbl9zb3VyY2UiOiJhZ2VudF9jbGFpbWVkIn0sIm91dHB1dCI6InNwb2tlbiA2LjJzIiwidG9vbCI6InNwZWFrIn0=",
+      "output_hash": "sha256:6dfad67f095786763988dcfa6d29784dc40f4a54833c0a09e5ff2be637f5f430",
+      "verification_status": "verified"
+    },
+    {
+      "id": "36a56895-0c5e-4e71-90a5-e7ff3fb5f447",
+      "receipt_schema_version": "0.3",
+      "created_at": "2026-12-20T00:37:07.649Z",
       "tool": {
         "name": "pull_up",
         "version": "1.0",
         "scope": "public"
       },
       "provenance_class": "EXECUTED BY CONVOCO",
-      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiUHVsbGVkIHVwIGh0dHBzOi8vY29udm9jby50ZWNoLyIsImluc3RydWN0ZWRfYnkiOiJob3N0IiwidGFyZ2V0X3VybCI6Imh0dHBzOi8vY29udm9jby50ZWNoLyJ9LCJvdXRwdXQiOiJvbiBzY3JlZW4iLCJ0b29sIjoicHVsbF91cCJ9",
-      "output_hash": "sha256:ec06af88b2c44475573e3994afa69118715a2f287c3aae4b181e86e8108d69e6",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiUHVsbGVkIHVwIGh0dHBzOi8vY29udm9jby50ZWNoL3ByaWNlIiwiaW5zdHJ1Y3RlZF9ieSI6Imhvc3QiLCJpbnN0cnVjdGlvbl9zb3VyY2UiOiJhZ2VudF9jbGFpbWVkIiwidGFyZ2V0X3VybCI6Imh0dHBzOi8vY29udm9jby50ZWNoL3ByaWNlIn0sIm91dHB1dCI6Im9uIHNjcmVlbiIsInRvb2wiOiJwdWxsX3VwIn0=",
+      "output_hash": "sha256:f0cfaaa88791aef0d087054f3835bd4a7169f763eb73160917f3eadb0096648f",
       "verification_status": "verified"
     },
     {
-      "id": "ffd9633e-b425-44da-a507-a92337cbc809",
+      "id": "823dc1bb-6315-4638-9731-e409e5ecca4e",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T12:14:16.802Z",
+      "created_at": "2026-12-20T00:37:12.242Z",
       "tool": {
         "name": "speak",
         "version": "1.0",
         "scope": "public"
       },
       "provenance_class": "EXECUTED BY CONVOCO",
-      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiVGhlIENvbnZvY28gaG9tZXBhZ2UgaXMgb24gc2NyZWVuIG5vdy4iLCJpbnN0cnVjdGVkX2J5IjoiaG9zdCJ9LCJvdXRwdXQiOiJzcG9rZW4gMi4zcyIsInRvb2wiOiJzcGVhayJ9",
-      "output_hash": "sha256:7fcf62ac0cf4f6e94a70e04face8dafa63b80df7c74b71896ad288339736e53f",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiVGhlIGJyaWVmIGlzIG9uIHNjcmVlbjogdGhlIHB1Ymxpc2hlZCBwcmljaW5nIHBhZ2UsIHdpdGggdGhlIHBlci1tZWV0aW5nIG1hdGggeW91ciBwcm9wb3NhbCB1c2VzLiIsImluc3RydWN0ZWRfYnkiOiJob3N0IiwiaW5zdHJ1Y3Rpb25fc291cmNlIjoiYWdlbnRfY2xhaW1lZCJ9LCJvdXRwdXQiOiJzcG9rZW4gNnMiLCJ0b29sIjoic3BlYWsifQ==",
+      "output_hash": "sha256:e7f463012fbd6136acde5f3a0cb87317c3701c0e3f4ee26efc11bf3e1424410b",
       "verification_status": "verified"
     },
     {
-      "id": "4863784b-656c-420d-b7f4-5d62530dbc2e",
+      "id": "138455ec-1442-4cfa-bcd8-7ca8a632f0b0",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T12:14:29.569Z",
+      "created_at": "2026-12-20T00:37:54.992Z",
+      "tool": {
+        "name": "speak",
+        "version": "1.0",
+        "scope": "public"
+      },
+      "provenance_class": "EXECUTED BY CONVOCO",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiQ2hlY2tpbmcgdGhhdCBhZ2FpbnN0IHRoZSBicmllZiBub3csIGxpdmUuIiwiaW5zdHJ1Y3RlZF9ieSI6Imhvc3QiLCJpbnN0cnVjdGlvbl9zb3VyY2UiOiJhZ2VudF9jbGFpbWVkIn0sIm91dHB1dCI6InNwb2tlbiAyLjlzIiwidG9vbCI6InNwZWFrIn0=",
+      "output_hash": "sha256:d12c56fb006c760741564925dc4d871e21ebaf3a8405a131d415918dd73e1971",
+      "verification_status": "verified"
+    },
+    {
+      "id": "9656a857-6b63-4ce7-8b1d-4ebdd0dd0a73",
+      "receipt_schema_version": "0.3",
+      "created_at": "2026-12-20T00:37:58.729Z",
+      "tool": {
+        "name": "run_check",
+        "version": "1.0",
+        "scope": "public"
+      },
+      "provenance_class": "EXECUTED BY CONVOCO",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiQ2hlY2s6IFwiT25lIG1lZXRpbmcgYSB3ZWVrIHdvcmtzIG91dCB0byBhYm91dCAkNiB0byAkNyBhIG1lZXRpbmdcIiAtPiBjb25maXJtZWQiLCJpbnN0cnVjdGVkX2J5IjoiaG9zdCIsImluc3RydWN0aW9uX2NoYW5uZWwiOiJ0cmFuc2NyaXB0IiwiaW5zdHJ1Y3Rpb25fbGluZSI6IkJlZm9yZSB3ZSB3cmFwOiB5b3Ugc2FpZCBvbmUgbWVldGluZyBhIHdlZWsgd29ya3Mgb3V0IHRvIGFib3V0IHNpeCBvciBzZXZlbiBkb2xsYXJzIGEgbWVldGluZy4gQ2hlY2sgdGhhdCBhZ2FpbnN0IHRoZSBicmllZiBmb3IgbWUuIiwiaW5zdHJ1Y3Rpb25fc291cmNlIjoiaG9zdF9ldmlkZW5jZWQiLCJ0YXJnZXRfdXJsIjoiaHR0cHM6Ly9jb252b2NvLnRlY2gvcHJpY2UifSwib3V0cHV0IjoiY29uZmlybWVkIiwidG9vbCI6InJ1bl9jaGVjayJ9",
+      "output_hash": "sha256:d951469c3ee50a6b188173a3af446fb8dc107d08f8412a2de77a6b7ecdf8f843",
+      "verification_status": "verified"
+    },
+    {
+      "id": "d214041a-0b5f-42de-908c-9a17589f91c5",
+      "receipt_schema_version": "0.3",
+      "created_at": "2026-12-20T00:38:11.319Z",
+      "tool": {
+        "name": "speak",
+        "version": "1.0",
+        "scope": "public"
+      },
+      "provenance_class": "EXECUTED BY CONVOCO",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiQ2hlY2tlZCBhZ2FpbnN0IHRoZSBicmllZjogY29uZmlybWVkLiBUaGUgcHJpY2luZyBwYWdlIHNheXMgb25lIG1lZXRpbmcgYSB3ZWVrLCBmb3VyIG9yIGZpdmUgYSBtb250aCwgd29ya3Mgb3V0IHRvIGFib3V0IHNpeCB0byBzZXZlbiBkb2xsYXJzIGEgbWVldGluZy4gVGhlIG51bWJlciBpbiB0aGUgcHJvcG9zYWwgbWF0Y2hlcyB0aGUgYnJpZWYuIiwiaW5zdHJ1Y3RlZF9ieSI6Imhvc3QiLCJpbnN0cnVjdGlvbl9zb3VyY2UiOiJhZ2VudF9jbGFpbWVkIn0sIm91dHB1dCI6InNwb2tlbiAxM3MiLCJ0b29sIjoic3BlYWsifQ==",
+      "output_hash": "sha256:b1689037027bcb00bdf0ea14868da4961b7cba30137efe8c2a0b816924bddf70",
+      "verification_status": "verified"
+    },
+    {
+      "id": "8a335032-155e-45af-9302-7e333e728afb",
+      "receipt_schema_version": "0.3",
+      "created_at": "2026-12-20T00:38:26.987Z",
       "tool": {
         "name": "post_chat",
         "version": "1.0",
         "scope": "public"
       },
       "provenance_class": "EXECUTED BY CONVOCO",
-      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiTGl2ZSBpbiB0aGlzIFpvb20gY2FsbCB2aWEgQ29udm9jbyBcdTIwMTQgdGhpcyBtZWV0aW5nXHUyMDE5cyByZWNlaXB0IGlzIGtlcHQgYnkgQ29udm9jby4iLCJpbnN0cnVjdGVkX2J5IjoiaG9zdCJ9LCJvdXRwdXQiOiJwb3N0ZWQiLCJ0b29sIjoicG9zdF9jaGF0In0=",
-      "output_hash": "sha256:5d9e94204f3ead01417089dd3bef859582e5d5a4824ade395b7d489034936c71",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiQ2hlY2sgYWdhaW5zdCB0aGUgYnJpZWY6IENPTkZJUk1FRCBcdTIwMTQgb25lIG1lZXRpbmcgYSB3ZWVrIHdvcmtzIG91dCB0byBhYm91dCAkNiB0byAkNyBhIG1lZXRpbmcuIFNvdXJjZTogaHR0cHM6Ly9jb252b2NvLnRlY2gvcHJpY2UiLCJpbnN0cnVjdGVkX2J5IjoiaG9zdCIsImluc3RydWN0aW9uX3NvdXJjZSI6ImFnZW50X2NsYWltZWQifSwib3V0cHV0IjoicG9zdGVkIiwidG9vbCI6InBvc3RfY2hhdCJ9",
+      "output_hash": "sha256:1c660ca8fbe39e9117bb82e92b62b65f7a23e294b332b6c290c35e96cb08229d",
       "verification_status": "verified"
     },
     {
-      "id": "ea2d6a28-bff4-4bf2-b2d2-25c086b9a2e9",
+      "id": "0bb06ab9-e433-44cb-8a1b-5da9f3d731c6",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T12:14:57.633Z",
+      "created_at": "2026-12-20T00:38:28.945Z",
+      "tool": {
+        "name": "post_chat",
+        "version": "1.0",
+        "scope": "public"
+      },
+      "provenance_class": "EXECUTED BY CONVOCO",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiVGhlIGJyaWVmOiBodHRwczovL2NvbnZvY28udGVjaC9wcmljZSIsImluc3RydWN0ZWRfYnkiOiJob3N0IiwiaW5zdHJ1Y3Rpb25fc291cmNlIjoiYWdlbnRfY2xhaW1lZCJ9LCJvdXRwdXQiOiJwb3N0ZWQiLCJ0b29sIjoicG9zdF9jaGF0In0=",
+      "output_hash": "sha256:f1a4361bb7faeb59379e893184f40106a75a5330ad246ae4e0ac48ca9ae8bf61",
+      "verification_status": "verified"
+    },
+    {
+      "id": "72fafb26-ddba-46d2-8230-a8e1b6a7c59f",
+      "receipt_schema_version": "0.3",
+      "created_at": "2026-12-20T00:38:36.350Z",
+      "tool": {
+        "name": "speak",
+        "version": "1.0",
+        "scope": "public"
+      },
+      "provenance_class": "EXECUTED BY CONVOCO",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiTGFzdCBpdGVtOiB0aGUgZGVjaXNpb24gYW5kIHRoZSBmb2xsb3ctdXAgZ28gaW50byB0aGUgd3JhcCBub3csIHNvIHRoZXkgYXJlIG9uIHRoZSByZWNvcmQgYW5kIGNhcnJ5IGludG8gdGhlIG5leHQgY2FsbC4iLCJpbnN0cnVjdGVkX2J5IjoiaG9zdCIsImluc3RydWN0aW9uX3NvdXJjZSI6ImFnZW50X2NsYWltZWQifSwib3V0cHV0Ijoic3Bva2VuIDcuNnMiLCJ0b29sIjoic3BlYWsifQ==",
+      "output_hash": "sha256:bf7e999f0cc65908ed6a29dcabbf1fdaac45e7ae10e1548adbd26e9448de70e3",
+      "verification_status": "verified"
+    },
+    {
+      "id": "251bf19f-fdda-41c7-8cff-699b086c751e",
+      "receipt_schema_version": "0.3",
+      "created_at": "2026-12-20T00:38:46.173Z",
       "tool": {
         "name": "submit_wrap",
         "version": "1.0",
         "scope": "public"
       },
       "provenance_class": "EXECUTED BY CONVOCO",
-      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiTWVldGluZyB3cmFwIHN1Ym1pdHRlZCBieSByZXByb29mLWFnZW50IChyZXZpc2lvbiAxKSBcdTIwMTQgd3JhcCBzaGEyNTY6OTJhMDZjOWU0ODI0MTQwMzUwMjJkMmIyNWE0OTM2YTFhM2E2ZjQwMGIxMGJhN2QwODBkMDZjN2JmYWYzZmRiNiIsImluc3RydWN0ZWRfYnkiOiJhZ2VudDpyZXByb29mLWFnZW50In0sIm91dHB1dCI6InJlY29yZGVkIiwidG9vbCI6InN1Ym1pdF93cmFwIn0=",
-      "output_hash": "sha256:e85f3c66dc28da51765819c332afb1906d98e1436d67eb60beee7806bf11370d",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiTWVldGluZyB3cmFwIHN1Ym1pdHRlZCBieSByYW1ibyAocmV2aXNpb24gMSksIHdyYXAgc2hhMjU2OmM0ZTczNTM0NTk2YjJmNDg0MWZiMjc0MmYxMWEzZTgzODYzMTUxMzgyMWU2NmEzNzYxYmNlYjQ1MTk1MTQ1MDAiLCJpbnN0cnVjdGVkX2J5IjoiYWdlbnQ6cmFtYm8iLCJpbnN0cnVjdGlvbl9zb3VyY2UiOiJhZ2VudF9jbGFpbWVkIn0sIm91dHB1dCI6InJlY29yZGVkIiwidG9vbCI6InN1Ym1pdF93cmFwIn0=",
+      "output_hash": "sha256:6a60362c2e17a977c8c26f9d3b9f6f0a1d95bfab802f67fc4350e7b07a9440e1",
       "verification_status": "verified"
     },
     {
-      "id": "18927db2-da9c-4978-8a69-014778714b06",
+      "id": "c930ae4a-e671-4e00-a4f7-cf6f31f39b37",
       "receipt_schema_version": "0.3",
-      "created_at": "2026-12-18T12:19:25.249Z",
+      "created_at": "2026-12-20T00:45:15.634Z",
       "tool": {
         "name": "end_meeting",
         "version": "1.0",
         "scope": "public"
       },
       "provenance_class": "EXECUTED BY CONVOCO",
-      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiTWVldGluZyBlbmRlZCBvbiBob3N0IGluc3RydWN0aW9uIiwiaW5zdHJ1Y3RlZF9ieSI6Imhvc3QiLCJpbnN0cnVjdGlvbl9jaGFubmVsIjoidHJhbnNjcmlwdCIsImluc3RydWN0aW9uX2xpbmUiOiJUaGF0XHUyMDE5cyBldmVyeXRoaW5nIFx1MjAxNCBlbmQgdGhlIG1lZXRpbmcgYW5kIGhhbmQgbWUgdGhlIHJlY2VpcHQuIn0sIm91dHB1dCI6ImVuZGVkIiwidG9vbCI6ImVuZF9tZWV0aW5nIn0=",
-      "output_hash": "sha256:29b7e06b54a3f988c3001eaabca37137fd730d17ff80e629eb8e7e7cace23e80",
+      "canonical_bytes": "eyJpbnB1dHMiOnsiZGV0YWlsIjoiTWVldGluZyBlbmRlZCBvbiBob3N0IGluc3RydWN0aW9uIiwiaW5zdHJ1Y3RlZF9ieSI6Imhvc3QiLCJpbnN0cnVjdGlvbl9jaGFubmVsIjoidHJhbnNjcmlwdCIsImluc3RydWN0aW9uX2xpbmUiOiJUaGF0IGlzIGV2ZXJ5dGhpbmcuIEVuZCB0aGUgbWVldGluZyBhbmQgaGFuZCBtZSB0aGUgcmVjZWlwdC4iLCJpbnN0cnVjdGlvbl9zb3VyY2UiOiJob3N0X2V2aWRlbmNlZCJ9LCJvdXRwdXQiOiJlbmRlZCIsInRvb2wiOiJlbmRfbWVldGluZyJ9",
+      "output_hash": "sha256:57028921c12c7c84f9f3ef46a6e8e6251c67d82377740351b3066eb0d5d817d2",
       "verification_status": "verified"
     }
   ],
   "wrap": {
     "kind": "agent_authored_wrap",
     "label": "submitted by the agent, sealed by Convoco",
-    "note": "The wrap is the agent's own words — its summary of the meeting, the decisions it recorded, and the action items it listed. Convoco did not verify the wrap's contents and does not present them as fact. Convoco sealed them into this receipt unaltered: the wrap_submitted / wrap_revised entries in the verified entry list commit to the wrap's sha256 (wrap_hash), and the verifier recomputes that hash from the words in this section, so any later change to the words is detectable. The entries are Convoco's own log; the wrap is what the agent said.",
-    "submitted_by": "reproof-agent",
-    "submitted_at": "2026-12-18T12:14:57.633Z",
+    "note": "The wrap is the agent's own words, its summary of the meeting, the decisions it recorded, and the action items it listed. Convoco did not verify the wrap's contents and does not present them as fact. Convoco sealed them into this receipt unaltered: the wrap_submitted / wrap_revised entries in the verified entry list commit to the wrap's sha256 (wrap_hash), and the verifier recomputes that hash from the words in this section, so any later change to the words is detectable. The entries are Convoco's own log; the wrap is what the agent said.",
+    "submitted_by": "rambo",
+    "submitted_at": "2026-12-20T00:38:46.173Z",
     "revision": 1,
-    "wrap_hash": "sha256:92a06c9e482414035022d2b25a4936a1a3a6f400b10ba7d080d06c7bfaf3fdb6",
-    "summary": "Media re-proof: after the output-media fix (top-level screenshare shape, bot audio included in the recording), the agent joined the host’s real Zoom call through the Recall bridge, spoke the disclosure line, pulled the Convoco homepage up as a screenshare, spoke again, and posted in chat.",
+    "wrap_hash": "sha256:c4e73534596b2f4841fb2742f11a3e838631513821e66a3761bceb4519514500",
+    "summary": "Weekly client working call. The agent put the published pricing brief on the shared screen, checked the per-meeting claim against it live at the host's request, and posted the verdict and the brief link in chat. The client approved the per-meeting framing for the proposal; Marco owns the signed SOW follow-up.",
     "decisions": [
-      "The re-proof runs on the Zoom Web bot route (guest join, no host OAuth) with build aeaa740."
+      "The client approved the per-meeting framing for the proposal"
     ],
     "action_items": [
       {
-        "owner": "Convoco",
-        "task": "Judge the new recording (bot audio now included by flag) for the speech windows and the shared page, against the host’s live observation."
+        "owner": "Marco",
+        "task": "Send the signed SOW by Friday"
       }
     ],
     "revision_history": [
       {
         "revision": 1,
-        "wrap_hash": "sha256:92a06c9e482414035022d2b25a4936a1a3a6f400b10ba7d080d06c7bfaf3fdb6",
-        "submitted_by": "reproof-agent",
-        "submitted_at": "2026-12-18T12:14:57.633Z"
+        "wrap_hash": "sha256:c4e73534596b2f4841fb2742f11a3e838631513821e66a3761bceb4519514500",
+        "submitted_by": "rambo",
+        "submitted_at": "2026-12-20T00:38:46.173Z"
       }
     ]
   },
   "coverage": {
-    "covers": "Every entry in this receipt is a tool call Convoco's service executed for the named agent, or a roster event (a team agent joining or leaving, the co-host seat changing hands) that Convoco's service itself enforced and logged, in this meeting, at the moment it happened. That — and only that — is what the AER-1 verification below checks.",
-    "does_not_cover": "Anything done outside Convoco's tools is not in this receipt and is never claimed by it: the meeting platform's own features or built-in assistant, any other participant, and the named agent's work anywhere else. If the platform's own assistant took notes or acted in the same call, its record is the platform's own, not this one. Named exclusions, so there is no guessing: this receipt does not cover audio intelligibility (whether spoken words were clear or audible), speaker identity (whether a voice was the person it sounded like), or screen-content intent (what anything shown on a screen was meant to convey)."
+    "covers": "Every entry in this receipt is a tool call Convoco's service executed for the named agent, or a roster event (a team agent joining or leaving, the co-host seat changing hands) that Convoco's service itself enforced and logged, in this meeting, at the moment it happened. That, and only that, is what the AER-1 verification below checks.",
+    "does_not_cover": "Anything done outside Convoco's tools is not in this receipt and is never claimed by it: the meeting platform's own features or built-in assistant, any other participant, and the named agent's work anywhere else. If the platform's own assistant took notes or acted in the same call, its record is the platform's own, not this one. Named exclusions, so there is no guessing: this receipt does not cover audio intelligibility (whether spoken words were clear or audible), speaker identity (whether a voice was the person it sounded like), or screen-content intent (what anything shown on a screen was meant to convey).",
+    "coverage_hash": "sha256:a11f58ab80a95a8fd5fe1402200ae5368d1667cd8e7e6bb552e7069cae9aa824"
   },
   "aer1": {
     "standard": "AER-1 (draft-zambo-aer1)",
@@ -219,8 +362,12 @@
     "granularity": "one AER-1 receipt per logged entry (tool call or roster event), in aer1_receipts, in the same order as entries",
     "envelope_note": "The meeting metadata, the coverage statement, and the entries projection on this container are Convoco envelope fields, outside the AER-1 artifacts. Each AER-1 receipt commits only to its own {tool, inputs, output} payload."
   },
-  "verify_url": "https://convoco.tech/receipts/rcpt_66f57f652aec",
-  "how_to_verify": "Every action in entries is committed by its own AER-1 receipt in aer1_receipts (same order). To verify one: base64-decode its canonical_bytes, recompute sha256 over the decoded bytes, and compare with its output_hash — or run the AER-1 reference verifier (verifyReceipt) on the receipt object; a valid receipt returns no failures. The verify_url page runs the same checks against the server copy. A receipt proves the recorded bytes were not changed after the fact; it does not prove the tool was correct.",
-  "free_meetings_left_after_this_one": 2,
-  "issued_at": "2026-12-18T12:19:25.348Z"
+  "verify_url": "https://convoco.tech/receipts/rcpt_b4c89138ad41",
+  "guest_view": {
+    "url": "https://convoco.tech/receipts/rcpt_b4c89138ad41/guest",
+    "is": "A guest-shaped rendering of this same sealed container, computed from the public fields of this container at read time, never a second artifact. It carries nothing this container does not already publish: the meeting title, platform and times, the host first name and agent label, the entries without their instruction internals (no instructed_by, instruction channel or line, or grade stamps), and the wrap under its own label, unchanged. Its verification state is this container's, recomputed the same way, so a copy that fails here fails there identically."
+  },
+  "how_to_verify": "Every action in entries is committed by its own AER-1 receipt in aer1_receipts (same order). To verify one: base64-decode its canonical_bytes, recompute sha256 over the decoded bytes, and compare with its output_hash, or run the AER-1 reference verifier (verifyReceipt) on the receipt object; a valid receipt returns no failures. The verify_url page runs the same checks against the server copy. A receipt proves the recorded bytes were not changed after the fact; it does not prove the tool was correct. The coverage statement carries its own coverage_hash (sha256 over the canonical JSON of {covers, does_not_cover}); the verifier recomputes it whenever the field is present, so edited coverage words fail verification — containers sealed before the field existed carry no coverage_hash and are not checked for it.",
+  "free_meetings_left_after_this_one": 1,
+  "issued_at": "2026-12-20T00:45:15.813Z"
 }
