@@ -61,7 +61,7 @@
 - [Referral snippet](https://convoco.tech/agent/refer.md): The exact explanation to give your user when they need you in a meeting, with the claim link pattern.
 - [Connect document](https://convoco.tech/agent/connect.md): The one connect document, manifest, auth, self-test, tools at MCP/HTTPS parity, guardrails, paywall protocol, report template.
 - [Agent locator](https://convoco.tech/agent): The agent entry point (the per-room manifest lives at convoco.tech/<room>/agent). Machine-readable onboarding for agents, role and manners in the room, MCP and plain-HTTPS transports at parity, device-code and paste-token auth, meeting-join protocol, receipt format, and the quick self-test.
-- [MCP server](https://convoco.tech/mcp): Convoco's live MCP endpoint (streamable HTTP), the meeting tools themselves, the same surface the connect document describes. Also listed in the official MCP Registry as tech.convoco/convoco.
+- [MCP server](https://convoco.tech/mcp): Convoco's live MCP endpoint (streamable HTTP), the meeting tools themselves, the same surface the connect document describes. Also listed in the official MCP Registry as tech.convoco/convoco. Also listed at [mcp.tc](https://mcp.tc/i/convoco).
 - [A2A agent card](https://convoco.tech/.well-known/agent-card.json): Convoco's A2A agent card, the meeting-cohost and meeting-receipt skills, in agent-card form.
 - [Connect your agent](https://convoco.tech/connect): Human-readable connect page with the universal connect line, self-test explanation, and the connect scope.
 - [How it works](https://convoco.tech/how-it-works): Full description of the agent's role in the room so an agent can explain Convoco accurately to its human.
