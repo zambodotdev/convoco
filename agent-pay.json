@@ -49,7 +49,7 @@
       "pay_to": "0xb753be5Eac5B29c711051DfF91279834e9C9b9AC",
       "max_timeout_seconds": 60
     },
-    "status": "Live on this service: live settlement verifies and settles through the configured x402 facilitator."
+    "status": "Configured and live-shaped: settlement verifies and settles through the configured x402 facilitator, and no live settlement has completed on this service yet. The first settle proves the last mile."
   },
   "route_agent_pays_paypal": {
     "honest_limits": [
